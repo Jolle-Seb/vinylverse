@@ -49,7 +49,7 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
 #attr{position:fixed;right:60px;bottom:calc(env(safe-area-inset-bottom) + 2px);font-size:9px;color:#555;z-index:3;pointer-events:none;text-align:right;max-width:55vw}
 #err{display:none;position:fixed;inset:0;z-index:20;background:#000;align-items:center;justify-content:center;text-align:center;padding:30px}
 </style></head><body>
-<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Wikipedia · Wikidata · TheAudioDB · Open-Meteo</div>
+<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Discogs · Wikipedia · Wikidata · TheAudioDB · Open-Meteo</div>
 <div id='err'>Die 3D-Erde konnte nicht geladen werden (WebGL oder Internet prüfen) und die Seite neu laden.</div>
 <div id='ui'><div class='panel'>
  <form id='f' autocomplete='off'><select id='m' aria-label='Suchart'><option value='artist'>Interpret</option><option value='album'>Album</option><option value='title'>Songtitel</option><option value='genre'>Genre</option></select>
@@ -149,6 +149,7 @@ function dist(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R
 const Q=[];let pumping=false,lastT=0,fails=0,coolUntil=0;
 const bo=n=>Math.min(30000,3000*2**Math.min(n,3))+Math.random()*1000;
 const stale=()=>Object.assign(Error('stale'),{stale:true});
+const busyErr=e=>/überlastet|nicht erreichbar|Zeitüberschreitung/.test(String(e&&e.message));
 function mb(p,o={}){return new Promise(async(res,rej)=>{if(!o.nocache){const c=await cget(p);if(c!==undefined){res(c);return}}
  Q.push({p,prio:o.prio??0,tok:o.tok,res,rej,retry:0,t:Date.now(),nc:o.nocache});pump()})}
 async function pump(){if(pumping)return;pumping=true;$('#prog').classList.add('on');
@@ -204,9 +205,13 @@ const stats={mb:0,wd:0,none:0};let resBusy=false;
 async function resolveCities(){if(resBusy||!G)return;resBusy=true;let more=false;
  try{const vis=new Set(visible().map(a=>a.aid));
   const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache)).sort((a,b)=>(vis.has(b)?1:0)-(vis.has(a)?1:0));
-  more=ids.length>40;const batch=ids.slice(0,40);
-  if(batch.length){
-   const d=await mb('artist?limit=100&query='+enc('arid:('+batch.join(' OR ')+')'),{prio:-1});
+  more=ids.length>40;let batch=ids.slice(0,40);
+  if(batch.length){let d;
+   try{d=await mb('artist?limit=100&query='+enc('arid:('+batch.join(' OR ')+')'),{prio:-1})}
+   catch(e){if(!(busyErr(e)||(e.stale&&fails>=2)))throw e;
+    batch=batch.slice(0,6);const as=[];
+    for(const id of batch){try{as.push(await mb('artist/'+id,{prio:0}))}catch(e2){if(e2.stale||!busyErr(e2))break;else throw e2}}
+    d={artists:as};batch=batch.filter(id=>as.some(a=>a.id===id));more=false;if(!batch.length)throw stale()}
    const got={};(d.artists||[]).forEach(a=>{const ar=a.area,ba=a['begin-area'];
     got[a.id]={cc:a.country||'',city:ba&&!(ar&&ba.id===ar.id)?ba.name:'',ll:null,src:''}});
    batch.forEach(id=>{if(!got[id])got[id]={cc:'',city:'',ll:null,src:''}});
@@ -255,9 +260,25 @@ async function moreOnce(){const s=S;if(!s||s.busy||s.off>=s.count)return false;s
   if(n2&&!moving&&G){G.htmlElementsData(visible());setTimeout(resolveCities,300)}return true}
  catch(e){if(!e.stale)setStatus('Fehler: '+e.message);return false}finally{s.busy=false}}
 async function autoPages(mySg){while(S&&S.mySg===mySg&&S.off<Math.min(S.count,400)){if(!(await moreOnce()))return}}
+async function loadStatic(cc){try{const j=await jget('data/'+cc+'.json');return j&&Array.isArray(j.items)&&j.items.length?j:null}catch(e){return null}}
+function showStatic(st,f,mySg){const y=f.year;
+ const list=st.items.map(a=>({id:a[0],title:a[1],artist:a[2],aid:a[3],date:a[4]||'',rg:a[5],cc:st.cc})).filter(r=>!y||r.date.startsWith(y));
+ S={qs:'',ep:'static',mk:null,rgs:new Set(),off:0,count:0,mySg,busy:false,label:labelOf(null,f)};
+ results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(null,f);pgen++;pillars=[];chipsRender(S.label);
+ const k=CMall[st.cc];if(k&&G)G.pointOfView({lat:k[1],lng:k[2],altitude:BIG.includes(st.cc)?1.2:0.8},1200);
+ setStatus(n?`${n} Alben aus dem Länderarchiv (Stand ${String(st.updated).slice(0,10)}) · Cover antippen für alle Daten.`:'Im Länderarchiv gibt es dazu keine Treffer.');setTimeout(idle,1300)}
+const DCN=cc=>({US:'US',GB:'UK',CZ:'Czech Republic'})[cc]||(()=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(cc)}catch(e){return cc}})();
+async function discogsSearch(c,f){const p=['type=release','format=Album','per_page=50'];
+ if(c){const k={artist:'artist',album:'release_title',title:'track'}[c.mode];if(k)p.push(k+'='+enc(c.q))}
+ if(f.genre)p.push('genre='+enc(f.genre));if(f.year&&f.year.length===4)p.push('year='+f.year);if(f.country)p.push('country='+enc(DCN(f.country)));
+ const r=await dc('database/search?'+p.join('&'));let l=r.results||[];
+ if(f.year&&f.year.length===3)l=l.filter(x=>String(x.year||'').startsWith(f.year));return l}
+function showDiscogs(l,label){$('#sc').innerHTML=`<h3>Discogs-Treffer</h3><small>${esc(label)} · MusicBrainz war nicht erreichbar</small><div class='grid'>${l.map(x=>`<a class='al' href='https://www.discogs.com${esc(x.uri)}' target='_blank' rel='noopener' style='text-decoration:none'><div class='c' style='background-image:url(${esc(x.thumb||'')})'></div><b>${esc(x.title)}</b>${esc(x.year||'')} ${esc(x.country||'')}</a>`).join('')||'Keine Treffer'}</div>`;$('#sheet').classList.add('open')}
 async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.country){setStatus('Bitte Suchbegriff eingeben oder Land, Jahr bzw. Genre wählen.');return}
  crit=c;searchActive=true;gen++;const mySg=++sgen;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
- try{const ep=c&&c.mode==='title'?'recording':'release';
+ try{
+  if(!c&&f.country&&!f.genre&&onlyAlb){const st=await loadStatic(f.country);if(mySg!==sgen)return;if(st){showStatic(st,f,mySg);return}}
+  const ep=c&&c.mode==='title'?'recording':'release';
   const cl=[clauses(c,f)];if(f.country&&ep==='release')cl.push('country:'+f.country);
   const qs=enc(cl.filter(Boolean).join(' AND ')+(ep==='release'?OFF():''));
   const mk=d=>{let l=[];
@@ -277,7 +298,11 @@ async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.count
   else if(ccs.length<=3)G.pointOfView({lat:albums[0].lat,lng:albums[0].lng,altitude:0.9},1200);else G.pointOfView({altitude:2.0},900);
   setStatus(`${list.length} von ${S.count.toLocaleString('de')} ${onlyAlb?'Alben':'Releases'} geladen · ${n} auf dem Globus · ${ccs.length} Länder.`);setTimeout(idle,1300);
   if(f.country&&ep==='release'&&S.count>100)autoPages(mySg)}
- catch(e){if(!e.stale)setStatus('Fehler: '+e.message)}}
+ catch(e){if(e.stale)return;
+  if(tok()&&busyErr(e)){setStatus('MusicBrainz nicht erreichbar – Ausweichsuche über Discogs …');
+   try{const l=await discogsSearch(c,f);if(mySg!==sgen)return;setStatus(`${l.length} Discogs-Treffer (MusicBrainz ausgelastet).`);showDiscogs(l,labelOf(c,f))}
+   catch(er){setStatus('Fehler: '+e.message+' / Discogs: '+er.message)}return}
+  setStatus('Fehler: '+e.message)}}
 function clearSearch(){crit=null;S=null;searchActive=false;gen++;pgen++;sgen++;pillars=[];results=[];albums=[];albIds.clear();cnt={};$('#yr').value='';$('#gn').value='';$('#co').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Zurückgesetzt. Begriff eingeben oder Filter wählen und „Los“ tippen.');idle()}
 function chipsRender(label){$('#chips').innerHTML=label?`<span class='chip' data-act='reset'>${esc(label)} ✕</span><span class='chip g' data-act='list'>Ergebnisliste (${results.length})</span>${S&&S.off<S.count?`<span class='chip g' data-act='more'>Mehr laden (+100)</span>`:''}`:''}
 async function buildPillars(g,y,country){const my=++pgen;pillars=[];const t={stale:()=>my!==pgen};

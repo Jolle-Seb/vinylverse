@@ -1,0 +1,30 @@
+name: Länderdaten aktualisieren
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Seiten pro Land (je 100 Releases)'
+        default: '10'
+  schedule:
+    - cron: '0 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Daten von MusicBrainz laden
+        run: node scripts/build-data.mjs
+        env:
+          PAGES: ${{ inputs.pages || '10' }}
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Länderdaten aktualisiert" && git push)
