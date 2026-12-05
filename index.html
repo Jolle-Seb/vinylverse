@@ -47,7 +47,7 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
 #attr{position:fixed;right:60px;bottom:calc(env(safe-area-inset-bottom) + 2px);font-size:9px;color:#555;z-index:3;pointer-events:none}
 #err{display:none;position:fixed;inset:0;z-index:20;background:#000;align-items:center;justify-content:center;text-align:center;padding:30px}
 </style></head><body>
-<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz</div>
+<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Open-Meteo</div>
 <div id='err'>Die 3D-Erde konnte nicht geladen werden (WebGL oder Internet prüfen) und die Seite neu laden.</div>
 <div id='ui'><div class='panel'>
  <form id='f' autocomplete='off'><select id='m' aria-label='Suchart'><option value='artist'>Interpret</option><option value='album'>Album</option><option value='title'>Songtitel</option><option value='genre'>Genre</option></select>
@@ -91,6 +91,8 @@ function okRel(r){if(!onlyAlb)return true;const g=r['release-group'];if(r.status
 $('#yr').innerHTML=`<option value=''>Jahr: alle</option><optgroup label='Jahrzehnt'>`+[202,201,200,199,198,197,196,195].map(d=>`<option value='${d}'>${d}0er</option>`).join('')+`</optgroup><optgroup label='Jahr'>`+Array.from({length:77},(_,i)=>2026-i).map(y=>`<option value='${y}'>${y}</option>`).join('')+'</optgroup>';
 $('#gn').innerHTML=`<option value=''>Genre: alle</option>`+[...GENRES].sort().map(g=>`<option value='${esc(g)}'>${esc(cap(g))}</option>`).join('');
 albBtn();
+let artCache={};try{artCache=JSON.parse(localStorage.getItem('vvart')||'{}')}catch(e){}
+function saveArt(){const k=Object.keys(artCache);if(k.length>500)k.slice(0,150).forEach(x=>delete artCache[x]);try{localStorage.setItem('vvart',JSON.stringify(artCache))}catch(e){}}
 let albums=[],albIds=new Set(),cnt={},pillars=[],results=[],crit=null,searchActive=false,view='far',gen=0,pgen=0,pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
 if(typeof Globe==='undefined'){$('#err').style.display='flex'}
 const G=typeof Globe==='undefined'?null:Globe()($('#globe'));
@@ -140,13 +142,32 @@ const tok=()=>localStorage.getItem('dtok')||'';let dlast=0;
 async function dc(p){if(!tok())throw Error('Discogs-Token fehlt (Verlauf → Discogs-Token)');const w=Math.max(0,1100-(Date.now()-dlast));dlast=Date.now()+w;await sleep(w);
  const r=await fetch('https://api.discogs.com/'+p+(p.includes('?')?'&':'?')+'token='+enc(tok()));if(!r.ok)throw Error('Discogs '+r.status);return r.json()}
 const ac=r=>(r['artist-credit']||[]).map(a=>a.name).join(', ');
-const norm=r=>({id:r.id,title:r.title,artist:ac(r),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id});
+const aidOf=r=>{const c=r['artist-credit']&&r['artist-credit'][0];return c&&c.artist?c.artist.id:undefined};
+const norm=r=>({id:r.id,title:r.title,artist:ac(r),aid:aidOf(r),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id});
 function cleanList(list){const l=list.filter(r=>r._ok!==false);l.sort((a,b)=>(CMall[b.cc]?1:0)-(CMall[a.cc]?1:0));
  const seen=new Set();return l.filter(r=>{const k=r.rg||(r.title+r.artist);if(seen.has(k))return false;seen.add(k);return true})}
 const fromRel=rs=>cleanList(rs.filter(okRel).map(norm));
+function place(a){const o=artCache[a.aid];if(!o||!o.ll||o.cc!==a.cc)return false;
+ const k='city|'+a.cc+'|'+o.city,i=cnt[k]=(cnt[k]||0)+1,rad=Math.min(1.2,0.1+0.08*Math.sqrt(i)),an=i*2.399;
+ a.lat=Math.max(-85,Math.min(85,o.ll[0]+rad*Math.sin(an)));a.lng=o.ll[1]+rad*Math.cos(an)/Math.max(.3,Math.cos(o.ll[0]*Math.PI/180));a.city=o.city;return true}
 function addAlbums(list){let n=0;for(const r of list){const c=CMall[r.cc];if(!c||albIds.has(r.id))continue;albIds.add(r.id);
  const i=cnt[r.cc]=(cnt[r.cc]||0)+1,rad=Math.min(9,0.4+0.4*Math.sqrt(i)),a=i*2.399;
- albums.push({...r,lat:Math.max(-85,Math.min(85,c[1]+rad*Math.sin(a))),lng:c[2]+rad*Math.cos(a)/Math.max(.3,Math.cos(c[1]*Math.PI/180))});n++}return n}
+ const al={...r,lat:Math.max(-85,Math.min(85,c[1]+rad*Math.sin(a))),lng:c[2]+rad*Math.cos(a)/Math.max(.3,Math.cos(c[1]*Math.PI/180))};
+ place(al);albums.push(al);n++}return n}
+async function geocode(city,cc){const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${enc(city)}&count=1&language=en&format=json&countryCode=${cc}`)).json();const x=r.results&&r.results[0];return x?[x.latitude,x.longitude]:null}
+let resBusy=false;
+async function resolveCities(){if(resBusy||!G)return;resBusy=true;let more=false;
+ try{const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache));more=ids.length>15;
+  for(const id of ids.slice(0,15)){let o=null;
+   try{const d=await mb('artist/'+id,{prio:-1});const ar=d.area,ba=d['begin-area'];
+    const cc=d.country||(ar&&ar['iso-3166-1-codes']&&ar['iso-3166-1-codes'][0])||'';
+    const city=ba?ba.name:(ar&&!(ar['iso-3166-1-codes']&&ar['iso-3166-1-codes'].length)?ar.name:'');
+    o={cc,city,ll:null};if(cc&&city)o.ll=await geocode(city,cc)}catch(e){o=null}
+   if(!o)continue;artCache[id]=o;
+   let ch=false;albums.forEach(a=>{if(a.aid===id&&!a.city&&place(a))ch=true});
+   if(ch&&!moving&&G&&(view==='near'||(searchActive&&!pillars.length)))G.htmlElementsData(visible())}
+  saveArt()}catch(e){}finally{resBusy=false}
+ if(more)setTimeout(resolveCities,500)}
 function visible(){const alt=pov.altitude,R=alt<0.3?14:alt<0.7?30:alt<ZNEAR?60:180;
  return albums.map(a=>({a,d:dist(pov.lat,pov.lng,a.lat,a.lng)})).filter(x=>x.d<R).sort((x,y)=>x.d-y.d).slice(0,90).map(x=>x.a)}
 function labels(){const out=[],alt=pov.altitude;
@@ -159,6 +180,7 @@ function labels(){const out=[],alt=pov.altitude;
 if(G){let it;G.onZoom(p=>{pov=p;if(!moving){moving=true;$('#globe').classList.add('mv');G.htmlElementsData([])}gen++;clearTimeout(it);it=setTimeout(idle,280)})}
 function idle(){if(!G)return;moving=false;$('#globe').classList.remove('mv');pov=G.pointOfView();const alt=pov.altitude;view=alt<ZNEAR?'near':'far';
  const showM=view==='near'||(searchActive&&!pillars.length);G.htmlElementsData(showM?visible():[]);G.pointsData(view==='far'?pillars:[]);G.labelsData(labels());hud();
+ setTimeout(resolveCities,800);
  if(view==='near'&&!searchActive){clearTimeout(idle.t);idle.t=setTimeout(()=>zoomLoad(pov),600)}}
 function hud(){const alt=pov.altitude,c=features.length?countryAt(pov.lat,pov.lng):null;let city='';
  if(alt<0.7){let b=null,bd=4;for(const x of CITIES){const d=dist(pov.lat,pov.lng,x[1],x[2]);if(d<bd){bd=d;b=x}}if(b)city=' · nahe '+b[0]}
@@ -173,7 +195,7 @@ async function zoomLoad(p){const my=gen,alt=p.altitude;if(albums.length>=MAXALB)
  for(let pg=0;pg<pages;pg++)for(const c of near){if(gen!==my)return;const k='z|'+c[0]+'|'+pg+'|'+onlyAlb;if(zoomLoad.d.has(k))continue;zoomLoad.d.add(k);
   setStatus(`Lade Alben: ${c[3]}, Seite ${pg+1}…`);
   try{const d=await mb(`release?limit=50&offset=${pg*50}&query=`+enc(`country:${c[0]}`+(onlyAlb?OFF():' AND status:official')),{prio:0,tok:t});
-   if(addAlbums(fromRel(d.releases))){G.htmlElementsData(visible())}setStatus(`${c[3]}: ${d.count.toLocaleString('de')} Releases in der Datenbank, ${albums.length} Alben auf dem Globus.`)}
+   if(addAlbums(fromRel(d.releases))){G.htmlElementsData(visible());setTimeout(resolveCities,300)}setStatus(`${c[3]}: ${d.count.toLocaleString('de')} Releases in der Datenbank, ${albums.length} Alben auf dem Globus.`)}
   catch(e){zoomLoad.d.delete(k);if(!e.stale)setStatus('Fehler: '+e.message);return}}}
 zoomLoad.d=new Set();
 const filters=()=>({year:$('#yr').value,genre:$('#gn').value});
@@ -188,7 +210,7 @@ function pushHist(c,f){const label=labelOf(c,f);const h=H().filter(x=>x.label!==
 async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year){clearSearch();return}
  crit=c;searchActive=true;gen++;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
  try{const ep=c&&c.mode==='title'?'recording':'release';const d=await mb(`${ep}?limit=100&query=`+enc(clauses(c,f)+(ep==='release'?OFF():'')),{prio:2});let list=[];
-  if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!onlyAlb||!r.status||r.status==='Official').forEach(r=>list.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
+  if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!onlyAlb||!r.status||r.status==='Official').forEach(r=>list.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
   else list=d.releases.filter(okRel).map(norm);
   list=cleanList(list);
   results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(c,f);
@@ -275,9 +297,10 @@ async function openDetail(id){ctl().autoRotate=false;$('#sc').innerHTML='Lade al
   const art=(d['artist-credit']||[]).map(a=>a.artist?`<a href='https://musicbrainz.org/artist/${esc(a.artist.id)}' target='_blank'>${esc(a.name)}</a>`:esc(a.name)).join(', ');
   const media=(d.media||[]).map(m=>`<h4>${esc(m.format||'Medium')} ${m.position}${m.title?' – '+esc(m.title):''} <small>(${m['track-count']} Tracks)</small></h4><ol>${(m.tracks||[]).map(t=>`<li>${esc(t.title)} <small>${mmss(t.length)}${t.recording&&t.recording.isrcs&&t.recording.isrcs.length?' · ISRC '+esc(t.recording.isrcs[0]):''}</small></li>`).join('')}</ol>`).join('');
   const links=(d.relations||[]).filter(r=>r.url).map(r=>`<li><a href='${esc(r.url.resource)}' target='_blank'>${esc(r.type)}</a></li>`).join('');
-  const tr=d['text-representation']||{};
+  const tr=d['text-representation']||{};const pa=albums.find(x=>x.id===id);
+  const where=pa?(pa.city?pa.city+' (Heimatstadt der Band, Veröffentlichungsland '+pa.cc+')':'Veröffentlichungsland '+pa.cc+' (Stadt unbekannt)'):'';
   $('#sc').innerHTML=`<div class='hd'><div class='cv' style='background-image:url(${cover(id,500)})'></div><div><h3>${esc(d.title)}</h3>${art}<br><small>${esc(d.date||'?')} · ${esc(d.country||'')}</small></div></div>
-  <h4>Eckdaten</h4>${kv([['Typ',esc([rg['primary-type'],...(rg['secondary-types']||[])].filter(Boolean).join(' / '))],['Erstveröffentl.',esc(rg['first-release-date'])],['Status',esc(d.status)],['Label',esc(lb)],['Barcode',esc(d.barcode)],['ASIN',esc(d.asin)],['Verpackung',esc(d.packaging)],['Sprache',esc(tr.language)],['Schrift',esc(tr.script)],['Hinweis',esc(d.disambiguation||rg.disambiguation)],['Qualität',esc(d.quality)],['MBID',`<small>${esc(id)}</small>`]])}
+  <h4>Eckdaten</h4>${kv([['Typ',esc([rg['primary-type'],...(rg['secondary-types']||[])].filter(Boolean).join(' / '))],['Erstveröffentl.',esc(rg['first-release-date'])],['Status',esc(d.status)],['Label',esc(lb)],['Auf dem Globus',esc(where)],['Barcode',esc(d.barcode)],['ASIN',esc(d.asin)],['Verpackung',esc(d.packaging)],['Sprache',esc(tr.language)],['Schrift',esc(tr.script)],['Hinweis',esc(d.disambiguation||rg.disambiguation)],['Qualität',esc(d.quality)],['MBID',`<small>${esc(id)}</small>`]])}
   ${gen2.length?`<h4>Genres &amp; Tags</h4>${gen2.map(x=>`<span class='tag'>${esc(x)}</span>`).join('')}`:''}
   <h4>Tracklist</h4>${media||'–'}${links?`<h4>Links</h4><ul>${links}</ul>`:''}
   <p><a href='https://musicbrainz.org/release/${esc(id)}' target='_blank'>Auf MusicBrainz öffnen</a></p>
