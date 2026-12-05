@@ -1,0 +1,29 @@
+name: Index zerlegen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/split-index.yml'
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Teile erzeugen
+        run: |
+          set -e
+          rm -rf readparts
+          mkdir readparts
+          split -C 30000 -d -a 2 index.html readparts/p_
+          for f in readparts/p_*; do mv "$f" "$f.txt"; done
+          ls -l readparts
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add readparts
+          git commit -m "readparts erzeugt" || exit 0
+          git pull --rebase
+          git push
