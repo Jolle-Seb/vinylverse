@@ -1,0 +1,2543 @@
+{
+ "dump": "20261205-001001",
+ "sizeBytes": {
+  "releaseGroupTarXz": 1291327524,
+  "releaseTarXz": 24007638388
+ },
+ "seconds": 603,
+ "total": 4688903,
+ "unparsable": 0,
+ "albums": 2378433,
+ "albumsWithoutExcludedSecondary": 1844985,
+ "withFirstReleaseDate": 4486931,
+ "withTags": 1679358,
+ "withGenres": 1639373,
+ "primaryTypes": {
+  "none": 104627,
+  "Album": 2378433,
+  "Single": 1506620,
+  "EP": 604598,
+  "Other": 65858,
+  "Broadcast": 28767
+ },
+ "secondaryTypes": {
+  "Compilation": 504847,
+  "Live": 161086,
+  "Soundtrack": 98287,
+  "Spokenword": 19017,
+  "Interview": 4156,
+  "Remix": 80967,
+  "DJ-mix": 35066,
+  "Audiobook": 19706,
+  "Demo": 38735,
+  "Audio drama": 16776,
+  "Field recording": 1010,
+  "Mixtape/Street": 19143
+ },
+ "fieldCounts": {
+  "aliases": 4688903,
+  "primary-type-id": 4688903,
+  "artist-credit": 4688903,
+  "annotation": 4688903,
+  "relations": 4688903,
+  "disambiguation": 4688903,
+  "rating": 4688903,
+  "genres": 4688903,
+  "title": 4688903,
+  "tags": 4688903,
+  "primary-type": 4688903,
+  "id": 4688903,
+  "secondary-type-ids": 4688903,
+  "first-release-date": 4688903,
+  "secondary-types": 4688903
+ },
+ "fooFighters": {
+  "count": 332,
+  "items": [
+   {
+    "title": "[demo tape]",
+    "type": "Other",
+    "secondary": [],
+    "date": ""
+   },
+   {
+    "title": "2007-08-17: BBC Radio 1, Brighton, England, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "1992-04-xx: Allister Lob: Laundry Room Studios, Seattle, WA, USA",
+    "type": "Other",
+    "secondary": [],
+    "date": ""
+   },
+   {
+    "title": "Early Demos 1990-1994",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Demo"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2017-09-10: Lollapalooza Festival, Berlin, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2014-12-05: Irving Plaza, New York, NY, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2002-08-19: Gebaude 9, Cologne, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2019-08-25: Reading Festival, Reading, United Kingdom",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2002-09-19: Channel V Studios, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "Lost Treasures",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": ""
+   },
+   {
+    "title": "Retrospective",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": ""
+   },
+   {
+    "title": "There Is Everything Left to Win",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2003-05-01: Black Cat, Washington, DC, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2011-08-21: Lowlands Festival, Biddinghuizen, Netherlands",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2014-09-14: Queen Elizabeth Olympic Park, London, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2015-05-24: BBC Radio 1's Big Weekend Festival, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2003-08-31: Lowlands Festival, Biddinghuizen, Netherlands",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2003-08-30: Terremoto Festival, Weeze, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2012-04-04: Quilmes Rock, Buenos Aires, Argentina",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2011-08-07: Lollapalooza Festival, Chicago, IL, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2017-06-29: Open`Er Festival, Poland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2017-10-28: Voodoo Music + Arts Experience Festival, New Orleans, LA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2000-11-03: Tabernacle, Atlanta, GA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2012-04-01: Lollapalooza Festival, Santiago, Chile",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2003-08-26: Laugardalshöll, Reykjavik, Iceland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2002-12-04: Spektrum, Oslo, Norway",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2017-07-07: Nos Alive Festival, Portugal",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2014-10-17: The Cubby Bear, Chicago, IL, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2011-07-11 Isle of Wight Festival, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2017-10-07 Cal Jam 2017",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2015-06-12 Gothenburg, Sweden",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2018-06-03: Rock am Ring, Germany",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2021-06-20: Madison Square Garden, New York, NY",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "1997-07-18: Fillmore Auditorium, San Francisco, CA",
+    "type": "Other",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "1998-05-06: Electric Factory, Philadelphia, PA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2023-06-23: Live at Glastonbury 2023",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "Compilations",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": ""
+   },
+   {
+    "title": "2011-08-06 The Metro, Chicago, IL",
+    "type": "none",
+    "secondary": [
+     "Live"
+    ],
+    "date": ""
+   },
+   {
+    "title": "Nissan Live Sets At Yahoo! Music",
+    "type": "none",
+    "secondary": [],
+    "date": ""
+   },
+   {
+    "title": "Foo Fighters Rough Mixes",
+    "type": "Album",
+    "secondary": [
+     "Demo"
+    ],
+    "date": "1994-10-24"
+   },
+   {
+    "title": "Pocketwatch",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live",
+     "Demo"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-08-26: Live At Reading Festival, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-07-28: Hollywood American Legion Hall, Los Angeles, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "The Demo Tape",
+    "type": "Album",
+    "secondary": [
+     "Demo"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Fooking Great",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Howling Wind",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Reading",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "On the Air",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Pocketwatch Demos",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Demo"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Tuneful Chaos",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-10-28: Fri Son, Fribourg, Switzerland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-10-16: Cirkus, Stockholm, Sweden",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-04-27: Tramps, New York City, NY, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "1995-06-03: King's College, London, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "Foo’s Call",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1995"
+   },
+   {
+    "title": "This Is a Call",
+    "type": "Single",
+    "secondary": [],
+    "date": "1995-01-19"
+   },
+   {
+    "title": "Exhausted",
+    "type": "Single",
+    "secondary": [],
+    "date": "1995-06-12"
+   },
+   {
+    "title": "Foo Fighters",
+    "type": "Album",
+    "secondary": [],
+    "date": "1995-06-26"
+   },
+   {
+    "title": "Winnebago",
+    "type": "Single",
+    "secondary": [],
+    "date": "1995-07-04"
+   },
+   {
+    "title": "I’ll Stick Around",
+    "type": "Single",
+    "secondary": [],
+    "date": "1995-08-28"
+   },
+   {
+    "title": "For All the Cows",
+    "type": "Single",
+    "secondary": [],
+    "date": "1995-11-20"
+   },
+   {
+    "title": "Frenzy",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Alone + Easy Target",
+    "type": "Single",
+    "secondary": [],
+    "date": "1996"
+   },
+   {
+    "title": "Fighting the 'N' Factor",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Brixton",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Open Arms",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Foo Radio",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Up Against!",
+    "type": "Album",
+    "secondary": [
+     "Live",
+     "Demo"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "An Evening With the Foo Fighters",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Reading '95 & Unreleased Demos",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "1996-07-12: Feile Festival, Dublin, Ireland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "The Man Who Fell to Earth",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "1995-11-06: Le Bataclan, Paris, France",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1996"
+   },
+   {
+    "title": "Big Me",
+    "type": "Single",
+    "secondary": [],
+    "date": "1996-03-25"
+   },
+   {
+    "title": "The Reading Festival 1995",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "1996-03-30"
+   },
+   {
+    "title": "My Hero",
+    "type": "Single",
+    "secondary": [],
+    "date": "1997"
+   },
+   {
+    "title": "We Will Rock You",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "Inédits",
+    "type": "Single",
+    "secondary": [],
+    "date": "1997"
+   },
+   {
+    "title": "1997-07-05: Summerfest, Henry W. Maier Park, Milwaukee, WI, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "1997-05-25: Manchester Apollo, Manchester, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "1997-07-07: The Warehouse, Toronto, Canada",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "1997-07-26: Fuji Rock Festival, Japan",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "U.F.O.O. Ecstasy",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1997"
+   },
+   {
+    "title": "The Colour and the Shape... Of Things to Come",
+    "type": "EP",
+    "secondary": [],
+    "date": "1997"
+   },
+   {
+    "title": "Monkey Wrench",
+    "type": "Single",
+    "secondary": [],
+    "date": "1997-04-28"
+   },
+   {
+    "title": "The Colour and the Shape",
+    "type": "Album",
+    "secondary": [],
+    "date": "1997-05-10"
+   },
+   {
+    "title": "Everlong",
+    "type": "Single",
+    "secondary": [],
+    "date": "1997-08-18"
+   },
+   {
+    "title": "1998-03-22: Festival Hall, Melbourne, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1998"
+   },
+   {
+    "title": "1998-06-24: Coliseu do Porto, Oporto, Portugal",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1998"
+   },
+   {
+    "title": "1998-03-18: The Howard Stern Show: New York, NY, USA",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1998-03-18"
+   },
+   {
+    "title": "Walking After You",
+    "type": "Single",
+    "secondary": [],
+    "date": "1998-06-29"
+   },
+   {
+    "title": "2000-10-24: AT&T Wireless Acoustic Series, ARTISTdirect Studios, Los Angeles, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "1999-11-23: Barrowlands, Glasgow, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "1999-10-04: Channel V Studios, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "Music From The Forthcoming Album “There Is Nothing Left To Lose”",
+    "type": "Other",
+    "secondary": [
+     "Demo"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "1999-12-03: First Union Center, Philadelphia, Pennsylvania",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "1999-12-04: Allstate Arena, Chicago, IL, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999"
+   },
+   {
+    "title": "There Is Nothing Left to Lose",
+    "type": "Album",
+    "secondary": [],
+    "date": "1999-10-04"
+   },
+   {
+    "title": "Learn to Fly",
+    "type": "Single",
+    "secondary": [],
+    "date": "1999-10-11"
+   },
+   {
+    "title": "1999‐12‐11 KROQ Almost Acoustic Christmas",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "1999-12-20"
+   },
+   {
+    "title": "2000-07-11: Live On 94.4 WYSP Radio, Philadelphia, PA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "Fraternity",
+    "type": "Single",
+    "secondary": [],
+    "date": "2000"
+   },
+   {
+    "title": "2000-02-29: Melkweg, Amsterdam, Netherlands",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "With Arms Wide Open",
+    "type": "Single",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "1999-12-03: Y100 Festival, First Union Center, Philadelphia, PA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "2000-12-14: Barrowland, Glasgow, Scotland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "Christmas Carols + Demos",
+    "type": "Album",
+    "secondary": [
+     "Live",
+     "Demo"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "Make a Bet",
+    "type": "Single",
+    "secondary": [
+     "Soundtrack"
+    ],
+    "date": "2000"
+   },
+   {
+    "title": "Stacked Actors",
+    "type": "Single",
+    "secondary": [],
+    "date": "2000-01-17"
+   },
+   {
+    "title": "Roswell Records Promo (MiniDisc)",
+    "type": "EP",
+    "secondary": [],
+    "date": "2000-01-24"
+   },
+   {
+    "title": "Generator",
+    "type": "Single",
+    "secondary": [],
+    "date": "2000-02-28"
+   },
+   {
+    "title": "2000-05-16: The Howard Stern Show: New York, NY, USA",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000-05-16"
+   },
+   {
+    "title": "Live at the Chappel",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000-06-05"
+   },
+   {
+    "title": "Breakout",
+    "type": "Single",
+    "secondary": [],
+    "date": "2000-07-03"
+   },
+   {
+    "title": "Live in Amsterdam 2000",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2000-07-22"
+   },
+   {
+    "title": "Next Year",
+    "type": "Single",
+    "secondary": [],
+    "date": "2000-10-31"
+   },
+   {
+    "title": "Next Year",
+    "type": "EP",
+    "secondary": [],
+    "date": "2000-12-06"
+   },
+   {
+    "title": "The One",
+    "type": "Single",
+    "secondary": [],
+    "date": "2001"
+   },
+   {
+    "title": "Brain Damage",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001"
+   },
+   {
+    "title": "2001-08-17: Bizarre Festival, Weeze, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001"
+   },
+   {
+    "title": "2001-13-01: Rock in Rio, Rio de Janeiro, Brazil",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001"
+   },
+   {
+    "title": "Tiny Dancer (Live)",
+    "type": "Single",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001"
+   },
+   {
+    "title": "Star for Station",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001"
+   },
+   {
+    "title": "Live at the Wireless: 1998-10-02 (Melbourne Park, Melbourne, Australia)",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2001-01-16"
+   },
+   {
+    "title": "Acoustic",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "2002-09-16: Triple J: Live at the Wireless, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "2002-12-04: Oslo Spektrum, Oslo, Norway",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "2002-08-24: The Main Stage, Carling Reading Festival, Little Johns Farm, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "2002-08-30: ULU, London, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "Low Live",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2002"
+   },
+   {
+    "title": "All My Life",
+    "type": "Single",
+    "secondary": [],
+    "date": "2002-09-07"
+   },
+   {
+    "title": "One by One",
+    "type": "Album",
+    "secondary": [],
+    "date": "2002-10-18"
+   },
+   {
+    "title": "2003-01-17: Ericsson Stadium, Auckland, New Zealand",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "Times Like These (acoustic version)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2003"
+   },
+   {
+    "title": "2002-12-03: Hovet, Stockholm, Sweden",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "Ultra Rare Trax Vol. 1",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "Hi-End Ultra X-Treme",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "The One and Only",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "2003-07-15: Fenix End Session (acoustic), Seatle, WA, USA",
+    "type": "Album",
+    "secondary": [
+     "Interview",
+     "Live"
+    ],
+    "date": "2003"
+   },
+   {
+    "title": "Times Like These",
+    "type": "Single",
+    "secondary": [],
+    "date": "2003-01-06"
+   },
+   {
+    "title": "Live at Big Day Out 2003 (Gold Coast Soundboard)",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2003-02-15"
+   },
+   {
+    "title": "Low",
+    "type": "Single",
+    "secondary": [],
+    "date": "2003-06-09"
+   },
+   {
+    "title": "DVD/EP",
+    "type": "EP",
+    "secondary": [],
+    "date": "2003-07-01"
+   },
+   {
+    "title": "MTV2 2 Dollar Bill",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2003-08-19"
+   },
+   {
+    "title": "Have It All",
+    "type": "Single",
+    "secondary": [],
+    "date": "2003-09-22"
+   },
+   {
+    "title": "Everywhere But Home",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2003-11-25"
+   },
+   {
+    "title": "B-Sides",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2004"
+   },
+   {
+    "title": "2004-05-30: Rock in Rio Lisboa, Lisbon, Portugal",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2004-05-30"
+   },
+   {
+    "title": "Mine Is Yours and Yours Is Mine",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "2005-08-13: Molson Amphitheatre, Toronto, ON, Canada",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "2005-05-21: KROQ Weenie Roast: Verizon Wireless Amphitheatre, Irvine, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "2005-08-26: Rock En Seine Festival, Paris, France",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "00050525: Live in Roswell",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "Full On",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "2005-07-07: Quart Festival, Kristiansand, Norway",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005"
+   },
+   {
+    "title": "Best of You",
+    "type": "Single",
+    "secondary": [],
+    "date": "2005-05-11"
+   },
+   {
+    "title": "2005-06-01: Triple J: Live at The Wireless, Metro Theatre, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005-06-01"
+   },
+   {
+    "title": "In Your Honor",
+    "type": "Album",
+    "secondary": [],
+    "date": "2005-06-10"
+   },
+   {
+    "title": "2005-06-29: Tuborg Loud & Live Festival, Moscow, Russia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005-06-29"
+   },
+   {
+    "title": "2005-07-05: Radio 1's One Big Weekend, Sunderland, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005-07-05"
+   },
+   {
+    "title": "Razor",
+    "type": "Single",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2005-07-13"
+   },
+   {
+    "title": "Tribe",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2005-08"
+   },
+   {
+    "title": "DOA",
+    "type": "Single",
+    "secondary": [],
+    "date": "2005-09-05"
+   },
+   {
+    "title": "Five Songs and a Cover",
+    "type": "EP",
+    "secondary": [],
+    "date": "2005-11-20"
+   },
+   {
+    "title": "Resolve",
+    "type": "Single",
+    "secondary": [],
+    "date": "2005-11-21"
+   },
+   {
+    "title": "2006-06-17: Hyde Park, London, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2006"
+   },
+   {
+    "title": "Miracle",
+    "type": "Single",
+    "secondary": [],
+    "date": "2006"
+   },
+   {
+    "title": "Resolve",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2006"
+   },
+   {
+    "title": "No Way Back/Cold Day in the Sun",
+    "type": "Single",
+    "secondary": [],
+    "date": "2006-03-13"
+   },
+   {
+    "title": "Skin and Bones",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2006-10-16"
+   },
+   {
+    "title": "Skin and Bones",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2006-11-01"
+   },
+   {
+    "title": "Skin and Bones + Hyde Park",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2006-11-07"
+   },
+   {
+    "title": "2007-11-12: Sheffield Arena, Sheffield, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2007"
+   },
+   {
+    "title": "Greatest Hits",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2007"
+   },
+   {
+    "title": "The Pretender",
+    "type": "Single",
+    "secondary": [],
+    "date": "2007-07-21"
+   },
+   {
+    "title": "Echoes, Silence, Patience & Grace",
+    "type": "Album",
+    "secondary": [],
+    "date": "2007-09-18"
+   },
+   {
+    "title": "Long Road to Ruin",
+    "type": "Single",
+    "secondary": [],
+    "date": "2007-12-03"
+   },
+   {
+    "title": "2008-09-28: Austin City Limits, Zilker Park, Austin, TX, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2008"
+   },
+   {
+    "title": "The Missing Pieces",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2008"
+   },
+   {
+    "title": "Summer’s End",
+    "type": "Single",
+    "secondary": [],
+    "date": "2008"
+   },
+   {
+    "title": "Home",
+    "type": "Single",
+    "secondary": [],
+    "date": "2008"
+   },
+   {
+    "title": "Cheer Up, Boys (Your Make Up Is Running)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2008-04-07"
+   },
+   {
+    "title": "Let It Die",
+    "type": "EP",
+    "secondary": [],
+    "date": "2008-05-06"
+   },
+   {
+    "title": "Live at Wembley Stadium",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2008-08-25"
+   },
+   {
+    "title": "Greatest Hits",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2009-10-30"
+   },
+   {
+    "title": "Greatest Hits",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2009-10-30"
+   },
+   {
+    "title": "Greatest Hits",
+    "type": "none",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2009-11-03"
+   },
+   {
+    "title": "Wheels",
+    "type": "Single",
+    "secondary": [],
+    "date": "2009-11-27"
+   },
+   {
+    "title": "Word Forward",
+    "type": "Single",
+    "secondary": [],
+    "date": "2010-02-01"
+   },
+   {
+    "title": "2011-02-07: Live at the Roxy, West Hollywood, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011"
+   },
+   {
+    "title": "2011-08-26: Rock En Seine, St-Cloud, France",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011"
+   },
+   {
+    "title": "2011-06-09: Greenfield Open Air Festival, Switzerland",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011"
+   },
+   {
+    "title": "Radiokonzert Vom 28.02. In Köln",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011"
+   },
+   {
+    "title": "Rope",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-02-25"
+   },
+   {
+    "title": "2011-02-28: Gloria Theatre, Cologne, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-02-28"
+   },
+   {
+    "title": "2011-03-24: Harbour, Goat Island, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-03-24"
+   },
+   {
+    "title": "White Limo",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-03-28"
+   },
+   {
+    "title": "2011-04-05: Studio 606, Northridge, CA",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-04"
+   },
+   {
+    "title": "Wasting Light",
+    "type": "Album",
+    "secondary": [],
+    "date": "2011-04-08"
+   },
+   {
+    "title": "Wasting Light (Bonus Tracks)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-04-12"
+   },
+   {
+    "title": "Medium Rare",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2011-04-16"
+   },
+   {
+    "title": "Radio 1 Big Weekend",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-05-14"
+   },
+   {
+    "title": "2011-04-12: Ed Sullivan Theater, New York City, NY, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-06-01"
+   },
+   {
+    "title": "Walk",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-06-17"
+   },
+   {
+    "title": "iTunes Festival: London 2011",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2011-07-22"
+   },
+   {
+    "title": "Arlandria",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-10-18"
+   },
+   {
+    "title": "These Days",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-11-01"
+   },
+   {
+    "title": "12 Days of Christmas",
+    "type": "Single",
+    "secondary": [],
+    "date": "2011-12-05"
+   },
+   {
+    "title": "Back And Forth",
+    "type": "Single",
+    "secondary": [],
+    "date": "2012"
+   },
+   {
+    "title": "2012-08-26: Little John's Farm, Reading, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2012"
+   },
+   {
+    "title": "Covers, B-Sides & Rarities",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2012"
+   },
+   {
+    "title": "Quilmes Rock Nights",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2012"
+   },
+   {
+    "title": "Bridge Burning",
+    "type": "Single",
+    "secondary": [],
+    "date": "2012-08"
+   },
+   {
+    "title": "Fortunate Son",
+    "type": "Single",
+    "secondary": [],
+    "date": "2013-05-28"
+   },
+   {
+    "title": "I Am a River",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014"
+   },
+   {
+    "title": "2014-05-05: 9:30 Club, Washington, DC, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2014"
+   },
+   {
+    "title": "Something From Nothing",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014-10-16"
+   },
+   {
+    "title": "The Feast and the Famine",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014-10-23"
+   },
+   {
+    "title": "Congregation",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014-10-30"
+   },
+   {
+    "title": "What Did I Do? / God as My Witness",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014-11-07"
+   },
+   {
+    "title": "Sonic Highways",
+    "type": "Album",
+    "secondary": [],
+    "date": "2014-11-10"
+   },
+   {
+    "title": "Two-Headed Dog",
+    "type": "Single",
+    "secondary": [],
+    "date": "2014-11-10"
+   },
+   {
+    "title": "2014-12-03: The Howard Stern Show: New York, NY, USA",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2014-12-03"
+   },
+   {
+    "title": "1996-04-03: Concert Hall, Toronto, Canada",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2014-12-22"
+   },
+   {
+    "title": "B-Sides & Rarities",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2015"
+   },
+   {
+    "title": "Live at Brixton Academy '95",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2015"
+   },
+   {
+    "title": "No Sonic Limits",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2015"
+   },
+   {
+    "title": "Greatest Hits",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2015"
+   },
+   {
+    "title": "2015-01-25: Maracanã Stadium, Rio de Janeiro, Brazil",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2015-01-25"
+   },
+   {
+    "title": "Songs From the Laundry Room",
+    "type": "EP",
+    "secondary": [],
+    "date": "2015-04-18"
+   },
+   {
+    "title": "Million Dollar Demos",
+    "type": "Album",
+    "secondary": [
+     "Demo"
+    ],
+    "date": "2015-08-04"
+   },
+   {
+    "title": "Outside",
+    "type": "Single",
+    "secondary": [],
+    "date": "2015-09-11"
+   },
+   {
+    "title": "Saint Cecilia EP",
+    "type": "EP",
+    "secondary": [],
+    "date": "2015-11-23"
+   },
+   {
+    "title": "2015-06-06: Rock AM Ring, Mendig, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2016"
+   },
+   {
+    "title": "2015-09-16: Shoreline Amphitheatre, Mountain View, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2016"
+   },
+   {
+    "title": "In America",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2017-09-19: 02 Arena, London, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2017-07-02: Rock Werchter, Werchter, Belgium",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "1995-07-26: The Fillmore, San Francisco, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2015-06-12: Ullevi Stadium, Gothenburg, Sweden",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "Tramps",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2011-09-22: Nationwide Arena, Columbus, OH, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2015-07-19: Fenway Park, Boston, MA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017"
+   },
+   {
+    "title": "2017-02-24: Cheese and Grain, Frome, England",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017-02-24"
+   },
+   {
+    "title": "Run",
+    "type": "Single",
+    "secondary": [],
+    "date": "2017-06-02"
+   },
+   {
+    "title": "2017-06-24: Glastonbury Festival of Contemporary Performing Arts",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2017-06-24"
+   },
+   {
+    "title": "The Sky Is a Neighborhood",
+    "type": "Single",
+    "secondary": [],
+    "date": "2017-08-23"
+   },
+   {
+    "title": "The Line",
+    "type": "Single",
+    "secondary": [],
+    "date": "2017-09-07"
+   },
+   {
+    "title": "Concrete and Gold",
+    "type": "Album",
+    "secondary": [],
+    "date": "2017-09-15"
+   },
+   {
+    "title": "Soldier",
+    "type": "Single",
+    "secondary": [],
+    "date": "2017-10-20"
+   },
+   {
+    "title": "Greatest Songs",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2018-06-19: Etihad Stadium, Manchester, England",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2018-06-16: Pinkpop Festival, Netherlands",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2012-09-05: The Fillmore, Charlotte, NC",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2018-10-22: Rogers Place, Edmonton, AB, Canada",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2017-08-20: Summer Sonic, ZOZO Marine Stadium Chiba, Japan",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2017-10-12: The Anthem, Washington, DC, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2002-12-05: KB Hallen, Copenhagen, Denmark",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "2018-06-03: Rock AM Ring, Nürburg, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018"
+   },
+   {
+    "title": "The Sky Is a Neighborhood (live at the BRITs)",
+    "type": "Single",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018-02-21"
+   },
+   {
+    "title": "Somersaults",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2018-09-26"
+   },
+   {
+    "title": "2019-06-21: Southside Festival, Neuhausen ob Eck, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2019-06-23: Hurricane Festival, Eichenring, Scheeßel, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2019-09-28: Rock in Rio Festival, Rio de Janeiro, Brazil",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2002-09-12: Liquid Room, Tokyo, Japan",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "The Little Box Of",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2015-03-17: iHeartRadio Theater, Burbank, CA, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2008-03-02: Jobing.com Arena, Glendale, AZ, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2000-02-04: Big Day Out Festival, Adelaide, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "2008-04-13: Makuhari Messe, Chiba, Japan",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019"
+   },
+   {
+    "title": "The Big Day Out",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019-02-15"
+   },
+   {
+    "title": "2000-01-26: Big Day Out Festival, Sydney, Australia",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019-02-15"
+   },
+   {
+    "title": "00950025",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019-07-05"
+   },
+   {
+    "title": "00111125: Live in London",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019-07-16"
+   },
+   {
+    "title": "00070725: Live at Studio 606",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2019-09-13"
+   },
+   {
+    "title": "01070725",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-09-27"
+   },
+   {
+    "title": "01020225",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-10-11"
+   },
+   {
+    "title": "00020225",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-10-18"
+   },
+   {
+    "title": "02050525",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-11-01"
+   },
+   {
+    "title": "01050525",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-11-08"
+   },
+   {
+    "title": "01999925",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-12-06"
+   },
+   {
+    "title": "00999925",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-12-13"
+   },
+   {
+    "title": "00979725",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2019-12-20"
+   },
+   {
+    "title": "Retroactive (Live Radio Broadcast)",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020"
+   },
+   {
+    "title": "00959525",
+    "type": "EP",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2020-01-03"
+   },
+   {
+    "title": "1999-11-11: Fryshuset Arenan, Stockholm, Sweden",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-01-17"
+   },
+   {
+    "title": "Foo Fighters - RAS FM Broadcast Sydney Showground Australia 26th January 2000 Part One.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-08-28"
+   },
+   {
+    "title": "Foo Fighters - RAS FM Broadcast Sydney Showground Australia 26th January 2000 Part Two.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-08-28"
+   },
+   {
+    "title": "Foo Fighters - Toronto FM Broadcast The Concert Hall Toronto Canada 3rd April 1996 Part Two.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-08-28"
+   },
+   {
+    "title": "Foo Fighters - Toronto FM Broadcast The Concert Hall Toronto Canada 3rd April 1996 Part One.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-08-28"
+   },
+   {
+    "title": "FM Broadcast Foo Fighters & Red Hot Chili Peppers",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-10-15"
+   },
+   {
+    "title": "Live On the Radio 1996",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-10-21"
+   },
+   {
+    "title": "2020-11-07: Saturday Night Live, New York, NY, USA",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2020-11-07"
+   },
+   {
+    "title": "Shame Shame",
+    "type": "Single",
+    "secondary": [],
+    "date": "2020-11-08"
+   },
+   {
+    "title": "Run Rudolph Run",
+    "type": "Single",
+    "secondary": [],
+    "date": "2020-12-15"
+   },
+   {
+    "title": "2021-08-01: Lollapalooza Festival, Chicago, IL, USA",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2021"
+   },
+   {
+    "title": "No Son of Mine",
+    "type": "Single",
+    "secondary": [],
+    "date": "2021-01-01"
+   },
+   {
+    "title": "Waiting on a War",
+    "type": "Single",
+    "secondary": [],
+    "date": "2021-01-14"
+   },
+   {
+    "title": "Medicine at Midnight",
+    "type": "Album",
+    "secondary": [],
+    "date": "2021-02-05"
+   },
+   {
+    "title": "Foo Fighters - Sydney FM Radio Broadcast Sydney RAS Showground Australia 26th January 2000.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2021-06-20"
+   },
+   {
+    "title": "Foo Fighters - Swedradio FM Broadcast Fryshuset Festival Stockholm Sweden 11th November 1999.",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2021-06-20"
+   },
+   {
+    "title": "Making a Fire (Mark Ronson Re-Version)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2021-06-25"
+   },
+   {
+    "title": "Hail Satin",
+    "type": "Album",
+    "secondary": [],
+    "date": "2021-07-17"
+   },
+   {
+    "title": "Live at the Forum",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2021-08-26"
+   },
+   {
+    "title": "Chasing Birds (Preservation Hall Jazz Band Re-Version)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2021-10-08"
+   },
+   {
+    "title": "Up In Arms: Foo Fighters Recordings",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2021-10-10"
+   },
+   {
+    "title": "2022-03-18: Lollapalooza Festival, Santiago, Chile",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2022"
+   },
+   {
+    "title": "Transmission Impossible",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2022"
+   },
+   {
+    "title": "1995-11-15: Brixton Academy, London, UK",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2022"
+   },
+   {
+    "title": "2000-08-19: Bizarre Festival, Weeze, Germany",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2022-01-28"
+   },
+   {
+    "title": "2022-03-20 - Lollapalooza Argentina",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2022-03-20"
+   },
+   {
+    "title": "Making a Fire (Mark Ronson Re-version) / Chasing Birds (Preservation Hall Jazz Band Re-version)",
+    "type": "Single",
+    "secondary": [],
+    "date": "2022-04-23"
+   },
+   {
+    "title": "The Essential Foo Fighters",
+    "type": "Album",
+    "secondary": [
+     "Compilation"
+    ],
+    "date": "2022-10-28"
+   },
+   {
+    "title": "Up In Arms: Foo Fighters",
+    "type": "Broadcast",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2022-11-09"
+   },
+   {
+    "title": "The Broadcast Collection 1996 – 2000",
+    "type": "Album",
+    "secondary": [
+     "Compilation",
+     "Live"
+    ],
+    "date": "2023"
+   },
+   {
+    "title": "Rescued",
+    "type": "Single",
+    "secondary": [],
+    "date": "2023-04-19"
+   },
+   {
+    "title": "Hey, Johnny Park: The Live Radio Collection",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2023-04-30"
+   },
+   {
+    "title": "Stacked Actors (the live radio collection)",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2023-04-30"
+   },
+   {
+    "title": "Under You",
+    "type": "Single",
+    "secondary": [],
+    "date": "2023-05-17"
+   },
+   {
+    "title": "Show Me How",
+    "type": "Single",
+    "secondary": [],
+    "date": "2023-05-25"
+   },
+   {
+    "title": "My Poor Brain",
+    "type": "Album",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2023-05-30"
+   },
+   {
+    "title": "The Teacher",
+    "type": "Single",
+    "secondary": [],
+    "date": "2023-05-30"
+   },
+   {
+    "title": "But Here We Are",
+    "type": "Album",
+    "secondary": [],
+    "date": "2023-06-02"
+   },
+   {
+    "title": "The Glass",
+    "type": "Single",
+    "secondary": [],
+    "date": "2023-11-17"
+   },
+   {
+    "title": "Today’s Song",
+    "type": "Single",
+    "secondary": [],
+    "date": "2025-07-02"
+   },
+   {
+    "title": "Are Playing Where??? Vol. I",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2025-10-03"
+   },
+   {
+    "title": "Asking for a Friend",
+    "type": "Single",
+    "secondary": [],
+    "date": "2025-10-23"
+   },
+   {
+    "title": "Your Favorite Toy",
+    "type": "Single",
+    "secondary": [],
+    "date": "2026-02-19"
+   },
+   {
+    "title": "Caught in the Echo",
+    "type": "Single",
+    "secondary": [],
+    "date": "2026-03-20"
+   },
+   {
+    "title": "Of All People",
+    "type": "Single",
+    "secondary": [],
+    "date": "2026-04-10"
+   },
+   {
+    "title": "Your Favorite Toy",
+    "type": "Album",
+    "secondary": [],
+    "date": "2026-04-24"
+   },
+   {
+    "title": "Are Playing Where??? Vol. II",
+    "type": "EP",
+    "secondary": [
+     "Live"
+    ],
+    "date": "2026-08-06"
+   }
+  ]
+ },
+ "sampleRecord": "{\"secondary-type-ids\":[],\"first-release-date\":\"1992\",\"secondary-types\":[],\"genres\":[{\"disambiguation\":\"\",\"name\":\"jazz\",\"id\":\"a715278f-1580-409f-8078-4ffbc800e08b\",\"count\":1},{\"count\":1,\"id\":\"48095aaf-c31d-4bfc-9578-8755c71d44af\",\"name\":\"latin jazz\",\"disambiguation\":\"\"}],\"rating\":{\"votes-count\":0,\"value\":null},\"title\":\"Good Vibes\",\"tags\":[{\"name\":\"jazz\",\"count\":1},{\"count\":1,\"name\":\"latin jazz\"}],\"id\":\"653d5807-c57b-3c0e-bd58-188324f1f7ec\",\"primary-type\":\"Album\",\"annotation\":null,\"relations\":[],\"disambiguation\":\"\",\"aliases\":[],\"artist-credit\":[{\"name\":\"Cal Tjader\",\"joinphrase\":\"\",\"artist\":{\"id\":\"1015b5e3-8e3d-4d78-806a-c530cf742e66\",\"aliases\":[{\"sort-name\":\"A C Tjader\",\"begin\":null,\"ended\":false,\"name\":\"A C Tjader\",\"locale\":null,\"end\":null,\"type-id\":null,\"type\":null,\"primary\":null},{\"type\":null,\"primary\":null,\"type-id\":null,\"locale\":null,\"name\":\"Cal T. Jader\",\"ended\":false,\"end\":null,\"sort-name\":\"Cal T. Jader\",\"begin\":null},{\"type\":null,\"primary\":null,\"type-id\":null,\"name\":\"Cal Tjander\",\"ended\":false,\"locale\":null,\"end\":null,\"sort-name\":\"Cal Tjander\",\"begin\":null},{\"begin\":null,\"sort-name\":\"カル・ジェイダー\",\"end\":null,\"ended\":false,\"name\":\"カル・ジェイダー\",\"locale\":\"ja\",\"type-id\":\"894afba6-2816-3c24-8072-eadb66bd04bc\",\"primary\":true,\"type\":\"Artist name\"}],\"type\":\"Person\",\"tags\":[{\"count\":1,\"name\":\"afro jazz\"},{\"name\":\"beautiful music\",\"count\":1},{\"count\":1,\"name\":\"bebop\"},{\"name\":\"composer\",\"count\":1},{\"count\":3,\"name\":\"jazz\"},{\"name\":\"jazz musicians\",\"count\":1},{\"name\":\"latin jazz\",\"count\":4},{\"name\":\"percussionists\",\"count\":1},{\"count\":1,\"name\":\"vibraphonists\"}],\"type-id\":\"b6e035f4-3ce9-331c-97df-83397230b0df\",\"genres\":[{\"count\":1,\"id\":\"ac30756b-55a7-4dc3-8908-8f94c93318d0\",\"disambiguation\":\"\",\"name\":\"bebop\"},{\"count\":3,\"name\":\"jazz\",\"disambiguation\":\"\",\"id\":\"a715278f-1580-409f-8078-4ffbc800e08b\"},{\"disambiguation\":\"\",\"name\":\"latin jazz\",\"id\":\"48095aaf-c31d-4bfc-9578-8755c71d44af\",\"count\":4}],\"disambiguation\":\"\",\"name\":\"Cal Tjader\",\"country\":\"US\",\"sort-name\":\"Tjader, Cal\"}}],\"primary-type-id\":\"f529b476-6e62-324f-b0aa-1f3e33d313fc\"}"
+}
