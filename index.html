@@ -79,20 +79,20 @@ const GENRES=['rock','pop','hip hop','dancehall','reggae','jazz','electronic','t
 const MODES={artist:'Interpret',album:'Album',title:'Songtitel',genre:'Genre'};
 const EXC=['compilation','remix','dj-mix','mixtape/street','demo','spokenword','interview','audiobook','audio drama','field recording'];
 const ZNEAR=1.4,DQ=String.fromCharCode(34),SQ=String.fromCharCode(39),BS=String.fromCharCode(92);
-const VER='16';
+const VER='17';
 const HELP=`<div class='help'><h3>Bedienungsanleitung</h3><small>VinylVerse Version ${VER} – dein Musikarchiv auf dem Globus</small>
 <h4>Kurz gesagt</h4>
 <p>Suche etwas oder wähle Land, Jahr und Genre, tippe auf <b>Los</b> – die Alben erscheinen als Cover auf dem Globus. Jedes Album steht dabei <b>einmal</b> in der Liste, und zwar mit seiner ersten Veröffentlichung. Ein Cover antippen zeigt alle Daten zum Album.</p>
 <h4>1. Suchen</h4>
 <ul><li>Links im Suchfeld wählst du die Art: <b>Interpret</b>, <b>Album</b>, <b>Songtitel</b> oder <b>Genre</b>.</li>
-<li>Ab drei Buchstaben erscheinen Vorschläge. Einen Vorschlag antippen startet die Suche sofort, sonst tippst du auf <b>Los</b>.</li>
+<li>Ab drei Buchstaben erscheinen Vorschläge. Einen Vorschlag antippen startet die Suche sofort, sonst tippst du auf <b>Los</b>. Bei einem Interpreten ohne gewählten Vorschlag nimmt die App den besten Treffer mit passendem Namen.</li>
 <li>Es wird erst geladen, wenn du auf „Los“ tippst oder einen Vorschlag wählst. Drehen und Zoomen lädt nichts.</li>
-<li>Bei Interpret, Album, Genre und Jahr zählt die App <b>Alben</b>, nicht einzelne Pressungen. Ein Interpret mit hunderten Pressungen weltweit hat also nur so viele Treffer wie Alben.</li></ul>
+<li>Bei Interpret, Album, Genre und Jahr zählt die App <b>Alben</b>, nicht einzelne Pressungen. Es werden nur <b>offizielle</b> Veröffentlichungen angezeigt, keine Bootlegs. Offizielle Live-Alben gehören dazu.</li></ul>
 <h4>2. Filter</h4>
 <ul><li><b>Land</b>, <b>Jahr</b> (ein Jahr oder ein Jahrzehnt) und <b>Genre</b> kannst du einzeln oder zusammen mit einem Suchbegriff nutzen.</li>
 <li>Nach dem Wählen eines Filters tippst du auf <b>Los</b>.</li>
 <li><b>Land allein</b> (ohne Begriff und Genre) zeigt Alben, deren <b>Original in diesem Land</b> erschien. Land zusammen mit Suchbegriff oder Genre zeigt dagegen Alben, die in diesem Land veröffentlicht wurden, auch als spätere Ausgabe.</li>
-<li><b>Alben ✓</b> zeigt nur Alben. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs und andere Veröffentlichungen dazu.</li></ul>
+<li><b>Alben ✓</b> zeigt nur Alben ohne Compilations, Remixe und Ähnliches. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs, Compilations und andere offizielle Veröffentlichungen dazu.</li></ul>
 <h4>3. Der Globus</h4>
 <ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe + und − zoomen ebenfalls, ◎ setzt die Ansicht zurück.</li>
 <li>Je näher du heranzoomst, desto mehr Cover siehst du (höchstens rund 90 in der Umgebung).</li>
@@ -102,8 +102,7 @@ const HELP=`<div class='help'><h3>Bedienungsanleitung</h3><small>VinylVerse Vers
 <h4>4. Ergebnisse</h4>
 <ul><li>Unter der Suche erscheint ein Chip mit deiner Auswahl. Ein Tipp darauf setzt alles zurück.</li>
 <li><b>Ergebnisliste</b> zeigt alle Treffer als Raster, nach Erscheinungsjahr sortiert. <b>Mehr laden (+100)</b> holt weitere Treffer, wenn es mehr gibt.</li>
-<li>Mit nur einem Land lädt die App, wenn vorhanden, das <b>Länderarchiv</b>. Das geht schnell, ist aber ein Ausschnitt und wird wöchentlich aktualisiert.</li>
-<li>Mit einem Genre erscheinen bei weit herausgezoomter Ansicht Säulen mit der Zahl der Veröffentlichungen pro Land. Eine Säule antippen zeigt Alben daraus.</li></ul>
+<li>Mit nur einem Land lädt die App, wenn vorhanden, das <b>Länderarchiv</b>. Das geht schnell, ist aber ein Ausschnitt und wird wöchentlich aktualisiert.</li></ul>
 <h4>5. Albumdetails und alle Releases</h4>
 <ul><li>Ein Cover antippen öffnet unten ein Fenster mit Titel, Interpret, Datum, Label, Barcode, Genres, Tracklist und Links. Gezeigt wird die erste offizielle Veröffentlichung des Albums.</li>
 <li>Ganz unten steht <b>Alle Releases dieses Albums</b>. Ein Tipp darauf listet alle Pressungen mit Datum, Land, Label, Format und Barcode. Eine Pressung antippen öffnet deren Details.</li>
@@ -139,9 +138,9 @@ const covOf=(a,s=250)=>a.rgItem?`https://coverartarchive.org/release-group/${a.i
 const setStatus=t=>$('#status').textContent=t;
 const netMsg=t=>{$('#net').textContent=t};
 let onlyAlb=localStorage.getItem('vvalb')!=='0';
-const OFF=()=>onlyAlb?' AND status:official AND primarytype:album':'';
+const OFF=()=>' AND status:official'+(onlyAlb?' AND primarytype:album':'');
 const albBtn=()=>{$('#alb').textContent=onlyAlb?'Alben ✓':'Alles';$('#alb').className=onlyAlb?'pri':''};
-function okRel(r){if(!onlyAlb)return true;const g=r['release-group'];if(r.status&&r.status!=='Official')return false;
+function okRel(r){if(r.status&&r.status!=='Official')return false;if(!onlyAlb)return true;const g=r['release-group'];
  if(g){if(g['primary-type']&&g['primary-type']!=='Album')return false;if((g['secondary-types']||[]).some(t=>EXC.includes(String(t).toLowerCase())))return false}return true}
 function okRG(g){if(!onlyAlb)return true;if(g['primary-type']&&g['primary-type']!=='Album')return false;return !(g['secondary-types']||[]).some(t=>EXC.includes(String(t).toLowerCase()))}
 $('#co').innerHTML=`<option value=''>Land: alle</option>`+[...C].sort((a,b)=>a[3].localeCompare(b[3],'de')).map(c=>`<option value='${c[0]}'>${esc(c[3])}</option>`).join('');
@@ -163,14 +162,13 @@ async function cprune(){const db=await dbq();if(!db)return;try{const st=db.trans
  cur.onsuccess=()=>{const c=cur.result;if(c){if(Date.now()-c.value.t>=TTL)c.delete();else all.push([c.key,c.value.t]);c.continue()}else{all.sort((a,b)=>a[1]-b[1]);all.slice(0,Math.max(0,all.length-400)).forEach(x=>st.delete(x[0]))}}}catch(e){}}
 setTimeout(cprune,4000);
 async function jget(u){const k='j|'+u,c=await cget(k);if(c!==undefined)return c;const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();cput(k,j);return j}
-let albums=[],albIds=new Set(),cnt={},pillars=[],results=[],crit=null,S=null,searchActive=false,view='far',gen=0,pgen=0,sgen=0,curDetail='',pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
+let albums=[],albIds=new Set(),cnt={},results=[],crit=null,S=null,searchActive=false,view='far',gen=0,sgen=0,curDetail='',pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
 if(typeof Globe==='undefined'){$('#err').style.display='flex'}
 const G=typeof Globe==='undefined'?null:Globe()($('#globe'));
 if(G){
 G.globeImageUrl(IMG+'earth-blue-marble.jpg').bumpImageUrl(IMG+'earth-topology.png').backgroundImageUrl(IMG+'night-sky.png')
  .globeTileEngineUrl((x,y,l)=>`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/${l}/${y}/${x}.jpeg`)
  .showAtmosphere(true).atmosphereColor('#d4d4d4').atmosphereAltitude(0.2)
- .pointLat('lat').pointLng('lng').pointAltitude('alt').pointRadius(0.5).pointColor(()=>'#f5f5f5').pointResolution(10).onPointClick(openCountry)
  .labelLat('lat').labelLng('lng').labelText(d=>d.txt).labelSize(d=>d.size).labelAltitude(d=>d.alt).labelColor(d=>d.color).labelDotRadius(0).labelResolution(2)
  .polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.45)').polygonAltitude(0.0015)
  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const e=document.createElement('div');e.className='mk';
@@ -230,7 +228,6 @@ const norm=r=>({id:r.id,title:r.title,artist:ac(r),aid:aidOf(r),date:r.date||'',
 const normRG=g=>({id:g.id,rgItem:true,title:g.title,artist:ac(g),aid:aidOf(g),date:g['first-release-date']||'',cc:'',rg:g.id});
 function cleanList(list){const l=list.filter(r=>r._ok!==false);l.sort((a,b)=>(CMall[b.cc]?1:0)-(CMall[a.cc]?1:0));
  const seen=new Set();return l.filter(r=>{const k=r.rg||(r.title+r.artist);if(seen.has(k))return false;seen.add(k);return true})}
-const fromRel=rs=>cleanList(rs.filter(okRel).map(norm));
 function place(a){const o=artCache[a.aid];if(!o||!o.ll||o.cc!==a.cc)return false;
  const k='city|'+a.cc+'|'+o.city,i=cnt[k]=(cnt[k]||0)+1,rad=Math.min(1.2,0.1+0.08*Math.sqrt(i)),an=i*2.399;
  a.lat=Math.max(-85,Math.min(85,o.ll[0]+rad*Math.sin(an)));a.lng=o.ll[1]+rad*Math.cos(an)/Math.max(.3,Math.cos(o.ll[0]*Math.PI/180));a.city=o.city;return true}
@@ -279,7 +276,7 @@ async function resolveCities(){if(resBusy||!G)return;resBusy=true;let more=false
     if(place(a))ch=true});
    $('#attr').textContent=`Heimatorte: ${stats.mb} MusicBrainz · ${stats.wd} Wikidata · ${stats.none} unbekannt`;
    saveArt();
-   if(ch&&!moving&&G&&(view==='near'||(searchActive&&!pillars.length)))G.htmlElementsData(visible())}
+   if(ch&&!moving&&G&&(view==='near'||searchActive))G.htmlElementsData(visible())}
  }catch(e){more=false;if(!e.stale||fails>=2)setTimeout(resolveCities,20000)}finally{resBusy=false}
  if(more)setTimeout(resolveCities,300)}
 function visible(){const alt=pov.altitude,R=alt<0.3?14:alt<0.7?30:alt<ZNEAR?60:180;
@@ -289,11 +286,10 @@ function labels(){const out=[],alt=pov.altitude;
  else{const R=Math.min(95,alt*45+12);
   Object.values(CMall).map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,alt>0.9?22:14).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:asc(x.c[3]),size:alt>0.6?0.36:0.3,alt:0.008,color:'rgba(205,205,205,.4)'}));
   if(alt<0.7)CITIES.map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,28).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:asc(x.c[0]),size:0.18,alt:0.006,color:'rgba(205,205,205,.35)'}))}
- if(alt>=ZNEAR)pillars.forEach(p=>out.push({lat:p.lat,lng:p.lng,txt:p.n>=1000?(p.n/1000).toFixed(1)+'k':String(p.n),size:0.5,alt:p.alt+0.012,color:'rgba(225,225,225,.85)'}));
  return out}
 if(G){let it;G.onZoom(p=>{pov=p;if(!moving){moving=true;$('#globe').classList.add('mv');G.htmlElementsData([])}gen++;clearTimeout(it);it=setTimeout(idle,280)})}
 function idle(){if(!G)return;moving=false;$('#globe').classList.remove('mv');pov=G.pointOfView();const alt=pov.altitude;view=alt<ZNEAR?'near':'far';
- const showM=view==='near'||(searchActive&&!pillars.length);G.htmlElementsData(showM?visible():[]);G.pointsData(view==='far'?pillars:[]);G.labelsData(labels());hud();
+ const showM=view==='near'||searchActive;G.htmlElementsData(showM?visible():[]);G.labelsData(labels());hud();
  setTimeout(resolveCities,800)}
 function hud(){const alt=pov.altitude,c=features.length?countryAt(pov.lat,pov.lng):null;let city='';
  if(alt<0.7){let b=null,bd=4;for(const x of CITIES){const d=dist(pov.lat,pov.lng,x[1],x[2]);if(d<bd){bd=d;b=x}}if(b)city=' · nahe '+b[0]}
@@ -323,7 +319,7 @@ async function loadStatic(cc){try{const j=await jget('data/'+cc+'.json');return 
 function showStatic(st,f,mySg){const y=f.year;
  const list=st.items.map(a=>({id:a[0],title:a[1],artist:a[2],aid:a[3],date:a[4]||'',rg:a[5],cc:st.cc})).filter(r=>!y||r.date.startsWith(y));
  S={qs:'',ep:'static',mk:null,rgs:new Set(),off:0,count:0,mySg,busy:false,label:labelOf(null,f)};
- results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(null,f);pgen++;pillars=[];chipsRender(S.label);
+ results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(null,f);chipsRender(S.label);
  const k=CMall[st.cc];if(k&&G)G.pointOfView({lat:k[1],lng:k[2],altitude:BIG.includes(st.cc)?1.2:0.8},1200);
  setStatus(n?`${n} Alben, deren Original in diesem Land erschien (Länderarchiv, Stand ${String(st.updated).slice(0,10)}) · Cover antippen für alle Daten.`:'Im Länderarchiv gibt es dazu keine Treffer.');setTimeout(idle,1300)}
 const DCN=cc=>({US:'US',GB:'UK',CZ:'Czech Republic'})[cc]||(()=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(cc)}catch(e){return cc}})();
@@ -335,19 +331,21 @@ async function discogsSearch(c,f){const p=['type=release','format=Album','per_pa
 function showDiscogs(l,label){$('#sc').innerHTML=`<h3>Discogs-Treffer</h3><small>${esc(label)} · MusicBrainz war nicht erreichbar</small><div class='grid'>${l.map(x=>`<a class='al' href='https://www.discogs.com${esc(x.uri)}' target='_blank' rel='noopener' style='text-decoration:none'><div class='c' style='background-image:url(${esc(x.thumb||'')})'></div><b>${esc(x.title)}</b>${esc(x.year||'')} ${esc(x.country||'')}</a>`).join('')||'Keine Treffer'}</div>`;$('#sheet').classList.add('open')}
 function showHelp(){$('#sc').innerHTML=HELP;$('#sheet').classList.add('open');$('#sheet').scrollTop=0}
 async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.country){setStatus('Bitte Suchbegriff eingeben oder Land, Jahr bzw. Genre wählen.');return}
- crit=c;searchActive=true;gen++;const mySg=++sgen;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
+ const mySg=++sgen;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
+ if(c&&c.mode==='artist'&&!c.id){try{const d=await mb(`artist?limit=5&query=${enc(lesc(c.q))}`,{prio:2});if(mySg!==sgen)return;const as=d.artists||[],a=as.find(x=>nz(x.name)===nz(c.q))||as[0];if(a)c={mode:'artist',q:a.name,id:a.id,cc:a.country||''}}catch(e){if(e.stale||mySg!==sgen)return}}
+ crit=c;searchActive=true;gen++;
  try{
   if(!c&&f.country&&!f.genre&&onlyAlb){const st=await loadStatic(f.country);if(mySg!==sgen)return;if(st){showStatic(st,f,mySg);return}}
   const useRG=!f.country&&!(c&&c.mode==='title');
   const ep=useRG?'release-group':(c&&c.mode==='title'?'recording':'release');
   let qs;
-  if(useRG){const cl=[rgClauses(c,f)];if(onlyAlb)cl.push('primarytype:album');qs=enc(cl.filter(Boolean).join(' AND '))}
+  if(useRG){const cl=[rgClauses(c,f),'status:official'];if(onlyAlb)cl.push('primarytype:album');qs=enc(cl.filter(Boolean).join(' AND '))}
   else{const cl=[clauses(c,f)];if(f.country&&ep==='release')cl.push('country:'+f.country);qs=enc(cl.filter(Boolean).join(' AND ')+(ep==='release'?OFF():''))}
   const mk=d=>{let l=[];
    if(useRG){l=(d['release-groups']||[]).filter(okRG).map(normRG);if(f.year)l=l.filter(g=>g.date.startsWith(f.year));
     if(c&&c.mode==='artist'&&c.cc)l.forEach(g=>{if(g.aid===c.id)g.cc=c.cc});
     l.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));return l}
-   if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!onlyAlb||!r.status||r.status==='Official').forEach(r=>l.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
+   if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!r.status||r.status==='Official').forEach(r=>l.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
    else l=d.releases.filter(okRel).map(norm);
    if(f.country)l=l.filter(r=>r.cc===f.country);return cleanList(l)};
   const d=await mb(`${ep}?limit=100&query=`+qs,{prio:2});
@@ -355,7 +353,6 @@ async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.count
   const list=mk(d);
   S={qs,ep,mk,rgs:new Set(list.map(r=>r.rg).filter(Boolean)),off:100,count:d.count||0,mySg,busy:false,label:labelOf(c,f)};
   results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(c,f);
-  if(f.genre)buildPillars(f.genre,f.year,f.country);else{pgen++;pillars=[]}
   chipsRender(S.label);
   if(!list.length){setStatus('Keine Treffer.');idle();return}
   if(!useRG&&!n){setStatus(`${list.length} Treffer, aber keiner mit Länderzuordnung – siehe Liste.`);showList(list,'Ergebnisse');idle();return}
@@ -370,18 +367,9 @@ async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.count
    try{const l=await discogsSearch(c,f);if(mySg!==sgen)return;setStatus(`${l.length} Discogs-Treffer (MusicBrainz ausgelastet).`);showDiscogs(l,labelOf(c,f))}
    catch(er){setStatus('Fehler: '+e.message+' / Discogs: '+er.message)}return}
   setStatus('Fehler: '+e.message)}}
-function clearSearch(){crit=null;S=null;searchActive=false;gen++;pgen++;sgen++;pillars=[];results=[];albums=[];albIds.clear();cnt={};$('#yr').value='';$('#gn').value='';$('#co').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Zurückgesetzt. Begriff eingeben oder Filter wählen und „Los“ tippen.');idle()}
+function clearSearch(){crit=null;S=null;searchActive=false;gen++;sgen++;results=[];albums=[];albIds.clear();cnt={};$('#yr').value='';$('#gn').value='';$('#co').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Zurückgesetzt. Begriff eingeben oder Filter wählen und „Los“ tippen.');idle()}
 function chipsRender(label){$('#chips').innerHTML=label?`<span class='chip' data-act='reset'>${esc(label)} ✕</span><span class='chip g' data-act='list'>Ergebnisliste (${results.length})</span>${S&&S.off<S.count?`<span class='chip g' data-act='more'>Mehr laden (+100)</span>`:''}`:''}
-async function buildPillars(g,y,country){const my=++pgen;pillars=[];const t={stale:()=>my!==pgen};
- for(const c of C){if(my!==pgen)return;if(country&&c[0]!==country)continue;const key=`release?limit=1&query=`+enc(`tag:${lq(g)} AND country:${c[0]}`+(y?` AND date:${dtf(y)}`:'')+OFF());let n;
-  try{const d=await mb(key,{prio:-1,tok:t});n=d.count}
-  catch(e){return}
-  n=+n;if(n>0){pillars.push({cc:c[0],cn:c[3],genre:g,n,lat:c[1],lng:c[2],alt:Math.min(0.6,0.02+Math.log10(n+1)*0.09)});if(view==='far'){G.pointsData(pillars);G.labelsData(labels())}}}}
 function showList(list,title,sub=''){$('#sc').innerHTML=`<h3>${esc(title)}</h3><small>${esc(sub)}</small><div class='grid'>${list.map(r=>`<div class='al' data-id='${esc(r.id)}'${r.rgItem?` data-rg='1'`:''}><div class='c' style='background-image:url(${covOf(r)})'></div><b>${esc(r.title)}</b>${esc(r.artist)}<br>${esc(r.date)}</div>`).join('')||'Keine Treffer'}</div>`;$('#sheet').classList.add('open')}
-async function openCountry(p){ctl().autoRotate=false;G.pointOfView({lat:p.lat,lng:p.lng,altitude:1.2},900);$('#sc').innerHTML=`<h3>${esc(cap(p.genre))} · ${esc(p.cn)}</h3>Lade…`;$('#sheet').classList.add('open');const f=filters();
- try{const d=await mb('release?limit=60&query='+enc(`tag:${lq(p.genre)} AND country:${p.cc}`+(f.year?` AND date:${dtf(f.year)}`:'')+OFF()),{prio:2});
-  const l=fromRel(d.releases).slice(0,30);
-  showList(l,`${cap(p.genre)} · ${p.cn}`,`${p.n.toLocaleString('de')} Releases – ${l.length} Alben angezeigt. Antippen für alle Daten.`)}catch(e){$('#sc').innerHTML='Fehler: '+esc(e.message)}}
 function fly(lat,lng,alt){ctl().autoRotate=false;$('#sheet').classList.remove('open');G.pointOfView({lat,lng,altitude:alt},1500);setTimeout(idle,1600)}
 function showPlaces(){const ch=(n,la,lo,al)=>`<span class='chip g' data-fly='${la},${lo},${al}'>${esc(n)}</span>`;
  $('#sc').innerHTML=`<h3>Orte</h3><small>Antippen = Globus fliegt dorthin</small><div style='margin-top:8px'><span class='chip' data-act='loc'>Mein Standort</span></div><h4>Kontinente</h4>${REG.map(r=>ch(r[0],r[1],r[2],r[3])).join('')}<h4>Länder</h4>${C.map(c=>ch(c[3],c[1],c[2],0.9)).join('')}<h4>Musikstädte</h4>${CITIES.map(c=>ch(c[0],c[1],c[2],0.35)).join('')}`;
@@ -430,7 +418,7 @@ if(!localStorage.getItem('vvtip')){$('#tip').style.display='block'}$('#tipx').on
 function codeVariants(c){const v=[c];if(c.length===12)v.push('0'+c);if(c.length===13&&c[0]==='0')v.push(c.slice(1));return v}
 async function byBarcode(code){code=code.replace(/[^0-9]/g,'');if(!code)return;ctl().autoRotate=false;setStatus('Barcode '+code+' wird gesucht…');
  try{const q=codeVariants(code).map(x=>'barcode:'+x).join(' OR ');const d=await mb('release?limit=10&query='+enc(q),{prio:3});
-  if(d.releases.length){const l=d.releases.map(norm);sgen++;S=null;searchActive=true;results=l;albums=[];albIds.clear();cnt={};addAlbums(l);chipsRender('Barcode '+code);pillars=[];
+  if(d.releases.length){const l=d.releases.map(norm);sgen++;S=null;searchActive=true;results=l;albums=[];albIds.clear();cnt={};addAlbums(l);chipsRender('Barcode '+code);
    if(albums[0])G.pointOfView({lat:albums[0].lat,lng:albums[0].lng,altitude:0.9},1200);setTimeout(idle,1300);setStatus(`${d.releases.length} Treffer für ${code}.`);openDetail(d.releases[0].id)}
   else{setStatus(`Barcode ${code} erkannt, aber nicht in MusicBrainz eingetragen.`);
    $('#sc').innerHTML=`<h3>Barcode ${esc(code)}</h3><p>Der Code wurde gelesen, ist aber in MusicBrainz nicht hinterlegt (versucht: ${esc(codeVariants(code).join(', '))}).</p>
