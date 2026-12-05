@@ -1,0 +1,43 @@
+  <h4>Eckdaten</h4>${kv([['Typ',esc([rg['primary-type'],...(rg['secondary-types']||[])].filter(Boolean).join(' / '))],['Erstveröffentl.',esc(rg['first-release-date'])],['Diese Pressung',esc([d.date,d.country].filter(Boolean).join(' · '))],['Status',esc(d.status)],['Label',esc(lb)],['Auf dem Globus',esc(where)],['Barcode',esc(d.barcode)],['ASIN',esc(d.asin)],['Verpackung',esc(d.packaging)],['Sprache',esc(tr.language)],['Schrift',esc(tr.script)],['Hinweis',esc(d.disambiguation||rg.disambiguation)],['Qualität',esc(d.quality)],['MBID',`<small>${esc(id)}</small>`]])}
+  ${gen2.length?`<h4>Genres &amp; Tags</h4>${gen2.map(x=>`<span class='tag'>${esc(x)}</span>`).join('')}`:''}
+  <h4>Tracklist</h4>${media||'–'}${links?`<h4>Links</h4><ul>${links}</ul>`:''}
+  <p><a href='https://musicbrainz.org/release/${esc(id)}' target='_blank'>Auf MusicBrainz öffnen</a></p>
+  <div class='row'>${rg.id?`<button id='ar'>Alle Releases dieses Albums</button>`:''}<button id='bd'>Discogs-Pressungen</button></div><div id='arl'></div><div id='ex'></div>`;
+  enrich(id,d.title,((d['artist-credit']||[])[0]||{}).name||'');
+  if(rg.id)$('#ar').onclick=async()=>{const box=$('#arl');box.innerHTML='Lade alle Releases …';
+   try{const rels=(await relsOf(rg.id)).slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+    box.innerHTML=`<h4>Alle Releases (${rels.length})</h4>`+rels.map(r=>{const fm=[...new Set((r.media||[]).map(m=>m.format).filter(Boolean))].join(', '),lab=[...new Set((r['label-info']||[]).map(l=>l.label&&l.label.name).filter(Boolean))].join(', ');
+     return `<div class='row2 rl' data-rel='${esc(r.id)}'><b>${esc(r.date||'?')} · ${esc(r.country||'–')}</b> ${esc(r.title)}<br><small>${esc([r.status,fm,lab,r.barcode].filter(Boolean).join(' · '))}</small></div>`}).join('')}
+   catch(er){box.textContent='Fehler: '+er.message}};
+  $('#bd').onclick=async()=>{$('#ex').innerHTML='Lade Discogs…';try{
+   const q=d.barcode?`barcode=${enc(d.barcode)}`:`q=${enc(d.title+' '+ac(d))}`;const r=await dc(`database/search?${q}&type=release&per_page=10`);
+   const first=r.results[0];let det='';if(first){try{const x=await dc(`releases/${first.id}`);det=`<h4>Erster Treffer im Detail</h4>${kv([['Formate',esc((x.formats||[]).map(f=>f.name+' '+(f.descriptions||[]).join(' ')).join(', '))],['Identifier',esc((x.identifiers||[]).map(i=>i.type+': '+i.value).join(' | '))],['Genres',esc((x.genres||[]).join(', '))],['Styles',esc((x.styles||[]).join(', '))],['Besitzer/Wunschliste',esc(((x.community&&x.community.have)??'')+' / '+((x.community&&x.community.want)??''))],['Notizen',esc((x.notes||'').slice(0,600))]])}`}catch(er){det='<small>Detail: '+esc(er.message)+'</small>'}}
+   $('#ex').innerHTML=`<h4>Discogs (${(r.pagination&&r.pagination.items)??r.results.length})</h4>`+r.results.map(x=>`<div class='row2'><b>${esc(x.title)}</b><br><small>${esc((x.format||[]).join(', '))} · ${esc((x.label||[])[0]||'')} · ${esc(x.country||'')} ${esc(x.year||'')} · ${esc(x.catno||'')} · <a href='https://www.discogs.com${esc(x.uri)}' target='_blank'>Discogs</a></small></div>`).join('')+det}catch(er){$('#ex').innerHTML='Fehler: '+esc(er.message)}}}
+ catch(e){if(!e.stale)$('#sc').innerHTML='Fehler: '+esc(e.message)}}
+let stream=null,reader=null,loop=null,frames=0;
+function stopScan(){clearInterval(loop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(reader){try{reader.reset()}catch(e){}reader=null}$('#scan').style.display='none'}
+function found(c){stopScan();byBarcode(c)}
+async function loadZX(){if(window.ZXing)return;for(const u of['https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js','https://unpkg.com/@zxing/library@latest/umd/index.min.js']){
+ try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.ZXing)return}catch(e){}}throw Error('ZXing nicht ladbar')}
+function zxHints(){const h=new Map(),F=ZXing.BarcodeFormat;h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);return h}
+async function startScan(){$('#scan').style.display='flex';$('#sm').textContent='Kamera wird gestartet…';const v=$('#vid');
+ try{if('BarcodeDetector' in window){const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});v.srcObject=stream;await v.play();$('#sm').textContent='Barcode ins Bild halten (15–25 cm, gutes Licht)…';
+   loop=setInterval(async()=>{try{const r=await det.detect(v);if(r.length)found(r[0].rawValue)}catch(e){}},250)}
+  else{await loadZX();reader=new ZXing.BrowserMultiFormatReader(zxHints(),250);$('#sm').textContent='Barcode ins Bild halten (15–25 cm, gutes Licht)…';
+   const cb=res=>{if(res)found(res.getText())};
+   if(typeof reader.decodeFromConstraints==='function')reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}},'vid',cb);
+   else reader.decodeFromVideoDevice(undefined,'vid',cb)}}
+ catch(e){$('#sm').textContent='Kamera nicht verfügbar ('+e.message+') – nutze das Foto oder tippe den Barcode ein.'}}
+async function scanPhoto(file){if(!file)return;$('#sm').textContent='Foto wird gelesen…';
+ try{if('BarcodeDetector' in window){const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const r=await det.detect(await createImageBitmap(file));if(r.length)return found(r[0].rawValue);throw Error('kein Code')}
+  await loadZX();const url=URL.createObjectURL(file);const rd=new ZXing.BrowserMultiFormatReader(zxHints());const res=await rd.decodeFromImageUrl(url);URL.revokeObjectURL(url);found(res.getText())}
+ catch(e){$('#sm').textContent='Auf dem Foto wurde kein Barcode erkannt. Näher ran, scharf und gut beleuchtet – oder Nummer eintippen.'}}
+$('#cam').onclick=startScan;$('#sx').onclick=stopScan;$('#bgo').onclick=()=>{const c=$('#bc').value;stopScan();byBarcode(c)};
+$('#phb').onclick=()=>$('#ph').click();$('#ph').onchange=e=>scanPhoto(e.target.files[0]);
+function startLoc(){if(!G||!navigator.geolocation)return;
+ try{const c=JSON.parse(localStorage.getItem('vvpos')||'null');if(c){G.pointOfView({lat:c[0],lng:c[1],altitude:1.6});ctl().autoRotate=false}}catch(e){}
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;localStorage.setItem('vvpos',JSON.stringify([la,lo]));if(searchActive)return;ctl().autoRotate=false;G.pointOfView({lat:la,lng:lo,altitude:0.9},2200);setTimeout(idle,2300)},()=>{},{timeout:8000,maximumAge:600000})}
+startLoc();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<meta name='theme-color' content='#000000'><link rel='manifest' href='manifest.json'><title>VinylVerse</title>
+<style>
+:root{--p:rgba(18,18,18,.82);--b:#3a3a3a;--t:#f2f2f2;--d:#9a9a9a;--h:#262626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--t);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+#globe{position:fixed;inset:0;touch-action:none}
+#globe .mk{transition:opacity .25s}#globe.mv .mk{opacity:0}
+#ui{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top) + 6px) 8px 0;pointer-events:none;max-width:560px;margin:0 auto}
+.panel{pointer-events:auto;background:var(--p);border:1px solid var(--b);border-radius:16px;padding:6px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative}
+form{display:flex;gap:5px;margin:0}.inw{position:relative;flex:1;min-width:0}
+input,select{height:38px;border-radius:19px;border:1px solid var(--b);background:#111;color:var(--t);font-size:16px;padding:0 12px;width:100%;outline:none}
+input:focus,select:focus{border-color:#fff}
+#m{width:auto;max-width:104px;flex:none;padding:0 6px}
+#clr{position:absolute;right:2px;top:2px;width:34px;height:34px;min-width:0;padding:0;background:transparent;color:var(--d);border:0}
+button{height:38px;min-width:38px;border:1px solid var(--b);border-radius:19px;background:var(--h);color:var(--t);font-size:13px;padding:0 12px;cursor:pointer;font-family:inherit}
+button.pri{background:#fff;color:#000;border-color:#fff;font-weight:600}button:active{opacity:.7}
+.row{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}.row select{flex:1;min-width:30%;height:32px;border-radius:16px;padding:0 10px}.row button{flex:none;height:32px;border-radius:16px;padding:0 10px}
+#dd{position:absolute;left:6px;right:6px;top:52px;background:#101010;border:1px solid var(--b);border-radius:14px;max-height:46vh;overflow-y:auto;z-index:8;box-shadow:0 12px 30px #000}
+.dt{padding:8px 14px 2px;font-size:11px;color:var(--d);text-transform:uppercase;letter-spacing:.08em}
+.di{padding:9px 14px;border-bottom:1px solid #1f1f1f;cursor:pointer;min-height:42px}.di:active,.di:hover{background:var(--h)}
+.di b{display:block;font-weight:500}.di small{color:var(--d)}.df{padding:10px 14px;display:flex;gap:16px;font-size:13px;color:var(--d)}.df span{cursor:pointer;text-decoration:underline}
+#chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}#chips:empty{display:none}
+.chip{display:inline-block;padding:5px 11px;margin:3px 3px 0 0;border-radius:15px;background:#fff;color:#000;font-size:13px;cursor:pointer}.chip.g{background:var(--h);color:var(--t);border:1px solid var(--b)}
+#status{font-size:11px;color:var(--d);padding:4px 5px 0;min-height:18px}
+#net{font-size:11px;color:#e8c36a;padding:0 5px}#net:empty{display:none}
+#prog{height:2px;margin:3px 5px 0;background:transparent;overflow:hidden;border-radius:2px}#prog.on{background:#222}#prog.on::after{content:'';display:block;height:100%;width:30%;background:#fff;animation:pg 1s infinite linear}
+@keyframes pg{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+#hud{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:4;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:6px 10px;font-size:11px;color:var(--d);backdrop-filter:blur(10px);pointer-events:none;max-width:58vw}
+#hud b{display:block;color:#fff;font-size:13px;font-weight:600}
+#ctl{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:4;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+#ctl button{width:42px;height:42px;border-radius:50%;padding:0;font-size:20px;background:var(--p);backdrop-filter:blur(10px)}
+#ctl button.pill{width:auto;border-radius:21px;padding:0 16px;font-size:14px;font-weight:600;background:#fff;color:#000}
+#tip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);z-index:7;background:#fff;color:#000;border-radius:16px;padding:12px 16px;font-size:13px;max-width:86vw;text-align:center;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:66vh;z-index:9;transform:translateY(105%);transition:transform .3s;background:#0c0c0cf5;backdrop-filter:blur(16px);border-radius:22px 22px 0 0;border-top:1px solid var(--b);padding:16px 14px calc(env(safe-area-inset-bottom) + 18px);overflow-y:auto;font-size:14px;max-width:760px;margin:0 auto}
+#sheet.open{transform:none}#x{position:absolute;right:10px;top:10px;z-index:2;height:36px}
+h3{margin:0 50px 4px 0}h4{margin:16px 0 4px;color:#bdbdbd;font-weight:600;letter-spacing:.04em}small,.dim{color:var(--d)}a{color:#fff}
+.help p,.help li{line-height:1.5}.help ul{padding-left:20px;margin:4px 0}.help b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}@media(min-width:600px){.grid{grid-template-columns:repeat(5,1fr)}}
+.al{font-size:11px;color:#bbb;cursor:pointer}.al .c{aspect-ratio:1;border-radius:8px;background:#222 center/cover;box-shadow:0 8px 18px #000a;margin-bottom:4px}.al b{display:block;color:#fff;font-weight:500}
+.hd{display:flex;gap:12px}.hd .cv{width:110px;height:110px;flex:none;border-radius:8px;background:#222 center/cover}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.kv span:nth-child(odd){color:var(--d)}
+.tag{display:inline-block;padding:3px 10px;margin:2px;border-radius:12px;background:#2a2a2a;font-size:12px}
+.wk{margin-top:4px}.wk::after{content:'';display:block;clear:both}.wk img{float:right;width:84px;border-radius:8px;margin:0 0 6px 10px}.wk p{margin:6px 0;line-height:1.45}
+ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bottom:1px solid #222}.rl{cursor:pointer}.rl:active{background:var(--h)}
+#scan{position:fixed;inset:0;z-index:12;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+#scan video{width:100%;max-width:420px;border-radius:16px;background:#111}
+#scan .row{width:100%;max-width:420px}#scan input{height:42px}#scan button{height:42px}
+#attr{position:fixed;right:60px;bottom:calc(env(safe-area-inset-bottom) + 2px);font-size:9px;color:#555;z-index:3;pointer-events:none;text-align:right;max-width:55vw}
+#err{display:none;position:fixed;inset:0;z-index:20;background:#000;align-items:center;justify-content:center;text-align:center;padding:30px}
+</style></head><body>
+<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Discogs · Wikipedia · Wikidata · TheAudioDB · Open-Meteo</div>
+<div id='err'>Die 3D-Erde konnte nicht geladen werden (WebGL oder Internet prüfen) und die Seite neu laden.</div>
+<div id='ui'><div class='panel'>
+ <form id='f' autocomplete='off'><select id='m' aria-label='Suchart'><option value='artist'>Interpret</option><option value='album'>Album</option><option value='title'>Songtitel</option><option value='genre'>Genre</option></select>
+ <div class='inw'><input id='q' placeholder='Interpret suchen…' aria-label='Suchbegriff' enterkeyhint='search' autocapitalize='off'><button type='button' id='clr' hidden aria-label='Eingabe löschen'>✕</button></div>
+ <button class='pri' aria-label='Suchen'>Los</button><button type='button' id='cam' aria-label='Barcode scannen'>Scan</button></form>
+ <div id='dd' hidden></div>
+ <div class='row'><select id='co' aria-label='Land'></select><select id='yr' aria-label='Jahr'></select><select id='gn' aria-label='Genre'></select><button type='button' id='alb' aria-label='Nur Alben oder alle Releases'>Alben ✓</button><button type='button' id='hist'>Verlauf</button></div>
+ <div id='chips'></div><div id='status'>Begriff eingeben oder Land, Jahr, Genre wählen und auf „Los“ tippen.</div><div id='net'></div><div id='prog'></div>
+</div></div>
+<div id='hud'><b id='h1'>Weltansicht</b><span id='h2'></span></div>
+<div id='ctl'><button id='pl' class='pill'>Orte</button><button id='hp' aria-label='Anleitung'>?</button><button id='zi' aria-label='Hineinzoomen'>+</button><button id='zo' aria-label='Herauszoomen'>−</button><button id='rs' aria-label='Ansicht zurücksetzen'>◎</button></div>
+<div id='tip'>Ziehen = drehen · Zwei Finger = zoomen · Suchen oder Filter wählen, dann „Los“ · Cover antippen = alle Daten · „?“ = Anleitung<br><u id='tipx'>Verstanden</u></div>
+<div id='sheet'><button id='x' aria-label='Schließen'>✕</button><div id='sc'></div></div>
+<div id='scan'><video id='vid' playsinline muted></video><div class='dim' id='sm'>Barcode ins Bild halten (15–25 cm, gutes Licht)…</div>
+ <div class='row'><input id='bc' inputmode='numeric' placeholder='oder Barcode eintippen'><button id='bgo' class='pri'>OK</button></div>
+ <div class='row'><button id='phb'>Foto vom Barcode aufnehmen</button><input type='file' id='ph' accept='image/*' capture='environment' hidden><button id='sx'>Abbrechen</button></div></div>
+<script src='https://unpkg.com/globe.gl'></script>
+<script src='extras.js'></script>
+<script src='extras2.js'></script>
+<script src='extras3.js'></script>
+<script src='extras4.js'></script>
+<script src='extras5.js'></script>
+<script>
+const C=[['US',39,-98,'USA'],['GB',54,-2,'Großbritannien'],['DE',51,10,'Deutschland'],['FR',46,2,'Frankreich'],['JP',36,138,'Japan'],['CA',56,-106,'Kanada'],['AU',-25,134,'Australien'],['SE',62,15,'Schweden'],['NL',52,5,'Niederlande'],['IT',42,12,'Italien'],['ES',40,-4,'Spanien'],['BR',-10,-52,'Brasilien'],['RU',60,90,'Russland'],['NO',61,9,'Norwegen'],['FI',64,26,'Finnland'],['DK',56,10,'Dänemark'],['BE',50.6,4.6,'Belgien'],['AT',47.5,14,'Österreich'],['CH',47,8,'Schweiz'],['PL',52,19,'Polen'],['MX',23,-102,'Mexiko'],['AR',-34,-64,'Argentinien'],['JM',18.1,-77.3,'Jamaika'],['KR',36,128,'Südkorea'],['IN',21,78,'Indien'],['ZA',-29,24,'Südafrika'],['NZ',-41,174,'Neuseeland'],['IE',53,-8,'Irland'],['PT',39.5,-8,'Portugal'],['GR',39,22,'Griechenland'],['TR',39,35,'Türkei'],['CN',35,103,'China'],['CZ',49.8,15.5,'Tschechien'],['HU',47,19,'Ungarn'],['CU',21.5,-79,'Kuba'],['CO',4,-73,'Kolumbien'],['CL',-33,-71,'Chile'],['NG',9,8,'Nigeria'],['UA',49,32,'Ukraine'],['IL',31,35,'Israel'],['EG',26,30,'Ägypten'],['ID',-2,118,'Indonesien'],['TH',15,101,'Thailand'],['IS',65,-18,'Island'],['RO',46,25,'Rumänien'],['HR',45,16,'Kroatien'],['TT',10.5,-61.3,'Trinidad']];
+const CMall=Object.fromEntries(C.map(c=>[c[0],c]));
+const BIG=['US','CA','RU','CN','AU','BR','IN','AR','MX'];
+const CONT=[['Europa',50,15],['Asien',45,90],['Afrika',5,20],['Nordamerika',45,-100],['Südamerika',-15,-60],['Ozeanien',-25,140],['Antarktis',-80,0]];
+const REG=[['Europa',50,15,1.7],['Nordamerika',45,-100,1.9],['Südamerika',-15,-60,1.9],['Afrika',5,20,1.9],['Asien',40,90,2.0],['Ozeanien',-25,140,1.8]];
+const CITIES=[['London',51.5,-0.12],['Manchester',53.48,-2.24],['Liverpool',53.41,-2.99],['Glasgow',55.86,-4.25],['Dublin',53.35,-6.26],['Paris',48.86,2.35],['Berlin',52.52,13.4],['Hamburg',53.55,9.99],['Köln',50.94,6.96],['Düsseldorf',51.23,6.78],['Dortmund',51.51,7.47],['München',48.14,11.58],['Wien',48.21,16.37],['Zürich',47.37,8.54],['Amsterdam',52.37,4.9],['Brüssel',50.85,4.35],['Kopenhagen',55.68,12.57],['Stockholm',59.33,18.07],['Oslo',59.91,10.75],['Helsinki',60.17,24.94],['Warschau',52.23,21.01],['Prag',50.08,14.44],['Budapest',47.5,19.04],['Rom',41.9,12.5],['Mailand',45.46,9.19],['Madrid',40.42,-3.7],['Barcelona',41.39,2.17],['Lissabon',38.72,-9.14],['Athen',37.98,23.73],['Istanbul',41.01,28.98],['Moskau',55.76,37.62],['New York',40.71,-74.01],['Los Angeles',34.05,-118.24],['Chicago',41.88,-87.63],['Detroit',42.33,-83.05],['Nashville',36.16,-86.78],['Memphis',35.15,-90.05],['New Orleans',29.95,-90.07],['Seattle',47.61,-122.33],['Atlanta',33.75,-84.39],['Toronto',43.65,-79.38],['Montreal',45.5,-73.57],['Mexiko-Stadt',19.43,-99.13],['Havanna',23.11,-82.37],['Kingston',17.97,-76.79],['Port of Spain',10.66,-61.51],['Bogotá',4.71,-74.07],['São Paulo',-23.55,-46.63],['Rio de Janeiro',-22.91,-43.17],['Buenos Aires',-34.6,-58.38],['Lagos',6.52,3.38],['Accra',5.6,-0.19],['Kairo',30.04,31.24],['Nairobi',-1.29,36.82],['Johannesburg',-26.2,28.05],['Mumbai',19.08,72.88],['Bangkok',13.76,100.5],['Jakarta',-6.2,106.85],['Seoul',37.57,126.98],['Tokio',35.68,139.69],['Osaka',34.69,135.5],['Shanghai',31.23,121.47],['Sydney',-33.87,151.21],['Melbourne',-37.81,144.96],['Auckland',-36.85,174.76]];
+const GENRES=['rock','pop','hip hop','dancehall','reggae','jazz','electronic','techno','house','metal','punk','soul','funk','blues','classical','country','folk','disco','ambient','drum and bass','krautrock','schlager','latin','afrobeat','trap','indie','r&b','ska','dub','trance','grunge','new wave','hardcore','gospel','world'];
+const MODES={artist:'Interpret',album:'Album',title:'Songtitel',genre:'Genre'};
+const EXC=['compilation','remix','dj-mix','mixtape/street','demo','spokenword','interview','audiobook','audio drama','field recording'];
+const ZNEAR=1.4,DQ=String.fromCharCode(34),SQ=String.fromCharCode(39),BS=String.fromCharCode(92);
+const VER='17';
+const HELP=`<div class='help'><h3>Bedienungsanleitung</h3><small>VinylVerse Version ${VER} – dein Musikarchiv auf dem Globus</small>
+<h4>Kurz gesagt</h4>
+<p>Suche etwas oder wähle Land, Jahr und Genre, tippe auf <b>Los</b> – die Alben erscheinen als Cover auf dem Globus. Jedes Album steht dabei <b>einmal</b> in der Liste, und zwar mit seiner ersten Veröffentlichung. Ein Cover antippen zeigt alle Daten zum Album.</p>
+<h4>1. Suchen</h4>
+<ul><li>Links im Suchfeld wählst du die Art: <b>Interpret</b>, <b>Album</b>, <b>Songtitel</b> oder <b>Genre</b>.</li>
+<li>Ab drei Buchstaben erscheinen Vorschläge. Einen Vorschlag antippen startet die Suche sofort, sonst tippst du auf <b>Los</b>. Bei einem Interpreten ohne gewählten Vorschlag nimmt die App den besten Treffer mit passendem Namen.</li>
+<li>Es wird erst geladen, wenn du auf „Los“ tippst oder einen Vorschlag wählst. Drehen und Zoomen lädt nichts.</li>
+<li>Bei Interpret, Album, Genre und Jahr zählt die App <b>Alben</b>, nicht einzelne Pressungen. Es werden nur <b>offizielle</b> Veröffentlichungen angezeigt, keine Bootlegs. Offizielle Live-Alben gehören dazu.</li></ul>
+<h4>2. Filter</h4>
+<ul><li><b>Land</b>, <b>Jahr</b> (ein Jahr oder ein Jahrzehnt) und <b>Genre</b> kannst du einzeln oder zusammen mit einem Suchbegriff nutzen.</li>
+<li>Nach dem Wählen eines Filters tippst du auf <b>Los</b>.</li>
+<li><b>Land allein</b> (ohne Begriff und Genre) zeigt Alben, deren <b>Original in diesem Land</b> erschien. Land zusammen mit Suchbegriff oder Genre zeigt dagegen Alben, die in diesem Land veröffentlicht wurden, auch als spätere Ausgabe.</li>
+<li><b>Alben ✓</b> zeigt nur Alben ohne Compilations, Remixe und Ähnliches. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs, Compilations und andere offizielle Veröffentlichungen dazu.</li></ul>
+<h4>3. Der Globus</h4>
+<ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe + und − zoomen ebenfalls, ◎ setzt die Ansicht zurück.</li>
+<li>Je näher du heranzoomst, desto mehr Cover siehst du (höchstens rund 90 in der Umgebung).</li>
+<li>Die Cover liegen im Heimatland und, sobald bekannt, in der Heimatstadt der Band. Das Ermitteln der Heimatorte dauert nach einer Suche einige Sekunden. Alben ohne bekannten Heimatort stehen nur in der Ergebnisliste.</li>
+<li>Unten links siehst du, über welchem Land und welcher Stadt der Globus gerade steht.</li>
+<li><b>Orte</b> springt zu Kontinenten, Ländern, Musikstädten oder deinem Standort.</li></ul>
+<h4>4. Ergebnisse</h4>
+<ul><li>Unter der Suche erscheint ein Chip mit deiner Auswahl. Ein Tipp darauf setzt alles zurück.</li>
+<li><b>Ergebnisliste</b> zeigt alle Treffer als Raster, nach Erscheinungsjahr sortiert. <b>Mehr laden (+100)</b> holt weitere Treffer, wenn es mehr gibt.</li>
+<li>Mit nur einem Land lädt die App, wenn vorhanden, das <b>Länderarchiv</b>. Das geht schnell, ist aber ein Ausschnitt und wird wöchentlich aktualisiert.</li></ul>
+<h4>5. Albumdetails und alle Releases</h4>
+<ul><li>Ein Cover antippen öffnet unten ein Fenster mit Titel, Interpret, Datum, Label, Barcode, Genres, Tracklist und Links. Gezeigt wird die erste offizielle Veröffentlichung des Albums.</li>
+<li>Ganz unten steht <b>Alle Releases dieses Albums</b>. Ein Tipp darauf listet alle Pressungen mit Datum, Land, Label, Format und Barcode. Eine Pressung antippen öffnet deren Details.</li>
+<li>Automatisch dazu: ein Text aus <b>Wikipedia</b> zum Album und zum Interpreten (deutsch, sonst englisch) und Angaben von <b>TheAudioDB</b>. Passt kein Artikel sicher, erscheint keiner.</li>
+<li><b>Discogs-Pressungen</b> zeigt Pressungen und Katalognummern. Dafür brauchst du einen Discogs-Token (siehe unten).</li></ul>
+<h4>6. Barcode-Scan</h4>
+<p>Tippe auf <b>Scan</b> und halte den Barcode einer Platte oder CD 15–25 cm vor die Kamera. Klappt das nicht, kannst du ein Foto aufnehmen oder die Nummer eintippen.</p>
+<h4>7. Verlauf und Token</h4>
+<ul><li><b>Verlauf</b> zeigt deine letzten Suchen zum erneuten Aufrufen. Dort kannst du ihn auch löschen.</li>
+<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser. Er schaltet die Discogs-Pressungen frei und dient als Ausweichsuche, wenn MusicBrainz überlastet ist.</li></ul>
+<h4>8. Wenn es hakt</h4>
+<ul><li><b>⚠ MusicBrainz ausgelastet</b>: Die Datenbank ist gerade überlastet. Die App wartet und versucht es bis zu dreimal erneut. Bereits geladene Suchen kommen aus dem Zwischenspeicher (sieben Tage).</li>
+<li>Mit Discogs-Token zeigt die App bei Überlastung eine Treffer-Liste von Discogs. Die Treffer haben dann keinen Globus-Platz.</li>
+<li>Bleibt es dabei, hilft später erneut versuchen oder ein Land aus dem Länderarchiv.</li>
+<li>Siehst du „MusicBrainz 400“ mit Text, schick die Meldung dem Entwickler.</li></ul>
+<h4>9. Datenquellen und Datenschutz</h4>
+<ul><li>Daten: <a href='https://musicbrainz.org' target='_blank' rel='noopener'>MusicBrainz</a> (Alben), Wikipedia, Wikidata und Open-Meteo (Heimatorte), TheAudioDB, Discogs, Cover Art Archive (Cover), NASA und Natural Earth (Karte).</li>
+<li>Verlauf, Token, Standort und Zwischenspeicher bleiben nur in deinem Browser. Es gibt kein Konto und keine Werbung.</li>
+<li>Die Daten sind nicht immer vollständig oder richtig.</li></ul>
+<h4>10. Über VinylVerse</h4>
+<ul><li><b>Entwickler:</b> Sebastian (GitHub: <a href='https://github.com/Jolle-Seb' target='_blank' rel='noopener'>Jolle-Seb</a>)</li>
+<li>Version ${VER} · privates, nicht kommerzielles Projekt · <a href='https://github.com/Jolle-Seb/vinylverse' target='_blank' rel='noopener'>Quellcode auf GitHub</a></li></ul></div>`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split(DQ).join('&quot;').split(SQ).join('&#39;');
+const lq=s=>DQ+String(s).split(DQ).join(' ').split(BS).join(' ')+DQ;
+const lesc=s=>{let t=String(s).split(BS).join(' ');for(const c of '+-!(){}[]^~*?:/&|'.split(''))t=t.split(c).join(BS+c);return t.split(DQ).join(BS+DQ)};
+const asc=s=>String(s).split('ä').join('ae').split('ö').join('oe').split('ü').join('ue').split('Ä').join('Ae').split('Ö').join('Oe').split('Ü').join('Ue').split('ß').join('ss').normalize('NFD').split('').filter(ch=>ch.charCodeAt(0)<768||ch.charCodeAt(0)>879).join('');
+const nz=s=>asc(String(s||'').toLowerCase()).replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),enc=encodeURIComponent,cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const IMG='https://unpkg.com/three-globe/example/img/';
+const cover=(id,s=250)=>`https://coverartarchive.org/release/${id}/front-${s}`;
+const covOf=(a,s=250)=>a.rgItem?`https://coverartarchive.org/release-group/${a.id}/front-${s}`:cover(a.id,s);
+const setStatus=t=>$('#status').textContent=t;
+const netMsg=t=>{$('#net').textContent=t};
+let onlyAlb=localStorage.getItem('vvalb')!=='0';
+const OFF=()=>' AND status:official'+(onlyAlb?' AND primarytype:album':'');
+const albBtn=()=>{$('#alb').textContent=onlyAlb?'Alben ✓':'Alles';$('#alb').className=onlyAlb?'pri':''};
+function okRel(r){if(r.status&&r.status!=='Official')return false;if(!onlyAlb)return true;const g=r['release-group'];
+ if(g){if(g['primary-type']&&g['primary-type']!=='Album')return false;if((g['secondary-types']||[]).some(t=>EXC.includes(String(t).toLowerCase())))return false}return true}
+function okRG(g){if(!onlyAlb)return true;if(g['primary-type']&&g['primary-type']!=='Album')return false;return !(g['secondary-types']||[]).some(t=>EXC.includes(String(t).toLowerCase()))}
+$('#co').innerHTML=`<option value=''>Land: alle</option>`+[...C].sort((a,b)=>a[3].localeCompare(b[3],'de')).map(c=>`<option value='${c[0]}'>${esc(c[3])}</option>`).join('');
+$('#yr').innerHTML=`<option value=''>Jahr: alle</option><optgroup label='Jahrzehnt'>`+[202,201,200,199,198,197,196,195].map(d=>`<option value='${d}'>${d}0er</option>`).join('')+`</optgroup><optgroup label='Jahr'>`+Array.from({length:77},(_,i)=>2026-i).map(y=>`<option value='${y}'>${y}</option>`).join('')+'</optgroup>';
+$('#gn').innerHTML=`<option value=''>Genre: alle</option>`+[...GENRES].sort().map(g=>`<option value='${esc(g)}'>${esc(cap(g))}</option>`).join('');
+albBtn();
+let artCache={},geoCache={};
+try{artCache=JSON.parse(localStorage.getItem('vvart2')||'{}')}catch(e){}
+try{geoCache=JSON.parse(localStorage.getItem('vvgeo')||'{}')}catch(e){}
+function trim(o,max){const k=Object.keys(o);if(k.length>max)k.slice(0,Math.floor(max/4)).forEach(x=>delete o[x])}
+function saveArt(){trim(artCache,800);trim(geoCache,2000);try{localStorage.setItem('vvart2',JSON.stringify(artCache));localStorage.setItem('vvgeo',JSON.stringify(geoCache))}catch(e){}}
+const TTL=7*864e5,MEM=new Map();let dbp=null;
+function idb(){return new Promise(res=>{try{const r=indexedDB.open('vv12',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+const dbq=()=>dbp||(dbp=idb());
+async function cget(k){const m=MEM.get(k);if(m&&Date.now()-m.t<TTL)return m.v;const db=await dbq();if(!db)return undefined;
+ return new Promise(res=>{try{const q=db.transaction('c').objectStore('c').get(k);q.onsuccess=()=>{const o=q.result;if(o&&Date.now()-o.t<TTL){MEM.set(k,o);res(o.v)}else res(undefined)};q.onerror=()=>res(undefined)}catch(e){res(undefined)}})}
+async function cput(k,v){const o={t:Date.now(),v};MEM.set(k,o);if(MEM.size>150)MEM.delete(MEM.keys().next().value);const db=await dbq();if(!db)return;try{db.transaction('c','readwrite').objectStore('c').put(o,k)}catch(e){}}
+async function cprune(){const db=await dbq();if(!db)return;try{const st=db.transaction('c','readwrite').objectStore('c'),all=[],cur=st.openCursor();
+ cur.onsuccess=()=>{const c=cur.result;if(c){if(Date.now()-c.value.t>=TTL)c.delete();else all.push([c.key,c.value.t]);c.continue()}else{all.sort((a,b)=>a[1]-b[1]);all.slice(0,Math.max(0,all.length-400)).forEach(x=>st.delete(x[0]))}}}catch(e){}}
+setTimeout(cprune,4000);
+async function jget(u){const k='j|'+u,c=await cget(k);if(c!==undefined)return c;const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();cput(k,j);return j}
+let albums=[],albIds=new Set(),cnt={},results=[],crit=null,S=null,searchActive=false,view='far',gen=0,sgen=0,curDetail='',pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
+if(typeof Globe==='undefined'){$('#err').style.display='flex'}
+const G=typeof Globe==='undefined'?null:Globe()($('#globe'));
+if(G){
+G.globeImageUrl(IMG+'earth-blue-marble.jpg').bumpImageUrl(IMG+'earth-topology.png').backgroundImageUrl(IMG+'night-sky.png')
+ .globeTileEngineUrl((x,y,l)=>`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/${l}/${y}/${x}.jpeg`)
+ .showAtmosphere(true).atmosphereColor('#d4d4d4').atmosphereAltitude(0.2)
+ .labelLat('lat').labelLng('lng').labelText(d=>d.txt).labelSize(d=>d.size).labelAltitude(d=>d.alt).labelColor(d=>d.color).labelDotRadius(0).labelResolution(2)
+ .polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>'rgba(255,255,255,.45)').polygonAltitude(0.0015)
+ .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const e=document.createElement('div');e.className='mk';
+   e.style.cssText=`width:38px;height:38px;border-radius:50%;background:#222 url(${covOf(d)}) center/cover;border:2px solid #fff;box-shadow:0 4px 12px #000;cursor:pointer;pointer-events:auto`;
+   e.title=d.title+' – '+d.artist;e.onclick=()=>openDetail(d.id,d.rgItem);return e});
+if(typeof G.globeTileEngineMaxLevel==='function')G.globeTileEngineMaxLevel(8);
+try{G.renderer().setPixelRatio(Math.min(window.devicePixelRatio||1,2))}catch(e){}
+const fit=()=>G.width(innerWidth).height(innerHeight);fit();addEventListener('resize',fit);
+G.pointOfView(pov);
+const ct=G.controls();ct.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ct.autoRotateSpeed=0.3;ct.enableDamping=true;ct.dampingFactor=0.08;ct.minDistance=101.5;ct.maxDistance=520;
+['pointerdown','wheel','touchstart'].forEach(e=>$('#globe').addEventListener(e,()=>ct.autoRotate=false,{passive:true}));
+}
+const ctl=()=>G.controls();
+(async()=>{for(const u of['https://unpkg.com/globe.gl@2.20.0/example/datasets/ne_110m_admin_0_countries.geojson','https://cdn.jsdelivr.net/npm/globe.gl@2.20.0/example/datasets/ne_110m_admin_0_countries.geojson']){
+ try{const j=await(await fetch(u)).json();features=j.features;break}catch(e){}}
+ if(!features.length||!G)return;
+ const iso=p=>{let c=p.ISO_A2;if(!c||c==='-99')c=p.ISO_A2_EH;if(!c||c==='-99')c=({France:'FR',Norway:'NO'})[p.ADMIN]||'';return c};
+ for(const f of features){f._cc=iso(f.properties);f._name=(CMall[f._cc]||[])[3]||f.properties.ADMIN;
+  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let best=null,ba=-1;
+  for(const p of polys){const r=p[0];let a=999,b=-999,c=999,d=-999;for(const [x,y] of r){if(x<a)a=x;if(x>b)b=x;if(y<c)c=y;if(y>d)d=y}const ar=(b-a)*(d-c);if(ar>ba){ba=ar;best=[(a+b)/2,(c+d)/2]}}
+  f._polys=polys;if(f._cc&&!CMall[f._cc])CMall[f._cc]=[f._cc,best[1],best[0],f._name]}
+ G.polygonsData(features);idle()})();
+function pip(r,x,y){let i=false;for(let a=0,b=r.length-1;a<r.length;b=a++){const xi=r[a][0],yi=r[a][1],xj=r[b][0],yj=r[b][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)i=!i}return i}
+function countryAt(lat,lng){for(const f of features)for(const p of f._polys)if(pip(p[0],lng,lat))return f._cc?{cc:f._cc,name:f._name}:null;return null}
+function dist(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 2*Math.asin(Math.min(1,Math.sqrt(x)))/R}
+const Q=[];let pumping=false,lastT=0,fails=0,coolUntil=0;
+const bo=n=>Math.min(30000,3000*2**Math.min(n,3))+Math.random()*1000;
+const stale=()=>Object.assign(Error('stale'),{stale:true});
+const busyErr=e=>/überlastet|nicht erreichbar|Zeitüberschreitung/.test(String(e&&e.message));
+function mb(p,o={}){return new Promise(async(res,rej)=>{if(!o.nocache){const c=await cget(p);if(c!==undefined){res(c);return}}
+ Q.push({p,prio:o.prio??0,tok:o.tok,res,rej,retry:0,t:Date.now(),nc:o.nocache});pump()})}
+async function pump(){if(pumping)return;pumping=true;$('#prog').classList.add('on');
+ try{while(Q.length){
+  for(let i=Q.length-1;i>=0;i--){const it=Q[i];if((it.tok&&it.tok.stale())||(fails>=2&&it.prio<0)){Q.splice(i,1);it.rej(stale())}}
+  if(!Q.length)break;
+  Q.sort((a,b)=>b.prio-a.prio||a.t-b.t);const it=Q.shift();
+  const gap=1100+Math.min(fails,4)*1200,w=Math.max(0,gap-(Date.now()-lastT),coolUntil-Date.now());if(w)await sleep(w);
+  if(it.tok&&it.tok.stale()){it.rej(stale());continue}
+  lastT=Date.now();let err=null,wait=0;const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),20000);
+  try{const r=await fetch('https://musicbrainz.org/ws/2/'+it.p+(it.p.includes('?')?'&':'?')+'fmt=json',{signal:ab.signal});
+   if(r.status===503||r.status===429){wait=Math.max((+r.headers.get('Retry-After')||0)*1000,bo(it.retry));err=Error('MusicBrainz ist gerade überlastet (HTTP '+r.status+'). Bitte später erneut versuchen.')}
+   else if(!r.ok){let m='';try{m=String((await r.json()).error||'')}catch(e){}
+    console.warn('MusicBrainz',r.status,it.p);throw Error('MusicBrainz '+r.status+(m?': '+m.slice(0,120):'')+' ['+it.p.slice(0,80)+']')}
+   else{const j=await r.json();fails=0;netMsg('');if(!it.nc)cput(it.p,j);it.res(j);continue}}
+  catch(e){if(e.name==='AbortError'||e instanceof TypeError){wait=bo(it.retry);err=Error(e.name==='AbortError'?'Zeitüberschreitung bei MusicBrainz.':'MusicBrainz nicht erreichbar oder überlastet.')}else{it.rej(e);continue}}
+  finally{clearTimeout(tm)}
+  fails++;
+  if(it.retry++<3){coolUntil=Date.now()+wait;netMsg(`⚠ MusicBrainz ausgelastet – neuer Versuch in ${Math.round(wait/1000)} s (${it.retry}/3)`);Q.unshift(it)}
+  else{netMsg('⚠ MusicBrainz aktuell überlastet. Ergebnisse aus dem Zwischenspeicher bleiben verfügbar.');it.rej(err)}}}
+ finally{pumping=false;$('#prog').classList.remove('on')}}
+const tok=()=>localStorage.getItem('dtok')||'';let dlast=0;
+async function dc(p){if(!tok())throw Error('Discogs-Token fehlt (Verlauf → Discogs-Token)');const w=Math.max(0,1100-(Date.now()-dlast));dlast=Date.now()+w;await sleep(w);
+ const r=await fetch('https://api.discogs.com/'+p+(p.includes('?')?'&':'?')+'token='+enc(tok()));if(!r.ok)throw Error('Discogs '+r.status);return r.json()}
+const ac=r=>(r['artist-credit']||[]).map(a=>a.name).join(', ');
+const aidOf=r=>{const c=r['artist-credit']&&r['artist-credit'][0];return c&&c.artist?c.artist.id:undefined};
