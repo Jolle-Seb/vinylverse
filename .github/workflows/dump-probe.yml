@@ -1,0 +1,33 @@
+name: Dump-Probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Dump lesen und auswerten
+        run: |
+          set -euo pipefail
+          BASE=http://ftp.musicbrainz.org/pub/musicbrainz/data/json-dumps
+          LATEST=$(curl -fsSL "$BASE/LATEST" | tr -d '[:space:]')
+          echo "latest=$LATEST"
+          RGSIZE=$(curl -fsSIL "$BASE/$LATEST/release-group.tar.xz" | grep -i '^content-length' | tail -1 | tr -dc '0-9' || true)
+          RSIZE=$(curl -fsSIL "$BASE/$LATEST/release.tar.xz" | grep -i '^content-length' | tail -1 | tr -dc '0-9' || true)
+          echo "release-group.tar.xz=$RGSIZE release.tar.xz=$RSIZE"
+          mkdir -p data
+          export LATEST RGSIZE RSIZE
+          curl -fsSL "$BASE/$LATEST/release-group.tar.xz" | xz -dc | tar -xO mbdump/release-group | node scripts/dump-probe.mjs
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/probe.json
+          git commit -m "Dump-Probe Ergebnis" || exit 0
+          git push
