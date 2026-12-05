@@ -36,6 +36,7 @@ button.pri{background:#fff;color:#000;border-color:#fff;font-weight:600}button:a
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:66vh;z-index:9;transform:translateY(105%);transition:transform .3s;background:#0c0c0cf5;backdrop-filter:blur(16px);border-radius:22px 22px 0 0;border-top:1px solid var(--b);padding:16px 14px calc(env(safe-area-inset-bottom) + 18px);overflow-y:auto;font-size:14px;max-width:760px;margin:0 auto}
 #sheet.open{transform:none}#x{position:absolute;right:10px;top:10px;z-index:2;height:36px}
 h3{margin:0 50px 4px 0}h4{margin:16px 0 4px;color:#bdbdbd;font-weight:600;letter-spacing:.04em}small,.dim{color:var(--d)}a{color:#fff}
+.help p,.help li{line-height:1.5}.help ul{padding-left:20px;margin:4px 0}.help b{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}@media(min-width:600px){.grid{grid-template-columns:repeat(5,1fr)}}
 .al{font-size:11px;color:#bbb;cursor:pointer}.al .c{aspect-ratio:1;border-radius:8px;background:#222 center/cover;box-shadow:0 8px 18px #000a;margin-bottom:4px}.al b{display:block;color:#fff;font-weight:500}
 .hd{display:flex;gap:12px}.hd .cv{width:110px;height:110px;flex:none;border-radius:8px;background:#222 center/cover}
@@ -60,8 +61,8 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
  <div id='chips'></div><div id='status'>Begriff eingeben oder Land, Jahr, Genre wählen und auf „Los“ tippen.</div><div id='net'></div><div id='prog'></div>
 </div></div>
 <div id='hud'><b id='h1'>Weltansicht</b><span id='h2'></span></div>
-<div id='ctl'><button id='pl' class='pill'>Orte</button><button id='zi' aria-label='Hineinzoomen'>+</button><button id='zo' aria-label='Herauszoomen'>−</button><button id='rs' aria-label='Ansicht zurücksetzen'>◎</button></div>
-<div id='tip'>Ziehen = drehen · Zwei Finger = zoomen · Suchen oder Filter wählen, dann „Los“ · Cover antippen = alle Daten<br><u id='tipx'>Verstanden</u></div>
+<div id='ctl'><button id='pl' class='pill'>Orte</button><button id='hp' aria-label='Anleitung'>?</button><button id='zi' aria-label='Hineinzoomen'>+</button><button id='zo' aria-label='Herauszoomen'>−</button><button id='rs' aria-label='Ansicht zurücksetzen'>◎</button></div>
+<div id='tip'>Ziehen = drehen · Zwei Finger = zoomen · Suchen oder Filter wählen, dann „Los“ · Cover antippen = alle Daten · „?“ = Anleitung<br><u id='tipx'>Verstanden</u></div>
 <div id='sheet'><button id='x' aria-label='Schließen'>✕</button><div id='sc'></div></div>
 <div id='scan'><video id='vid' playsinline muted></video><div class='dim' id='sm'>Barcode ins Bild halten (15–25 cm, gutes Licht)…</div>
  <div class='row'><input id='bc' inputmode='numeric' placeholder='oder Barcode eintippen'><button id='bgo' class='pri'>OK</button></div>
@@ -78,6 +79,45 @@ const GENRES=['rock','pop','hip hop','dancehall','reggae','jazz','electronic','t
 const MODES={artist:'Interpret',album:'Album',title:'Songtitel',genre:'Genre'};
 const EXC=['compilation','remix','dj-mix','mixtape/street','demo','spokenword','interview','audiobook','audio drama','field recording'];
 const ZNEAR=1.4,DQ=String.fromCharCode(34),SQ=String.fromCharCode(39),BS=String.fromCharCode(92);
+const HELP=`<div class='help'><h3>Bedienungsanleitung</h3><small>VinylVerse – dein Musikarchiv auf dem Globus</small>
+<h4>Kurz gesagt</h4>
+<p>Suche etwas oder wähle Land, Jahr und Genre, tippe auf <b>Los</b> – die Alben erscheinen als Cover auf dem Globus. Ein Cover antippen zeigt alle Daten zum Album.</p>
+<h4>1. Suchen</h4>
+<ul><li>Links im Suchfeld wählst du die Art: <b>Interpret</b>, <b>Album</b>, <b>Songtitel</b> oder <b>Genre</b>.</li>
+<li>Ab drei Buchstaben erscheinen Vorschläge. Einen Vorschlag antippen startet die Suche sofort, sonst tippst du auf <b>Los</b>.</li>
+<li>Es wird erst geladen, wenn du auf „Los“ tippst oder einen Vorschlag wählst. Drehen und Zoomen lädt nichts.</li></ul>
+<h4>2. Filter</h4>
+<ul><li><b>Land</b>, <b>Jahr</b> (ein Jahr oder ein Jahrzehnt) und <b>Genre</b> kannst du einzeln oder zusammen mit einem Suchbegriff nutzen.</li>
+<li>Nach dem Wählen eines Filters tippst du auf <b>Los</b>.</li>
+<li><b>Alben ✓</b> zeigt nur offizielle Alben. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs und andere Veröffentlichungen.</li></ul>
+<h4>3. Der Globus</h4>
+<ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe + und − zoomen ebenfalls, ◎ setzt die Ansicht zurück.</li>
+<li>Je näher du heranzoomst, desto mehr Cover siehst du (höchstens rund 90 in der Umgebung). Alben liegen zunächst im Veröffentlichungsland. Sobald die Heimatstadt der Band bekannt ist, rückt das Cover dorthin.</li>
+<li>Unten links siehst du, über welchem Land und welcher Stadt der Globus gerade steht.</li>
+<li><b>Orte</b> springt zu Kontinenten, Ländern, Musikstädten oder deinem Standort.</li></ul>
+<h4>4. Ergebnisse</h4>
+<ul><li>Unter der Suche erscheint ein Chip mit deiner Auswahl. Ein Tipp darauf setzt alles zurück.</li>
+<li><b>Ergebnisliste</b> zeigt alle Treffer als Raster. <b>Mehr laden (+100)</b> holt weitere Treffer, wenn es mehr gibt.</li>
+<li>Mit nur einem Land (ohne Begriff und Genre) lädt die App, wenn vorhanden, das <b>Länderarchiv</b>. Das geht schnell, ist aber ein Ausschnitt und wird wöchentlich aktualisiert.</li>
+<li>Mit einem Genre erscheinen bei weit herausgezoomter Ansicht Säulen mit der Zahl der Veröffentlichungen pro Land. Eine Säule antippen zeigt Alben daraus.</li></ul>
+<h4>5. Albumdetails</h4>
+<ul><li>Ein Cover antippen öffnet unten ein Fenster mit Titel, Interpret, Datum, Label, Barcode, Genres, Tracklist und Links.</li>
+<li>Automatisch dazu: ein Text aus <b>Wikipedia</b> zum Album und zum Interpreten (deutsch, sonst englisch) und Angaben von <b>TheAudioDB</b>. Passt kein Artikel sicher, erscheint keiner.</li>
+<li><b>Discogs-Pressungen</b> zeigt Pressungen und Katalognummern. Dafür brauchst du einen Discogs-Token (siehe unten).</li></ul>
+<h4>6. Barcode-Scan</h4>
+<p>Tippe auf <b>Scan</b> und halte den Barcode einer Platte oder CD 15–25 cm vor die Kamera. Klappt das nicht, kannst du ein Foto aufnehmen oder die Nummer eintippen.</p>
+<h4>7. Verlauf und Token</h4>
+<ul><li><b>Verlauf</b> zeigt deine letzten Suchen zum erneuten Aufrufen. Dort kannst du ihn auch löschen.</li>
+<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser. Er schaltet die Discogs-Pressungen frei und dient als Ausweichsuche, wenn MusicBrainz überlastet ist.</li></ul>
+<h4>8. Wenn es hakt</h4>
+<ul><li><b>⚠ MusicBrainz ausgelastet</b>: Die Datenbank ist gerade überlastet. Die App wartet und versucht es bis zu dreimal erneut. Bereits geladene Suchen kommen aus dem Zwischenspeicher (sieben Tage).</li>
+<li>Mit Discogs-Token zeigt die App bei Überlastung eine Treffer-Liste von Discogs. Die Treffer haben dann keinen Globus-Platz.</li>
+<li>Bleibt es dabei, hilft später erneut versuchen oder ein Land aus dem Länderarchiv.</li>
+<li>Siehst du „MusicBrainz 400“ mit Text, schick die Meldung dem Entwickler.</li></ul>
+<h4>9. Datenquellen und Datenschutz</h4>
+<ul><li>Daten: <a href='https://musicbrainz.org' target='_blank' rel='noopener'>MusicBrainz</a> (Alben), Wikipedia, Wikidata und Open-Meteo (Heimatorte), TheAudioDB, Discogs, Cover Art Archive (Cover), NASA und Natural Earth (Karte).</li>
+<li>Verlauf, Token, Standort und Zwischenspeicher bleiben nur in deinem Browser. Es gibt kein Konto und keine Werbung.</li>
+<li>Die App ist ein privates, nicht kommerzielles Projekt. Die Daten sind nicht immer vollständig oder richtig.</li></ul></div>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split(DQ).join('&quot;').split(SQ).join('&#39;');
 const lq=s=>DQ+String(s).split(DQ).join(' ').split(BS).join(' ')+DQ;
@@ -274,6 +314,7 @@ async function discogsSearch(c,f){const p=['type=release','format=Album','per_pa
  const r=await dc('database/search?'+p.join('&'));let l=r.results||[];
  if(f.year&&f.year.length===3)l=l.filter(x=>String(x.year||'').startsWith(f.year));return l}
 function showDiscogs(l,label){$('#sc').innerHTML=`<h3>Discogs-Treffer</h3><small>${esc(label)} · MusicBrainz war nicht erreichbar</small><div class='grid'>${l.map(x=>`<a class='al' href='https://www.discogs.com${esc(x.uri)}' target='_blank' rel='noopener' style='text-decoration:none'><div class='c' style='background-image:url(${esc(x.thumb||'')})'></div><b>${esc(x.title)}</b>${esc(x.year||'')} ${esc(x.country||'')}</a>`).join('')||'Keine Treffer'}</div>`;$('#sheet').classList.add('open')}
+function showHelp(){$('#sc').innerHTML=HELP;$('#sheet').classList.add('open');$('#sheet').scrollTop=0}
 async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.country){setStatus('Bitte Suchbegriff eingeben oder Land, Jahr bzw. Genre wählen.');return}
  crit=c;searchActive=true;gen++;const mySg=++sgen;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
  try{
@@ -356,7 +397,7 @@ document.addEventListener('click',e=>{const di=e.target.closest('.di'),act=e.tar
  if(!e.target.closest('.panel'))hideDD()});
 const zoomBy=f=>{const p=G.pointOfView();ctl().autoRotate=false;G.pointOfView({altitude:Math.max(0.03,Math.min(4,p.altitude*f))},450)};
 $('#zi').onclick=()=>zoomBy(0.55);$('#zo').onclick=()=>zoomBy(1.8);$('#rs').onclick=()=>{ctl().autoRotate=false;G.pointOfView({lat:30,lng:10,altitude:2.3},1000)};
-$('#pl').onclick=showPlaces;
+$('#pl').onclick=showPlaces;$('#hp').onclick=showHelp;
 $('#x').onclick=()=>$('#sheet').classList.remove('open');
 if(!localStorage.getItem('vvtip')){$('#tip').style.display='block'}$('#tipx').onclick=()=>{$('#tip').style.display='none';localStorage.setItem('vvtip','1')};
 function codeVariants(c){const v=[c];if(c.length===12)v.push('0'+c);if(c.length===13&&c[0]==='0')v.push(c.slice(1));return v}
