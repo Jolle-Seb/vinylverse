@@ -96,7 +96,7 @@ const HELP=`<div class='help'><h3>Bedienungsanleitung</h3><small>VinylVerse Vers
 <h4>2. Filter</h4>
 <ul><li><b>Land</b>, <b>Jahr</b> (ein Jahr oder ein Jahrzehnt) und <b>Genre</b> kannst du einzeln oder zusammen mit einem Suchbegriff nutzen.</li>
 <li>Nach dem Wählen eines Filters tippst du auf <b>Los</b>.</li>
-<li><b>Land allein</b> (ohne Begriff und Genre) zeigt Alben, deren <b>Original in diesem Land</b> erschien. Land zusammen mit Suchbegriff oder Genre zeigt dagegen Alben, die in diesem Land veröffentlicht wurden, auch als spätere Ausgabe.</li>
+<li><b>Land allein</b> (ohne Begriff und Genre) zeigt Alben, deren <b>Original in diesem Land</b> erschien. Land zusammen mit Suchbegriff oder Genre zeigt ebenfalls nur Alben, deren erste Veröffentlichung in diesem Land erschien. Spätere Ausgaben von Alben, die zuerst anderswo erschienen, werden ausgeblendet. Erschien ein Album gleichzeitig in mehreren Ländern, kann es trotzdem auftauchen.</li>
 <li><b>Alben ✓</b> zeigt nur Alben ohne Compilations, Remixe und Ähnliches. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs, Compilations und andere offizielle Veröffentlichungen dazu.</li></ul>
 <h4>3. Der Globus</h4>
 <ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe + und − zoomen ebenfalls, ◎ setzt die Ansicht zurück.</li>
@@ -231,6 +231,11 @@ const ac=r=>(r['artist-credit']||[]).map(a=>a.name).join(', ');
 const aidOf=r=>{const c=r['artist-credit']&&r['artist-credit'][0];return c&&c.artist?c.artist.id:undefined};
 const norm=r=>({id:r.id,title:r.title,artist:ac(r),aid:aidOf(r),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id});
 const normRG=g=>({id:g.id,rgItem:true,title:g.title,artist:ac(g),aid:aidOf(g),date:g['first-release-date']||'',cc:'',rg:g.id});
+async function origOnly(l){const ids=[...new Set(l.map(r=>r.rg).filter(Boolean))];if(!ids.length)return l;const fd={};
+ for(let i=0;i<ids.length;i+=50){const b=ids.slice(i,i+50);
+  const d=await mb('release-group?limit=100&query='+enc('rgid:('+b.join(' OR ')+')'),{prio:2});
+  (d['release-groups']||[]).forEach(g=>{if(g['first-release-date'])fd[g.id]=g['first-release-date']})}
+ return l.filter(r=>{const f=fd[r.rg];if(!f||!r.date)return false;const n=Math.min(f.length,r.date.length);return r.date.slice(0,n)<=f.slice(0,n)})}
 function cleanList(list){const l=list.filter(r=>r._ok!==false);l.sort((a,b)=>(CMall[b.cc]?1:0)-(CMall[a.cc]?1:0));
  const seen=new Set();return l.filter(r=>{const k=r.rg||(r.title+r.artist);if(seen.has(k))return false;seen.add(k);return true})}
 function place(a){const o=artCache[a.aid];if(!o||!o.ll||o.cc!==a.cc)return false;
@@ -314,7 +319,7 @@ const H=()=>{try{return JSON.parse(localStorage.getItem('vvh')||'[]')}catch(e){r
 function pushHist(c,f){const label=labelOf(c,f);const h=H().filter(x=>x.label!==label);h.unshift({c,f,label});localStorage.setItem('vvh',JSON.stringify(h.slice(0,15)))}
 async function moreOnce(){const s=S;if(!s||s.busy||s.off>=s.count)return false;s.busy=true;
  try{const d2=await mb(`${s.ep}?limit=100&offset=${s.off}&query=`+s.qs,{prio:1,tok:{stale:()=>sgen!==s.mySg}});
-  s.off+=100;const l2=s.mk(d2).filter(r=>!(r.rg&&s.rgs.has(r.rg)));l2.forEach(r=>{if(r.rg)s.rgs.add(r.rg)});
+  s.off+=100;const l2=(await s.mk(d2)).filter(r=>!(r.rg&&s.rgs.has(r.rg)));l2.forEach(r=>{if(r.rg)s.rgs.add(r.rg)});
   results=results.concat(l2);addAlbums(l2);chipsRender(s.label);
   setStatus(`${results.length} von ${s.count.toLocaleString('de')} ${onlyAlb?'Alben':'Einträgen'} geladen · ${placedN()} auf dem Globus`);
   if(!moving&&G){G.htmlElementsData(visible());setTimeout(resolveCities,300)}return true}
@@ -346,16 +351,16 @@ async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.count
   let qs;
   if(useRG){const cl=[rgClauses(c,f),'status:official'];if(onlyAlb)cl.push('primarytype:album');qs=enc(cl.filter(Boolean).join(' AND '))}
   else{const cl=[clauses(c,f)];if(f.country&&ep==='release')cl.push('country:'+f.country);qs=enc(cl.filter(Boolean).join(' AND ')+(ep==='release'?OFF():''))}
-  const mk=d=>{let l=[];
+  const mk=async d=>{let l=[];
    if(useRG){l=(d['release-groups']||[]).filter(okRG).map(normRG);if(f.year)l=l.filter(g=>g.date.startsWith(f.year));
     if(c&&c.mode==='artist'&&c.cc)l.forEach(g=>{if(g.aid===c.id)g.cc=c.cc});
     l.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));return l}
    if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!r.status||r.status==='Official').forEach(r=>l.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
    else l=d.releases.filter(okRel).map(norm);
-   if(f.country)l=l.filter(r=>r.cc===f.country);return cleanList(l)};
+   if(f.country){l=l.filter(r=>r.cc===f.country);if(ep==='release')l=await origOnly(l)}return cleanList(l)};
   const d=await mb(`${ep}?limit=100&query=`+qs,{prio:2});
   if(mySg!==sgen)return;
-  const list=mk(d);
+  const list=await mk(d);
   S={qs,ep,mk,rgs:new Set(list.map(r=>r.rg).filter(Boolean)),off:100,count:d.count||0,mySg,busy:false,label:labelOf(c,f)};
   results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(c,f);
   chipsRender(S.label);
