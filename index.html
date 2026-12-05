@@ -81,6 +81,7 @@ const ZNEAR=1.4,DQ=String.fromCharCode(34),SQ=String.fromCharCode(39),BS=String.
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split(DQ).join('&quot;').split(SQ).join('&#39;');
 const lq=s=>DQ+String(s).split(DQ).join(' ').split(BS).join(' ')+DQ;
+const lesc=s=>{let t=String(s).split(BS).join(' ');for(const c of '+-!(){}[]^~*?:/&|'.split(''))t=t.split(c).join(BS+c);return t.split(DQ).join(BS+DQ)};
 const asc=s=>String(s).split('ä').join('ae').split('ö').join('oe').split('ü').join('ue').split('Ä').join('Ae').split('Ö').join('Oe').split('Ü').join('Ue').split('ß').join('ss').normalize('NFD').split('').filter(ch=>ch.charCodeAt(0)<768||ch.charCodeAt(0)>879).join('');
 const nz=s=>asc(String(s||'').toLowerCase()).replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),enc=encodeURIComponent,cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -160,7 +161,8 @@ async function pump(){if(pumping)return;pumping=true;$('#prog').classList.add('o
   lastT=Date.now();let err=null,wait=0;const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),20000);
   try{const r=await fetch('https://musicbrainz.org/ws/2/'+it.p+(it.p.includes('?')?'&':'?')+'fmt=json',{signal:ab.signal});
    if(r.status===503||r.status===429){wait=Math.max((+r.headers.get('Retry-After')||0)*1000,bo(it.retry));err=Error('MusicBrainz ist gerade überlastet (HTTP '+r.status+'). Bitte später erneut versuchen.')}
-   else if(!r.ok)throw Error('MusicBrainz '+r.status);
+   else if(!r.ok){let m='';try{m=String((await r.json()).error||'')}catch(e){}
+    console.warn('MusicBrainz',r.status,it.p);throw Error('MusicBrainz '+r.status+(m?': '+m.slice(0,120):'')+' ['+it.p.slice(0,80)+']')}
    else{const j=await r.json();fails=0;netMsg('');if(!it.nc)cput(it.p,j);it.res(j);continue}}
   catch(e){if(e.name==='AbortError'||e instanceof TypeError){wait=bo(it.retry);err=Error(e.name==='AbortError'?'Zeitüberschreitung bei MusicBrainz.':'MusicBrainz nicht erreichbar oder überlastet.')}else{it.rej(e);continue}}
   finally{clearTimeout(tm)}
@@ -298,10 +300,10 @@ function showDD(title,items,foot){ddItems=items;const d=$('#dd');d.innerHTML=(ti
 function showHist(){const h=H();showDD(h.length?'Zuletzt gesucht':'',h.map(x=>({a:x.label,b:'erneut aufrufen',go:()=>replay(x)})),`<div class='df'><span data-act='clearhist'>Verlauf löschen</span><span data-act='token'>Discogs-Token</span></div>`)}
 function replay(x){$('#m').value=x.c?x.c.mode:'artist';$('#q').value=x.c?x.c.q:'';$('#clr').hidden=!x.c;$('#yr').value=x.f.year||'';$('#gn').value=x.f.genre||'';$('#co').value=x.f.country||'';runSearch(x.c)}
 function setGenre(g){if(![...$('#gn').options].some(o=>o.value===g)){const o=document.createElement('option');o.value=g;o.textContent=cap(g);$('#gn').appendChild(o)}$('#gn').value=g;$('#q').value='';$('#clr').hidden=true;runSearch(crit&&crit.mode!=='genre'?crit:null)}
-async function fetchSug(m,q,t){
- if(m==='artist'){const d=await mb(`artist?limit=6&query=${enc(q)}`,{prio:3,tok:t});return d.artists.map(a=>({a:a.name,b:[a.type,a.country||(a.area&&a.area.name),a.disambiguation].filter(Boolean).join(' · '),c:{mode:'artist',q:a.name,id:a.id}}))}
- if(m==='album'){const d=await mb(`release-group?limit=6&query=${enc(q)}`,{prio:3,tok:t});return d['release-groups'].map(g=>({a:g.title,b:[ac(g),(g['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'album',q:g.title,id:g.id}}))}
- const d=await mb(`recording?limit=6&query=${enc(q)}`,{prio:3,tok:t});return d.recordings.map(r=>({a:r.title,b:[ac(r),(r['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'title',q:r.title,id:r.id}}))}
+async function fetchSug(m,q,t){const e=enc(lesc(q));
+ if(m==='artist'){const d=await mb(`artist?limit=6&query=${e}`,{prio:3,tok:t});return d.artists.map(a=>({a:a.name,b:[a.type,a.country||(a.area&&a.area.name),a.disambiguation].filter(Boolean).join(' · '),c:{mode:'artist',q:a.name,id:a.id}}))}
+ if(m==='album'){const d=await mb(`release-group?limit=6&query=${e}`,{prio:3,tok:t});return d['release-groups'].map(g=>({a:g.title,b:[ac(g),(g['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'album',q:g.title,id:g.id}}))}
+ const d=await mb(`recording?limit=6&query=${e}`,{prio:3,tok:t});return d.recordings.map(r=>({a:r.title,b:[ac(r),(r['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'title',q:r.title,id:r.id}}))}
 function onInput(){const q=$('#q').value.trim(),m=$('#m').value;$('#clr').hidden=!q;clearTimeout(st);
  if(q.length<3){if(!q)showHist();else hideDD();return}
  if(m==='genre'){const g=GENRES.filter(x=>x.includes(q.toLowerCase())).slice(0,8);showDD('Genres',g.map(x=>({a:cap(x),go:()=>setGenre(x)})));return}
