@@ -1,0 +1,1351 @@
+{
+ "dump": "20261205-001001",
+ "minutesLimit": 20,
+ "completed": false,
+ "elapsedSeconds": 1201,
+ "releaseLines": 1374000,
+ "compressedBytesRead": 6288467892,
+ "compressedBytesTotal": 24007638388,
+ "fractionRead": 0.2619,
+ "estimatedFullSeconds": 4585,
+ "statusCounts": {
+  "other": 29749,
+  "Official": 1259436,
+  "Promotion": 41988,
+  "Pseudo-Release": 7924,
+  "Bootleg": 34124,
+  "Cancelled": 31,
+  "Withdrawn": 725,
+  "Expunged": 23
+ },
+ "schemaKeys": [
+  "disambiguation",
+  "media",
+  "relations",
+  "aliases",
+  "packaging-id",
+  "artist-credit",
+  "release-events",
+  "country",
+  "quality",
+  "status-id",
+  "genres",
+  "barcode",
+  "cover-art-archive",
+  "annotation",
+  "label-info",
+  "packaging",
+  "date",
+  "text-representation",
+  "asin",
+  "tags",
+  "id",
+  "release-group",
+  "status",
+  "title"
+ ],
+ "releaseGroupKeys": [
+  "first-release-date",
+  "secondary-types",
+  "secondary-type-ids",
+  "disambiguation",
+  "title",
+  "genres",
+  "id",
+  "artist-credit",
+  "primary-type",
+  "primary-type-id",
+  "aliases",
+  "tags"
+ ],
+ "releasesWithoutReleaseGroup": 0,
+ "artists": {
+  "Foo Fighters": {
+   "releaseGroupsSeen": 90,
+   "albumGroups": 47,
+   "albumsWithOfficialRelease": 13,
+   "albumsWithoutOfficialRelease": 34,
+   "official": [
+    {
+     "title": "Foo Fighters",
+     "secondary": [],
+     "date": "1995-06-26",
+     "status": {
+      "Official": 8
+     }
+    },
+    {
+     "title": "The Colour and the Shape",
+     "secondary": [],
+     "date": "1997-05-10",
+     "status": {
+      "Official": 8,
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "There Is Nothing Left to Lose",
+     "secondary": [],
+     "date": "1999-10-04",
+     "status": {
+      "Official": 8
+     }
+    },
+    {
+     "title": "One by One",
+     "secondary": [],
+     "date": "2002-10-18",
+     "status": {
+      "Official": 12,
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "Everywhere But Home",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2003-11-25",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "In Your Honor",
+     "secondary": [],
+     "date": "2005-06-10",
+     "status": {
+      "Official": 8
+     }
+    },
+    {
+     "title": "Skin and Bones",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2006-11-01",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Echoes, Silence, Patience & Grace",
+     "secondary": [],
+     "date": "2007-09-18",
+     "status": {
+      "Official": 8
+     }
+    },
+    {
+     "title": "Live at Wembley Stadium",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2008-08-25",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "Greatest Hits",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2009-10-30",
+     "status": {
+      "Official": 7
+     }
+    },
+    {
+     "title": "Wasting Light",
+     "secondary": [],
+     "date": "2011-04-08",
+     "status": {
+      "Official": 11
+     }
+    },
+    {
+     "title": "Medium Rare",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2011-04-16",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "Sonic Highways",
+     "secondary": [],
+     "date": "2014-11-10",
+     "status": {
+      "Official": 3
+     }
+    }
+   ],
+   "notOfficial": [
+    {
+     "title": "2007-08-17: BBC Radio 1, Brighton, England, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1995-06-03: King's College, London, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1995",
+     "status": {
+      "Bootleg": 2
+     }
+    },
+    {
+     "title": "Frenzy",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1996",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Fighting the 'N' Factor",
+     "secondary": [
+      "Compilation",
+      "Live"
+     ],
+     "date": "1996",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "We Will Rock You",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1997",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1997-05-25: Manchester Apollo, Manchester, England",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1997",
+     "status": {
+      "Bootleg": 2
+     }
+    },
+    {
+     "title": "1997-07-05: Summerfest, Henry W. Maier Park, Milwaukee, WI, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1997",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2000-10-24: AT&T Wireless Acoustic Series, ARTISTdirect Studios, Los Angeles, CA, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1999",
+     "status": {
+      "Bootleg": 3
+     }
+    },
+    {
+     "title": "2000-02-29: Melkweg, Amsterdam, Netherlands",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2000",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Brain Damage",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2001",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2001-13-01: Rock in Rio, Rio de Janeiro, Brazil",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2001",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2001-08-17: Bizarre Festival, Weeze, Germany",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2001",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Live at the Wireless: 1998-10-02 (Melbourne Park, Melbourne, Australia)",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2001-01-16",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Acoustic",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2002",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2002-09-16: Triple J: Live at the Wireless, Sydney, Australia",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2002-12-04: Oslo Spektrum, Oslo, Norway",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2002-08-24: The Main Stage, Carling Reading Festival, Little Johns Farm, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2003-01-17: Ericsson Stadium, Auckland, New Zealand",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2003",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Live at Big Day Out 2003 (Gold Coast Soundboard)",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2003-02-15",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "B-Sides",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2004",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2004-05-30: Rock in Rio Lisboa, Lisbon, Portugal",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2004-05-30",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2005-08-26: Rock En Seine Festival, Paris, France",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2005",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2005-08-13: Molson Amphitheatre, Toronto, ON, Canada",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2005",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Mine Is Yours and Yours Is Mine",
+     "secondary": [
+      "Compilation",
+      "Live"
+     ],
+     "date": "2005",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2005-05-21: KROQ Weenie Roast: Verizon Wireless Amphitheatre, Irvine, CA, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2005",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2005-06-29: Tuborg Loud & Live Festival, Moscow, Russia",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2005-06-29",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2005-07-05: Radio 1's One Big Weekend, Sunderland, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2005-07-05",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2006-06-17: Hyde Park, London, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2006",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2007-11-12: Sheffield Arena, Sheffield, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2007",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Greatest Hits",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2007",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2008-09-28: Austin City Limits, Zilker Park, Austin, TX, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2008",
+     "status": {
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "The Missing Pieces",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2008",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2011-03-24: Harbour, Goat Island, Sydney, Australia",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2011-03-24",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2011-04-12: Ed Sullivan Theater, New York City, NY, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2011-06-01",
+     "status": {
+      "Bootleg": 1
+     }
+    }
+   ]
+  },
+  "John Fogerty": {
+   "releaseGroupsSeen": 21,
+   "albumGroups": 20,
+   "albumsWithOfficialRelease": 12,
+   "albumsWithoutOfficialRelease": 8,
+   "official": [
+    {
+     "title": "The Blue Ridge Rangers",
+     "secondary": [],
+     "date": "1973",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "John Fogerty",
+     "secondary": [],
+     "date": "1975-09-09",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "Centerfield",
+     "secondary": [],
+     "date": "1985-01-07",
+     "status": {
+      "Official": 6
+     }
+    },
+    {
+     "title": "Eye of the Zombie",
+     "secondary": [],
+     "date": "1986-10-01",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "Blue Moon Swamp",
+     "secondary": [],
+     "date": "1997-05-20",
+     "status": {
+      "Official": 4
+     }
+    },
+    {
+     "title": "Premonition",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1998-06-09",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "Deja Vu All Over Again",
+     "secondary": [],
+     "date": "2004",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "The Long Road Home: In Concert",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2006-06-26",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "The Best of the Songs of John Fogerty",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2007-05-01",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Revival",
+     "secondary": [],
+     "date": "2007-10-02",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "The Blue Ridge Rangers Rides Again",
+     "secondary": [],
+     "date": "2009-08-31",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "Wrote a Song for Everyone",
+     "secondary": [],
+     "date": "2013-05-13",
+     "status": {
+      "Official": 3
+     }
+    }
+   ],
+   "notOfficial": [
+    {
+     "title": "Hoodoo Ultra Rare Tracks",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Live at Globen",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "none": 3
+     }
+    },
+    {
+     "title": "1997-06-26: Roskilde 1997: Roskilde Festival, Roskilde, Denmark",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1,
+      "none": 1
+     }
+    },
+    {
+     "title": "Bring It Down to Rock’n’Roll",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "I Confess",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Hoodoo",
+     "secondary": [],
+     "date": "1985",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Washington 1987",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1993",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Back on the Road Again",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1997",
+     "status": {
+      "Bootleg": 1
+     }
+    }
+   ]
+  },
+  "Red Hot Chili Peppers": {
+   "releaseGroupsSeen": 116,
+   "albumGroups": 63,
+   "albumsWithOfficialRelease": 23,
+   "albumsWithoutOfficialRelease": 40,
+   "official": [
+    {
+     "title": "The Red Hot Chili Peppers",
+     "secondary": [],
+     "date": "1984-08-10",
+     "status": {
+      "Official": 8
+     }
+    },
+    {
+     "title": "Freaky Styley",
+     "secondary": [],
+     "date": "1985-08-16",
+     "status": {
+      "Official": 9
+     }
+    },
+    {
+     "title": "The Uplift Mofo Party Plan",
+     "secondary": [],
+     "date": "1987-09-29",
+     "status": {
+      "Official": 6
+     }
+    },
+    {
+     "title": "Mother’s Milk",
+     "secondary": [],
+     "date": "1989-08-22",
+     "status": {
+      "Official": 10
+     }
+    },
+    {
+     "title": "Blood Sugar Sex Magik",
+     "secondary": [],
+     "date": "1991-09-24",
+     "status": {
+      "Official": 12
+     }
+    },
+    {
+     "title": "What Hits!? Best of Red Hot Chili Peppers",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1992-09-29",
+     "status": {
+      "Official": 4
+     }
+    },
+    {
+     "title": "The Best of Red Hot Chili Peppers",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1994",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Out in L.A.",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1994-11-07",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "One Hot Minute",
+     "secondary": [],
+     "date": "1995-09-08",
+     "status": {
+      "Official": 6,
+      "Withdrawn": 1,
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Under the Covers: Essential Red Hot Chili Peppers",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1998-03-31",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Platinum Collection ’99",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1999",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Californication",
+     "secondary": [],
+     "date": "1999-04-30",
+     "status": {
+      "Official": 9,
+      "Bootleg": 2
+     }
+    },
+    {
+     "title": "Live at Budokan",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2000-01",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "By the Way",
+     "secondary": [],
+     "date": "2002-07-09",
+     "status": {
+      "Official": 7,
+      "Bootleg": 2,
+      "Withdrawn": 1
+     }
+    },
+    {
+     "title": "Live at Slane Castle",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2003-08-23",
+     "status": {
+      "Official": 2,
+      "none": 2
+     }
+    },
+    {
+     "title": "Greatest Hits",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2003-11-18",
+     "status": {
+      "Official": 3
+     }
+    },
+    {
+     "title": "Live in Hyde Park",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2004-07-26",
+     "status": {
+      "Official": 2
+     }
+    },
+    {
+     "title": "Stadium Arcadium",
+     "secondary": [],
+     "date": "2006-05-05",
+     "status": {
+      "Official": 6
+     }
+    },
+    {
+     "title": "10 Great Songs",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2009",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "Road Trippin’ Through Time",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2011-05-05",
+     "status": {
+      "Official": 1,
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "I’m With You",
+     "secondary": [],
+     "date": "2011-08-26",
+     "status": {
+      "Official": 4
+     }
+    },
+    {
+     "title": "2012‐09‐10: Hayarkon, Tel Aviv, IL",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2012-09-10",
+     "status": {
+      "Official": 1
+     }
+    },
+    {
+     "title": "2014-06-14: Isle of Wight Festival",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2014-07-01",
+     "status": {
+      "Official": 1
+     }
+    }
+   ],
+   "notOfficial": [
+    {
+     "title": "Live at Södra Teatern",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2006-04-14: Canvas Club, London, UK",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1989-10-08: First Avenue Club, Minneapolis, MN, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1988-02-xx: Rote Fabrik, Zurich, Switzerland",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "B-Sides",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1999-07-25: Live in New York: Woodstock Festival, New York, NY, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1999-10-08: CrediCard Hall, São Paulo, Brazil",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Nevermind",
+     "secondary": [
+      "Compilation",
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Live at Big Day Out 2000",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Big Day Out – Day I",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Hot",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Woodstock 99",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Outtakes and Demos 1985-1988",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Rockfornication",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1999-07-25: Woodstock '99, Rome, NY, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1991-12-28: Christmas Party '91: O'Brien Pavillion, San Diego, CA, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "The Very Best",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2006-09-25: Air Canada Centre, Toronto, ON, Canada",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1988-10-09: \"Good Thoughts, Bad Thoughts\" Octoke Gym, Columbus, OH, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "2011-08-22: The Roxy, Los Angeles, CA, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Sock-Cess",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "1989",
+     "status": {
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "Get the Funk Out",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1992",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Tokyo Tattoo",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1992",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1992-02-25: Live Magik: Theaterfabrik, München, Germany",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1992",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Lollapalooza '92",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1992-09-04",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "What Live Album !?",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1993",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Dirty Weekend",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1994",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Power Flower Trouble Fruits",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1994",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Holland 1991",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1994",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Slap Happy",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1995",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "1995-10-15: Flea's Birthday Suit: The Ahoy, Rotterdam, The Netherlands",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1996",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "The Garden",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1996",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Argenfornication",
+     "secondary": [
+      "Live"
+     ],
+     "date": "1999",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Melodic Flea Way",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "Organic Soundball",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002",
+     "status": {
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "2002‐07‐09: Ellis Island, New York, NY, USA",
+     "secondary": [
+      "Live"
+     ],
+     "date": "2002-07-09",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "CD Sampler",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2006",
+     "status": {
+      "Promotion": 1
+     }
+    },
+    {
+     "title": "Greatest Hits",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2008",
+     "status": {
+      "Bootleg": 1
+     }
+    },
+    {
+     "title": "The Best of Red Hot Chili Peppers",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2010",
+     "status": {
+      "none": 1
+     }
+    },
+    {
+     "title": "B-Sides & Rarities",
+     "secondary": [
+      "Compilation"
+     ],
+     "date": "2011",
+     "status": {
+      "Bootleg": 1
+     }
+    }
+   ]
+  }
+ }
+}
