@@ -39,12 +39,17 @@ const okRel = r => {
   }
   return true;
 };
+const isOriginal = (rd, frd) => {
+  if (!rd || !frd) return false;
+  const n = Math.min(rd.length, frd.length);
+  return rd.slice(0, n) === frd.slice(0, n);
+};
 fs.mkdirSync(OUT, { recursive: true });
 const done = [];
 for (const cc of CCS) {
   try {
     const q = encodeURIComponent(`country:${cc} AND status:official AND primarytype:album`);
-    const seen = new Set(), items = [];
+    const raw = [];
     let total = 0;
     for (let p = 0; p < PAGES; p++) {
       const d = await mb(`release?limit=100&offset=${p * 100}&fmt=json&query=${q}`);
@@ -52,19 +57,32 @@ for (const cc of CCS) {
       for (const r of d.releases || []) {
         if (!okRel(r) || r.country !== cc) continue;
         const rg = r['release-group'] && r['release-group'].id;
-        const key = rg || r.title + credit(r);
-        if (seen.has(key)) continue;
-        seen.add(key);
+        if (!rg) continue;
         const c0 = (r['artist-credit'] || [])[0];
-        items.push([r.id, r.title, credit(r), c0 && c0.artist ? c0.artist.id : '', r.date || '', rg || '']);
+        raw.push({ id: r.id, title: r.title, artist: credit(r), aid: c0 && c0.artist ? c0.artist.id : '', date: r.date || '', rg });
       }
       if ((p + 1) * 100 >= total) break;
+    }
+    const rgIds = [...new Set(raw.map(x => x.rg))];
+    const frd = {};
+    for (let i = 0; i < rgIds.length; i += 25) {
+      const b = rgIds.slice(i, i + 25);
+      const qq = encodeURIComponent('rgid:(' + b.join(' OR ') + ')');
+      const d = await mb(`release-group?limit=100&fmt=json&query=${qq}`);
+      for (const g of d['release-groups'] || []) frd[g.id] = g['first-release-date'] || '';
+    }
+    raw.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    const seen = new Set(), items = [];
+    for (const x of raw) {
+      if (seen.has(x.rg) || !isOriginal(x.date, frd[x.rg])) continue;
+      seen.add(x.rg);
+      items.push([x.id, x.title, x.artist, x.aid, frd[x.rg], x.rg]);
     }
     const file = `${OUT}/${cc}.json`;
     if (items.length < 20 && fs.existsSync(file)) { console.log(cc, 'zu wenig Treffer, alte Datei bleibt'); continue; }
     fs.writeFileSync(file, JSON.stringify({ cc, updated: new Date().toISOString(), total, items }));
     done.push(cc);
-    console.log(cc, items.length, 'Alben von', total);
+    console.log(cc, items.length, 'Alben (Original im Land) aus', raw.length, 'Releases, Treffer gesamt', total);
   } catch (e) {
     console.log(cc, 'Fehler:', e.message);
   }
