@@ -1,0 +1,68 @@
+name: Land-Filter Original
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-original.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: index.html patchen
+        run: |
+          set -e
+          if grep -q "async function origOnly" index.html; then echo "schon gepatcht"; exit 0; fi
+          cat > patch_orig.py <<'PY'
+          import subprocess, sys
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+
+          def check(txt):
+              a = txt.index("<script>\nconst C=") + len("<script>\n")
+              b = txt.rindex("</script>")
+              open('/tmp/main.js', 'w', encoding='utf-8').write(txt[a:b])
+              return subprocess.run(['node', '--check', '/tmp/main.js'], capture_output=True, text=True)
+
+          before = check(s)
+          print('Syntax vorher ok:', before.returncode == 0)
+
+          def rep(old, new):
+              global s
+              assert s.count(old) == 1, 'nicht eindeutig oder fehlt: ' + old[:60]
+              s = s.replace(old, new)
+
+          orig = r"""async function origOnly(l){const ids=[...new Set(l.map(r=>r.rg).filter(Boolean))];if(!ids.length)return l;const fd={};
+           for(let i=0;i<ids.length;i+=50){const b=ids.slice(i,i+50);
+            const d=await mb('release-group?limit=100&query='+enc('rgid:('+b.join(' OR ')+')'),{prio:2});
+            (d['release-groups']||[]).forEach(g=>{if(g['first-release-date'])fd[g.id]=g['first-release-date']})}
+           return l.filter(r=>{const f=fd[r.rg];if(!f||!r.date)return false;const n=Math.min(f.length,r.date.length);return r.date.slice(0,n)<=f.slice(0,n)})}
+          """
+          rep("function cleanList(list){", orig + "function cleanList(list){")
+          rep("const mk=d=>{let l=[];", "const mk=async d=>{let l=[];")
+          rep("if(f.country)l=l.filter(r=>r.cc===f.country);return cleanList(l)};", "if(f.country){l=l.filter(r=>r.cc===f.country);if(ep==='release')l=await origOnly(l)}return cleanList(l)};")
+          rep("const list=mk(d);", "const list=await mk(d);")
+          rep("const l2=s.mk(d2).filter(", "const l2=(await s.mk(d2)).filter(")
+          rep("Land zusammen mit Suchbegriff oder Genre zeigt dagegen Alben, die in diesem Land veröffentlicht wurden, auch als spätere Ausgabe.", "Land zusammen mit Suchbegriff oder Genre zeigt ebenfalls nur Alben, deren erste Veröffentlichung in diesem Land erschien. Spätere Ausgaben von Alben, die zuerst anderswo erschienen, werden ausgeblendet. Erschien ein Album gleichzeitig in mehreren Ländern, kann es trotzdem auftauchen.")
+
+          after = check(s)
+          print('Syntax nachher ok:', after.returncode == 0)
+          if before.returncode == 0 and after.returncode != 0:
+              print(after.stderr)
+              sys.exit(1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          python3 patch_orig.py
+          rm patch_orig.py
+          grep -q "async function origOnly" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -rf --ignore-unmatch readparts
+          git add index.html
+          git commit -m "Land-Filter: nur Originalreleases des Landes" || exit 0
+          git pull --rebase
+          git push
