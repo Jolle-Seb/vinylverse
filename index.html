@@ -312,5 +312,9 @@ async function scanPhoto(file){if(!file)return;$('#sm').textContent='Foto wird g
  catch(e){$('#sm').textContent='Auf dem Foto wurde kein Barcode erkannt. Näher ran, scharf und gut beleuchtet – oder Nummer eintippen.'}}
 $('#cam').onclick=startScan;$('#sx').onclick=stopScan;$('#bgo').onclick=()=>{const c=$('#bc').value;stopScan();byBarcode(c)};
 $('#phb').onclick=()=>$('#ph').click();$('#ph').onchange=e=>scanPhoto(e.target.files[0]);
+function startLoc(){if(!G||!navigator.geolocation)return;
+ try{const c=JSON.parse(localStorage.getItem('vvpos')||'null');if(c){G.pointOfView({lat:c[0],lng:c[1],altitude:1.6});ctl().autoRotate=false}}catch(e){}
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;localStorage.setItem('vvpos',JSON.stringify([la,lo]));if(searchActive)return;ctl().autoRotate=false;G.pointOfView({lat:la,lng:lo,altitude:0.9},2200);setTimeout(idle,2300);setStatus('Start an deinem Standort.')},()=>{},{timeout:8000,maximumAge:600000})}
+startLoc();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
