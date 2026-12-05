@@ -44,10 +44,10 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
 #scan{position:fixed;inset:0;z-index:12;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
 #scan video{width:100%;max-width:420px;border-radius:16px;background:#111}
 #scan .row{width:100%;max-width:420px}#scan input{height:42px}#scan button{height:42px}
-#attr{position:fixed;right:60px;bottom:calc(env(safe-area-inset-bottom) + 2px);font-size:9px;color:#555;z-index:3;pointer-events:none}
+#attr{position:fixed;right:60px;bottom:calc(env(safe-area-inset-bottom) + 2px);font-size:9px;color:#555;z-index:3;pointer-events:none;text-align:right;max-width:55vw}
 #err{display:none;position:fixed;inset:0;z-index:20;background:#000;align-items:center;justify-content:center;text-align:center;padding:30px}
 </style></head><body>
-<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Open-Meteo</div>
+<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Wikidata · Open-Meteo</div>
 <div id='err'>Die 3D-Erde konnte nicht geladen werden (WebGL oder Internet prüfen) und die Seite neu laden.</div>
 <div id='ui'><div class='panel'>
  <form id='f' autocomplete='off'><select id='m' aria-label='Suchart'><option value='artist'>Interpret</option><option value='album'>Album</option><option value='title'>Songtitel</option><option value='genre'>Genre</option></select>
@@ -93,8 +93,11 @@ $('#co').innerHTML=`<option value=''>Land: alle</option>`+[...C].sort((a,b)=>a[3
 $('#yr').innerHTML=`<option value=''>Jahr: alle</option><optgroup label='Jahrzehnt'>`+[202,201,200,199,198,197,196,195].map(d=>`<option value='${d}'>${d}0er</option>`).join('')+`</optgroup><optgroup label='Jahr'>`+Array.from({length:77},(_,i)=>2026-i).map(y=>`<option value='${y}'>${y}</option>`).join('')+'</optgroup>';
 $('#gn').innerHTML=`<option value=''>Genre: alle</option>`+[...GENRES].sort().map(g=>`<option value='${esc(g)}'>${esc(cap(g))}</option>`).join('');
 albBtn();
-let artCache={};try{artCache=JSON.parse(localStorage.getItem('vvart')||'{}')}catch(e){}
-function saveArt(){const k=Object.keys(artCache);if(k.length>500)k.slice(0,150).forEach(x=>delete artCache[x]);try{localStorage.setItem('vvart',JSON.stringify(artCache))}catch(e){}}
+let artCache={},geoCache={};
+try{artCache=JSON.parse(localStorage.getItem('vvart2')||'{}')}catch(e){}
+try{geoCache=JSON.parse(localStorage.getItem('vvgeo')||'{}')}catch(e){}
+function trim(o,max){const k=Object.keys(o);if(k.length>max)k.slice(0,Math.floor(max/4)).forEach(x=>delete o[x])}
+function saveArt(){trim(artCache,800);trim(geoCache,2000);try{localStorage.setItem('vvart2',JSON.stringify(artCache));localStorage.setItem('vvgeo',JSON.stringify(geoCache))}catch(e){}}
 let albums=[],albIds=new Set(),cnt={},pillars=[],results=[],crit=null,searchActive=false,view='far',gen=0,pgen=0,sgen=0,pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
 if(typeof Globe==='undefined'){$('#err').style.display='flex'}
 const G=typeof Globe==='undefined'?null:Globe()($('#globe'));
@@ -156,21 +159,41 @@ function addAlbums(list){let n=0;for(const r of list){const c=CMall[r.cc];if(!c|
  const i=cnt[r.cc]=(cnt[r.cc]||0)+1,rad=Math.min(9,0.4+0.4*Math.sqrt(i)),a=i*2.399;
  const al={...r,lat:Math.max(-85,Math.min(85,c[1]+rad*Math.sin(a))),lng:c[2]+rad*Math.cos(a)/Math.max(.3,Math.cos(c[1]*Math.PI/180))};
  place(al);albums.push(al);n++}return n}
-async function geocode(city,cc){const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${enc(city)}&count=1&language=en&format=json&countryCode=${cc}`)).json();const x=r.results&&r.results[0];return x?[x.latitude,x.longitude]:null}
-let resBusy=false;
+async function geocode(city,cc){const k=cc+'|'+city;if(k in geoCache)return geoCache[k]||null;
+ const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${enc(city)}&count=1&language=en&format=json&countryCode=${cc}`)).json();
+ const x=r.results&&r.results[0];const ll=x&&!String(x.feature_code||'').startsWith('PCL')?[x.latitude,x.longitude]:null;geoCache[k]=ll||0;return ll}
+async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const it=items[i++];await fn(it)}}))}
+let wdFails=0;
+async function wikidata(ids){if(!ids.length||wdFails>=2)return{};
+ const q=`SELECT ?mb ?c ?pl WHERE{VALUES ?mb{${ids.map(i=>DQ+i+DQ).join(' ')}} ?a wdt:P434 ?mb. OPTIONAL{?a wdt:P740 ?p1} OPTIONAL{?a wdt:P19 ?p2} BIND(COALESCE(?p1,?p2) AS ?p) ?p wdt:P625 ?c. OPTIONAL{?p rdfs:label ?pl FILTER(LANG(?pl)=${DQ}en${DQ})}}`;
+ const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),25000);
+ try{const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+enc(q),{signal:ab.signal});if(!r.ok)throw Error('Wikidata '+r.status);
+  const j=await r.json(),out={};
+  for(const b of j.results.bindings){const m=/Point[(]([-0-9.eE]+) ([-0-9.eE]+)[)]/.exec(b.c.value);if(m&&!out[b.mb.value])out[b.mb.value]={ll:[+m[2],+m[1]],city:b.pl?b.pl.value:'Wikidata'}}
+  wdFails=0;return out}
+ catch(e){wdFails++;return null}finally{clearTimeout(tm)}}
+const okIn=(ll,cc)=>!features.length||((countryAt(ll[0],ll[1])||{}).cc===cc);
+const stats={mb:0,wd:0,none:0};let resBusy=false;
 async function resolveCities(){if(resBusy||!G)return;resBusy=true;let more=false;
  try{const vis=new Set(visible().map(a=>a.aid));
-  const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache)).sort((a,b)=>(vis.has(b)?1:0)-(vis.has(a)?1:0));more=ids.length>15;
-  for(const id of ids.slice(0,15)){let o=null;
-   try{const d=await mb('artist/'+id,{prio:-1});const ar=d.area,ba=d['begin-area'];
-    const cc=d.country||(ar&&ar['iso-3166-1-codes']&&ar['iso-3166-1-codes'][0])||'';
-    const city=ba?ba.name:(ar&&!(ar['iso-3166-1-codes']&&ar['iso-3166-1-codes'].length)?ar.name:'');
-    o={cc,city,ll:null};if(cc&&city)o.ll=await geocode(city,cc)}catch(e){o=null}
-   if(!o)continue;artCache[id]=o;
-   let ch=false;albums.forEach(a=>{if(a.aid===id&&!a.city&&place(a))ch=true});
+  const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache)).sort((a,b)=>(vis.has(b)?1:0)-(vis.has(a)?1:0));
+  more=ids.length>40;const batch=ids.slice(0,40);
+  if(batch.length){
+   const d=await mb('artist?limit=100&query='+enc('arid:('+batch.join(' OR ')+')'),{prio:-1});
+   const got={};(d.artists||[]).forEach(a=>{const ar=a.area,ba=a['begin-area'];
+    got[a.id]={cc:a.country||'',city:ba&&!(ar&&ba.id===ar.id)?ba.name:'',ll:null,src:''}});
+   batch.forEach(id=>{if(!got[id])got[id]={cc:'',city:'',ll:null,src:''}});
+   const geoIds=batch.filter(id=>got[id].cc&&got[id].city),wdIds=batch.filter(id=>got[id].cc&&!got[id].city),bad=new Set();
+   const [wd]=await Promise.all([wikidata(wdIds),pool(geoIds,5,async id=>{const o=got[id];try{o.ll=await geocode(o.city,o.cc);if(o.ll)o.src='mb'}catch(e){bad.add(id)}})]);
+   for(const id of wdIds){if(wd===null){bad.add(id);continue}const w=wd[id];if(w&&okIn(w.ll,got[id].cc)){got[id].ll=w.ll;got[id].city=w.city;got[id].src='wd'}}
+   let ch=false;
+   for(const id of batch){if(bad.has(id))continue;artCache[id]=got[id];const s=got[id].src;if(s==='mb')stats.mb++;else if(s==='wd')stats.wd++;else stats.none++}
+   albums.forEach(a=>{if(a.aid&&!a.city&&artCache[a.aid]&&place(a))ch=true});
+   $('#attr').textContent=`Heimatorte: ${stats.mb} MusicBrainz · ${stats.wd} Wikidata · ${stats.none} unbekannt`;
+   saveArt();
    if(ch&&!moving&&G&&(view==='near'||(searchActive&&!pillars.length)))G.htmlElementsData(visible())}
-  saveArt()}catch(e){}finally{resBusy=false}
- if(more)setTimeout(resolveCities,500)}
+ }catch(e){}finally{resBusy=false}
+ if(more)setTimeout(resolveCities,300)}
 function visible(){const alt=pov.altitude,R=alt<0.3?14:alt<0.7?30:alt<ZNEAR?60:180;
  return albums.map(a=>({a,d:dist(pov.lat,pov.lng,a.lat,a.lng)})).filter(x=>x.d<R).sort((x,y)=>x.d-y.d).slice(0,90).map(x=>x.a)}
 function labels(){const out=[],alt=pov.altitude;
@@ -315,7 +338,8 @@ async function openDetail(id){ctl().autoRotate=false;$('#sc').innerHTML='Lade al
   const media=(d.media||[]).map(m=>`<h4>${esc(m.format||'Medium')} ${m.position}${m.title?' – '+esc(m.title):''} <small>(${m['track-count']} Tracks)</small></h4><ol>${(m.tracks||[]).map(t=>`<li>${esc(t.title)} <small>${mmss(t.length)}${t.recording&&t.recording.isrcs&&t.recording.isrcs.length?' · ISRC '+esc(t.recording.isrcs[0]):''}</small></li>`).join('')}</ol>`).join('');
   const links=(d.relations||[]).filter(r=>r.url).map(r=>`<li><a href='${esc(r.url.resource)}' target='_blank'>${esc(r.type)}</a></li>`).join('');
   const tr=d['text-representation']||{};const pa=albums.find(x=>x.id===id);
-  const where=pa?(pa.city?pa.city+' (Heimatstadt der Band, Veröffentlichungsland '+pa.cc+')':'Veröffentlichungsland '+pa.cc+' (Stadt unbekannt)'):'';
+  const o=pa&&artCache[pa.aid];
+  const where=pa?(pa.city?pa.city+' (Heimatstadt der Band, Quelle '+(o&&o.src==='wd'?'Wikidata':'MusicBrainz')+', Veröffentlichungsland '+pa.cc+')':'Veröffentlichungsland '+pa.cc+' (Stadt unbekannt)'):'';
   $('#sc').innerHTML=`<div class='hd'><div class='cv' style='background-image:url(${cover(id,500)})'></div><div><h3>${esc(d.title)}</h3>${art}<br><small>${esc(d.date||'?')} · ${esc(d.country||'')}</small></div></div>
   <h4>Eckdaten</h4>${kv([['Typ',esc([rg['primary-type'],...(rg['secondary-types']||[])].filter(Boolean).join(' / '))],['Erstveröffentl.',esc(rg['first-release-date'])],['Status',esc(d.status)],['Label',esc(lb)],['Auf dem Globus',esc(where)],['Barcode',esc(d.barcode)],['ASIN',esc(d.asin)],['Verpackung',esc(d.packaging)],['Sprache',esc(tr.language)],['Schrift',esc(tr.script)],['Hinweis',esc(d.disambiguation||rg.disambiguation)],['Qualität',esc(d.quality)],['MBID',`<small>${esc(id)}</small>`]])}
   ${gen2.length?`<h4>Genres &amp; Tags</h4>${gen2.map(x=>`<span class='tag'>${esc(x)}</span>`).join('')}`:''}
