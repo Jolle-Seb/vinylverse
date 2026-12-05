@@ -178,9 +178,10 @@ async function zoomLoad(p){const my=gen,alt=p.altitude;if(albums.length>=MAXALB)
 zoomLoad.d=new Set();
 const filters=()=>({year:$('#yr').value,genre:$('#gn').value});
 const yl=v=>v.length===3?v+'0er':v;
+const dtf=y=>y.length===3?`[${y}0 TO ${y}9]`:y;
 function clauses(c,f){const a=[];
  if(c){if(c.mode==='artist')a.push(c.id?`arid:${c.id}`:`artist:${lq(c.q)}`);else if(c.mode==='album')a.push(c.id?`rgid:${c.id}`:`release:${lq(c.q)}`);else if(c.mode==='title')a.push(c.id?`rid:${c.id}`:`recording:${lq(c.q)}`)}
- if(f.genre)a.push(`tag:${lq(f.genre)}`);if(f.year)a.push(`date:${f.year}*`);return a.join(' AND ')}
+ if(f.genre)a.push(`tag:${lq(f.genre)}`);if(f.year)a.push(`date:${dtf(f.year)}`);return a.join(' AND ')}
 function labelOf(c,f){const p=[];if(c)p.push(MODES[c.mode]+': '+c.q);if(f.genre)p.push(cap(f.genre));if(f.year)p.push(yl(f.year));return p.join(' · ')}
 const H=()=>{try{return JSON.parse(localStorage.getItem('vvh')||'[]')}catch(e){return[]}};
 function pushHist(c,f){const label=labelOf(c,f);const h=H().filter(x=>x.label!==label);h.unshift({c,f,label});localStorage.setItem('vvh',JSON.stringify(h.slice(0,15)))}
@@ -201,13 +202,13 @@ async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year){clearSea
 function clearSearch(){crit=null;searchActive=false;gen++;pgen++;pillars=[];results=[];albums=[];albIds.clear();cnt={};zoomLoad.d.clear();$('#yr').value='';$('#gn').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Suche zurückgesetzt. Zoome in eine Region für Alben.');idle()}
 function chipsRender(label){$('#chips').innerHTML=label?`<span class='chip' data-act='reset'>${esc(label)} ✕</span><span class='chip g' data-act='list'>Ergebnisliste (${results.length})</span>`:''}
 async function buildPillars(g,y){const my=++pgen;pillars=[];const t={stale:()=>my!==pgen};
- for(const c of C){if(my!==pgen)return;const key=`vv3:${onlyAlb?1:0}:${g}:${y}:${c[0]}`;let n=localStorage.getItem(key);
-  try{if(n===null){const d=await mb('release?limit=1&query='+enc(`tag:${lq(g)} AND country:${c[0]}`+(y?` AND date:${y}*`:'')+OFF()),{prio:0,tok:t});n=d.count;localStorage.setItem(key,n)}}
+ for(const c of C){if(my!==pgen)return;const key=`vv4:${onlyAlb?1:0}:${g}:${y}:${c[0]}`;let n=localStorage.getItem(key);
+  try{if(n===null){const d=await mb('release?limit=1&query='+enc(`tag:${lq(g)} AND country:${c[0]}`+(y?` AND date:${dtf(y)}`:'')+OFF()),{prio:0,tok:t});n=d.count;localStorage.setItem(key,n)}}
   catch(e){if(!e.stale)setStatus('Fehler: '+e.message);return}
   n=+n;if(n>0){pillars.push({cc:c[0],cn:c[3],genre:g,n,lat:c[1],lng:c[2],alt:Math.min(0.6,0.02+Math.log10(n+1)*0.09)});if(view==='far'){G.pointsData(pillars);G.labelsData(labels())}}}}
 function showList(list,title,sub=''){$('#sc').innerHTML=`<h3>${esc(title)}</h3><small>${esc(sub)}</small><div class='grid'>${list.map(r=>`<div class='al' data-id='${esc(r.id)}'><div class='c' style='background-image:url(${cover(r.id)})'></div><b>${esc(r.title)}</b>${esc(r.artist)}<br>${esc(r.date)}</div>`).join('')||'Keine Treffer'}</div>`;$('#sheet').classList.add('open')}
 async function openCountry(p){ctl().autoRotate=false;G.pointOfView({lat:p.lat,lng:p.lng,altitude:1.2},900);$('#sc').innerHTML=`<h3>${esc(cap(p.genre))} · ${esc(p.cn)}</h3>Lade…`;$('#sheet').classList.add('open');const f=filters();
- try{const d=await mb('release?limit=60&query='+enc(`tag:${lq(p.genre)} AND country:${p.cc}`+(f.year?` AND date:${f.year}*`:'')+OFF()),{prio:2});
+ try{const d=await mb('release?limit=60&query='+enc(`tag:${lq(p.genre)} AND country:${p.cc}`+(f.year?` AND date:${dtf(f.year)}`:'')+OFF()),{prio:2});
   const l=fromRel(d.releases).slice(0,30);
   showList(l,`${cap(p.genre)} · ${p.cn}`,`${p.n.toLocaleString('de')} Releases – ${l.length} Alben angezeigt. Antippen für alle Daten.`)}catch(e){$('#sc').innerHTML='Fehler: '+esc(e.message)}}
 function fly(lat,lng,alt){ctl().autoRotate=false;$('#sheet').classList.remove('open');G.pointOfView({lat,lng,altitude:alt},1500);setTimeout(idle,1600)}
