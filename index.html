@@ -16,7 +16,7 @@ input:focus,select:focus{border-color:#fff}
 #clr{position:absolute;right:2px;top:2px;width:34px;height:34px;min-width:0;padding:0;background:transparent;color:var(--d);border:0}
 button{height:38px;min-width:38px;border:1px solid var(--b);border-radius:19px;background:var(--h);color:var(--t);font-size:13px;padding:0 12px;cursor:pointer;font-family:inherit}
 button.pri{background:#fff;color:#000;border-color:#fff;font-weight:600}button:active{opacity:.7}
-.row{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}.row select{flex:1;min-width:0;height:32px;border-radius:16px;padding:0 10px}.row button{flex:none;height:32px;border-radius:16px;padding:0 10px}
+.row{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}.row select{flex:1;min-width:30%;height:32px;border-radius:16px;padding:0 10px}.row button{flex:none;height:32px;border-radius:16px;padding:0 10px}
 #dd{position:absolute;left:6px;right:6px;top:52px;background:#101010;border:1px solid var(--b);border-radius:14px;max-height:46vh;overflow-y:auto;z-index:8;box-shadow:0 12px 30px #000}
 .dt{padding:8px 14px 2px;font-size:11px;color:var(--d);text-transform:uppercase;letter-spacing:.08em}
 .di{padding:9px 14px;border-bottom:1px solid #1f1f1f;cursor:pointer;min-height:42px}.di:active,.di:hover{background:var(--h)}
@@ -54,7 +54,7 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
  <div class='inw'><input id='q' placeholder='Interpret suchen…' aria-label='Suchbegriff' enterkeyhint='search' autocapitalize='off'><button type='button' id='clr' hidden aria-label='Eingabe löschen'>✕</button></div>
  <button class='pri' aria-label='Suchen'>Los</button><button type='button' id='cam' aria-label='Barcode scannen'>Scan</button></form>
  <div id='dd' hidden></div>
- <div class='row'><select id='yr' aria-label='Jahr'></select><select id='gn' aria-label='Genre'></select><button type='button' id='alb' aria-label='Nur Alben oder alle Releases'>Alben ✓</button><button type='button' id='hist'>Verlauf</button></div>
+ <div class='row'><select id='co' aria-label='Land'></select><select id='yr' aria-label='Jahr'></select><select id='gn' aria-label='Genre'></select><button type='button' id='alb' aria-label='Nur Alben oder alle Releases'>Alben ✓</button><button type='button' id='hist'>Verlauf</button></div>
  <div id='chips'></div><div id='status'>Ziehen zum Drehen, Zoomen für Details. Unten rechts: Orte.</div><div id='prog'></div>
 </div></div>
 <div id='hud'><b id='h1'>Weltansicht</b><span id='h2'></span></div>
@@ -68,6 +68,7 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
 <script>
 const C=[['US',39,-98,'USA'],['GB',54,-2,'Großbritannien'],['DE',51,10,'Deutschland'],['FR',46,2,'Frankreich'],['JP',36,138,'Japan'],['CA',56,-106,'Kanada'],['AU',-25,134,'Australien'],['SE',62,15,'Schweden'],['NL',52,5,'Niederlande'],['IT',42,12,'Italien'],['ES',40,-4,'Spanien'],['BR',-10,-52,'Brasilien'],['RU',60,90,'Russland'],['NO',61,9,'Norwegen'],['FI',64,26,'Finnland'],['DK',56,10,'Dänemark'],['BE',50.6,4.6,'Belgien'],['AT',47.5,14,'Österreich'],['CH',47,8,'Schweiz'],['PL',52,19,'Polen'],['MX',23,-102,'Mexiko'],['AR',-34,-64,'Argentinien'],['JM',18.1,-77.3,'Jamaika'],['KR',36,128,'Südkorea'],['IN',21,78,'Indien'],['ZA',-29,24,'Südafrika'],['NZ',-41,174,'Neuseeland'],['IE',53,-8,'Irland'],['PT',39.5,-8,'Portugal'],['GR',39,22,'Griechenland'],['TR',39,35,'Türkei'],['CN',35,103,'China'],['CZ',49.8,15.5,'Tschechien'],['HU',47,19,'Ungarn'],['CU',21.5,-79,'Kuba'],['CO',4,-73,'Kolumbien'],['CL',-33,-71,'Chile'],['NG',9,8,'Nigeria'],['UA',49,32,'Ukraine'],['IL',31,35,'Israel'],['EG',26,30,'Ägypten'],['ID',-2,118,'Indonesien'],['TH',15,101,'Thailand'],['IS',65,-18,'Island'],['RO',46,25,'Rumänien'],['HR',45,16,'Kroatien'],['TT',10.5,-61.3,'Trinidad']];
 const CMall=Object.fromEntries(C.map(c=>[c[0],c]));
+const BIG=['US','CA','RU','CN','AU','BR','IN','AR','MX'];
 const CONT=[['Europa',50,15],['Asien',45,90],['Afrika',5,20],['Nordamerika',45,-100],['Südamerika',-15,-60],['Ozeanien',-25,140],['Antarktis',-80,0]];
 const REG=[['Europa',50,15,1.7],['Nordamerika',45,-100,1.9],['Südamerika',-15,-60,1.9],['Afrika',5,20,1.9],['Asien',40,90,2.0],['Ozeanien',-25,140,1.8]];
 const CITIES=[['London',51.5,-0.12],['Manchester',53.48,-2.24],['Liverpool',53.41,-2.99],['Glasgow',55.86,-4.25],['Dublin',53.35,-6.26],['Paris',48.86,2.35],['Berlin',52.52,13.4],['Hamburg',53.55,9.99],['Köln',50.94,6.96],['Düsseldorf',51.23,6.78],['Dortmund',51.51,7.47],['München',48.14,11.58],['Wien',48.21,16.37],['Zürich',47.37,8.54],['Amsterdam',52.37,4.9],['Brüssel',50.85,4.35],['Kopenhagen',55.68,12.57],['Stockholm',59.33,18.07],['Oslo',59.91,10.75],['Helsinki',60.17,24.94],['Warschau',52.23,21.01],['Prag',50.08,14.44],['Budapest',47.5,19.04],['Rom',41.9,12.5],['Mailand',45.46,9.19],['Madrid',40.42,-3.7],['Barcelona',41.39,2.17],['Lissabon',38.72,-9.14],['Athen',37.98,23.73],['Istanbul',41.01,28.98],['Moskau',55.76,37.62],['New York',40.71,-74.01],['Los Angeles',34.05,-118.24],['Chicago',41.88,-87.63],['Detroit',42.33,-83.05],['Nashville',36.16,-86.78],['Memphis',35.15,-90.05],['New Orleans',29.95,-90.07],['Seattle',47.61,-122.33],['Atlanta',33.75,-84.39],['Toronto',43.65,-79.38],['Montreal',45.5,-73.57],['Mexiko-Stadt',19.43,-99.13],['Havanna',23.11,-82.37],['Kingston',17.97,-76.79],['Port of Spain',10.66,-61.51],['Bogotá',4.71,-74.07],['São Paulo',-23.55,-46.63],['Rio de Janeiro',-22.91,-43.17],['Buenos Aires',-34.6,-58.38],['Lagos',6.52,3.38],['Accra',5.6,-0.19],['Kairo',30.04,31.24],['Nairobi',-1.29,36.82],['Johannesburg',-26.2,28.05],['Mumbai',19.08,72.88],['Bangkok',13.76,100.5],['Jakarta',-6.2,106.85],['Seoul',37.57,126.98],['Tokio',35.68,139.69],['Osaka',34.69,135.5],['Shanghai',31.23,121.47],['Sydney',-33.87,151.21],['Melbourne',-37.81,144.96],['Auckland',-36.85,174.76]];
@@ -88,12 +89,13 @@ const OFF=()=>onlyAlb?' AND status:official AND primarytype:album':'';
 const albBtn=()=>{$('#alb').textContent=onlyAlb?'Alben ✓':'Alles';$('#alb').className=onlyAlb?'pri':''};
 function okRel(r){if(!onlyAlb)return true;const g=r['release-group'];if(r.status&&r.status!=='Official')return false;
  if(g){if(g['primary-type']&&g['primary-type']!=='Album')return false;if((g['secondary-types']||[]).some(t=>EXC.includes(String(t).toLowerCase())))return false}return true}
+$('#co').innerHTML=`<option value=''>Land: alle</option>`+[...C].sort((a,b)=>a[3].localeCompare(b[3],'de')).map(c=>`<option value='${c[0]}'>${esc(c[3])}</option>`).join('');
 $('#yr').innerHTML=`<option value=''>Jahr: alle</option><optgroup label='Jahrzehnt'>`+[202,201,200,199,198,197,196,195].map(d=>`<option value='${d}'>${d}0er</option>`).join('')+`</optgroup><optgroup label='Jahr'>`+Array.from({length:77},(_,i)=>2026-i).map(y=>`<option value='${y}'>${y}</option>`).join('')+'</optgroup>';
 $('#gn').innerHTML=`<option value=''>Genre: alle</option>`+[...GENRES].sort().map(g=>`<option value='${esc(g)}'>${esc(cap(g))}</option>`).join('');
 albBtn();
 let artCache={};try{artCache=JSON.parse(localStorage.getItem('vvart')||'{}')}catch(e){}
 function saveArt(){const k=Object.keys(artCache);if(k.length>500)k.slice(0,150).forEach(x=>delete artCache[x]);try{localStorage.setItem('vvart',JSON.stringify(artCache))}catch(e){}}
-let albums=[],albIds=new Set(),cnt={},pillars=[],results=[],crit=null,searchActive=false,view='far',gen=0,pgen=0,pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
+let albums=[],albIds=new Set(),cnt={},pillars=[],results=[],crit=null,searchActive=false,view='far',gen=0,pgen=0,sgen=0,pov={lat:30,lng:10,altitude:2.3},moving=false,features=[];
 if(typeof Globe==='undefined'){$('#err').style.display='flex'}
 const G=typeof Globe==='undefined'?null:Globe()($('#globe'));
 if(G){
@@ -157,7 +159,8 @@ function addAlbums(list){let n=0;for(const r of list){const c=CMall[r.cc];if(!c|
 async function geocode(city,cc){const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${enc(city)}&count=1&language=en&format=json&countryCode=${cc}`)).json();const x=r.results&&r.results[0];return x?[x.latitude,x.longitude]:null}
 let resBusy=false;
 async function resolveCities(){if(resBusy||!G)return;resBusy=true;let more=false;
- try{const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache));more=ids.length>15;
+ try{const vis=new Set(visible().map(a=>a.aid));
+  const ids=[...new Set(albums.filter(a=>a.aid&&!a.city).map(a=>a.aid))].filter(id=>!(id in artCache)).sort((a,b)=>(vis.has(b)?1:0)-(vis.has(a)?1:0));more=ids.length>15;
   for(const id of ids.slice(0,15)){let o=null;
    try{const d=await mb('artist/'+id,{prio:-1});const ar=d.area,ba=d['begin-area'];
     const cc=d.country||(ar&&ar['iso-3166-1-codes']&&ar['iso-3166-1-codes'][0])||'';
@@ -198,33 +201,47 @@ async function zoomLoad(p){const my=gen,alt=p.altitude;if(albums.length>=MAXALB)
    if(addAlbums(fromRel(d.releases))){G.htmlElementsData(visible());setTimeout(resolveCities,300)}setStatus(`${c[3]}: ${d.count.toLocaleString('de')} Releases in der Datenbank, ${albums.length} Alben auf dem Globus.`)}
   catch(e){zoomLoad.d.delete(k);if(!e.stale)setStatus('Fehler: '+e.message);return}}}
 zoomLoad.d=new Set();
-const filters=()=>({year:$('#yr').value,genre:$('#gn').value});
+const filters=()=>({year:$('#yr').value,genre:$('#gn').value,country:$('#co').value});
 const yl=v=>v.length===3?v+'0er':v;
 const dtf=y=>y.length===3?`[${y}0 TO ${y}9]`:y;
 function clauses(c,f){const a=[];
  if(c){if(c.mode==='artist')a.push(c.id?`arid:${c.id}`:`artist:${lq(c.q)}`);else if(c.mode==='album')a.push(c.id?`rgid:${c.id}`:`release:${lq(c.q)}`);else if(c.mode==='title')a.push(c.id?`rid:${c.id}`:`recording:${lq(c.q)}`)}
  if(f.genre)a.push(`tag:${lq(f.genre)}`);if(f.year)a.push(`date:${dtf(f.year)}`);return a.join(' AND ')}
-function labelOf(c,f){const p=[];if(c)p.push(MODES[c.mode]+': '+c.q);if(f.genre)p.push(cap(f.genre));if(f.year)p.push(yl(f.year));return p.join(' · ')}
+function labelOf(c,f){const p=[];if(c)p.push(MODES[c.mode]+': '+c.q);if(f.country)p.push((CMall[f.country]||[])[3]||f.country);if(f.genre)p.push(cap(f.genre));if(f.year)p.push(yl(f.year));return p.join(' · ')}
 const H=()=>{try{return JSON.parse(localStorage.getItem('vvh')||'[]')}catch(e){return[]}};
 function pushHist(c,f){const label=labelOf(c,f);const h=H().filter(x=>x.label!==label);h.unshift({c,f,label});localStorage.setItem('vvh',JSON.stringify(h.slice(0,15)))}
-async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year){clearSearch();return}
- crit=c;searchActive=true;gen++;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
- try{const ep=c&&c.mode==='title'?'recording':'release';const d=await mb(`${ep}?limit=100&query=`+enc(clauses(c,f)+(ep==='release'?OFF():'')),{prio:2});let list=[];
-  if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!onlyAlb||!r.status||r.status==='Official').forEach(r=>list.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
-  else list=d.releases.filter(okRel).map(norm);
-  list=cleanList(list);
+async function runSearch(c){const f=filters();if(!c&&!f.genre&&!f.year&&!f.country){clearSearch();return}
+ crit=c;searchActive=true;gen++;const mySg=++sgen;ctl().autoRotate=false;hideDD();setStatus('Suche läuft…');
+ try{const ep=c&&c.mode==='title'?'recording':'release';
+  const cl=[clauses(c,f)];if(f.country&&ep==='release')cl.push('country:'+f.country);
+  const qs=enc(cl.filter(Boolean).join(' AND ')+(ep==='release'?OFF():''));
+  const mk=d=>{let l=[];
+   if(ep==='recording')d.recordings.forEach(rc=>(rc.releases||[]).filter(r=>!onlyAlb||!r.status||r.status==='Official').forEach(r=>l.push({id:r.id,title:r.title+' ('+rc.title+')',artist:ac(rc),aid:aidOf(rc),date:r.date||'',cc:r.country,rg:r['release-group']&&r['release-group'].id})));
+   else l=d.releases.filter(okRel).map(norm);
+   if(f.country)l=l.filter(r=>r.cc===f.country);return cleanList(l)};
+  const d=await mb(`${ep}?limit=100&query=`+qs,{prio:2});
+  const list=mk(d);const rgs=new Set(list.map(r=>r.rg).filter(Boolean));
   results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(c,f);
-  if(f.genre)buildPillars(f.genre,f.year);else{pgen++;pillars=[]}
+  if(f.genre)buildPillars(f.genre,f.year,f.country);else{pgen++;pillars=[]}
   chipsRender(labelOf(c,f));
   if(!n){setStatus(`${list.length} Treffer, aber keiner mit Länderzuordnung – siehe Liste.`);showList(list,'Ergebnisse');idle();return}
   const ccs=[...new Set(albums.map(a=>a.cc))];
-  if(ccs.length<=3)G.pointOfView({lat:albums[0].lat,lng:albums[0].lng,altitude:0.9},1200);else G.pointOfView({altitude:2.0},900);
-  setStatus(`${list.length} ${onlyAlb?'Alben':'Releases'} · ${n} auf dem Globus (Land bekannt) · ${ccs.length} Länder.`);setTimeout(idle,1300)}
+  if(f.country&&CMall[f.country]){const k=CMall[f.country];G.pointOfView({lat:k[1],lng:k[2],altitude:BIG.includes(f.country)?1.2:0.8},1200)}
+  else if(ccs.length<=3)G.pointOfView({lat:albums[0].lat,lng:albums[0].lng,altitude:0.9},1200);else G.pointOfView({altitude:2.0},900);
+  setStatus(`${list.length} ${onlyAlb?'Alben':'Releases'} · ${n} auf dem Globus (Land bekannt) · ${ccs.length} Länder.`);setTimeout(idle,1300);
+  if(f.country&&ep==='release'&&d.count>100){(async()=>{
+   for(let off=100;off<Math.min(d.count,400);off+=100){
+    try{const d2=await mb(`release?limit=100&offset=${off}&query=`+qs,{prio:1,tok:{stale:()=>sgen!==mySg}});
+     const l2=mk(d2).filter(r=>!(r.rg&&rgs.has(r.rg)));l2.forEach(r=>{if(r.rg)rgs.add(r.rg)});
+     results=results.concat(l2);const n2=addAlbums(l2);chipsRender(labelOf(c,f));
+     setStatus(`${results.length} ${onlyAlb?'Alben':'Releases'} · ${albums.length} auf dem Globus · ${(CMall[f.country]||[])[3]||f.country}`);
+     if(n2&&!moving&&G){G.htmlElementsData(visible());setTimeout(resolveCities,300)}}
+    catch(e){return}}})()}}
  catch(e){if(!e.stale)setStatus('Fehler: '+e.message)}}
-function clearSearch(){crit=null;searchActive=false;gen++;pgen++;pillars=[];results=[];albums=[];albIds.clear();cnt={};zoomLoad.d.clear();$('#yr').value='';$('#gn').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Suche zurückgesetzt. Zoome in eine Region für Alben.');idle()}
+function clearSearch(){crit=null;searchActive=false;gen++;pgen++;sgen++;pillars=[];results=[];albums=[];albIds.clear();cnt={};zoomLoad.d.clear();$('#yr').value='';$('#gn').value='';$('#co').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Suche zurückgesetzt. Zoome in eine Region für Alben.');idle()}
 function chipsRender(label){$('#chips').innerHTML=label?`<span class='chip' data-act='reset'>${esc(label)} ✕</span><span class='chip g' data-act='list'>Ergebnisliste (${results.length})</span>`:''}
-async function buildPillars(g,y){const my=++pgen;pillars=[];const t={stale:()=>my!==pgen};
- for(const c of C){if(my!==pgen)return;const key=`vv4:${onlyAlb?1:0}:${g}:${y}:${c[0]}`;let n=localStorage.getItem(key);
+async function buildPillars(g,y,country){const my=++pgen;pillars=[];const t={stale:()=>my!==pgen};
+ for(const c of C){if(my!==pgen)return;if(country&&c[0]!==country)continue;const key=`vv4:${onlyAlb?1:0}:${g}:${y}:${c[0]}`;let n=localStorage.getItem(key);
   try{if(n===null){const d=await mb('release?limit=1&query='+enc(`tag:${lq(g)} AND country:${c[0]}`+(y?` AND date:${dtf(y)}`:'')+OFF()),{prio:0,tok:t});n=d.count;localStorage.setItem(key,n)}}
   catch(e){if(!e.stale)setStatus('Fehler: '+e.message);return}
   n=+n;if(n>0){pillars.push({cc:c[0],cn:c[3],genre:g,n,lat:c[1],lng:c[2],alt:Math.min(0.6,0.02+Math.log10(n+1)*0.09)});if(view==='far'){G.pointsData(pillars);G.labelsData(labels())}}}}
@@ -241,7 +258,7 @@ let ddItems=[];const sugCache=new Map();let sv=0,st;
 function hideDD(){$('#dd').hidden=true}
 function showDD(title,items,foot){ddItems=items;const d=$('#dd');d.innerHTML=(title?`<div class='dt'>${esc(title)}</div>`:'')+items.map((x,i)=>`<div class='di' data-i='${i}'><b>${esc(x.a)}</b><small>${esc(x.b||'')}</small></div>`).join('')+(foot||'');d.hidden=!items.length&&!foot}
 function showHist(){const h=H();showDD(h.length?'Zuletzt gesucht':'',h.map(x=>({a:x.label,b:'erneut aufrufen',go:()=>replay(x)})),`<div class='df'><span data-act='clearhist'>Verlauf löschen</span><span data-act='token'>Discogs-Token</span></div>`)}
-function replay(x){$('#m').value=x.c?x.c.mode:'artist';$('#q').value=x.c?x.c.q:'';$('#clr').hidden=!x.c;$('#yr').value=x.f.year||'';$('#gn').value=x.f.genre||'';runSearch(x.c)}
+function replay(x){$('#m').value=x.c?x.c.mode:'artist';$('#q').value=x.c?x.c.q:'';$('#clr').hidden=!x.c;$('#yr').value=x.f.year||'';$('#gn').value=x.f.genre||'';$('#co').value=x.f.country||'';runSearch(x.c)}
 function setGenre(g){if(![...$('#gn').options].some(o=>o.value===g)){const o=document.createElement('option');o.value=g;o.textContent=cap(g);$('#gn').appendChild(o)}$('#gn').value=g;$('#q').value='';$('#clr').hidden=true;runSearch(crit&&crit.mode!=='genre'?crit:null)}
 async function fetchSug(m,q,t){
  if(m==='artist'){const d=await mb(`artist?limit=6&query=${enc(q)}`,{prio:3,tok:t});return d.artists.map(a=>({a:a.name,b:[a.type,a.country||(a.area&&a.area.name),a.disambiguation].filter(Boolean).join(' · '),c:{mode:'artist',q:a.name,id:a.id}}))}
@@ -263,7 +280,7 @@ $('#clr').onclick=()=>{$('#q').value='';$('#clr').hidden=true;$('#q').focus();sh
 $('#hist').onclick=()=>{$('#dd').hidden?showHist():hideDD()};
 $('#alb').onclick=()=>{onlyAlb=!onlyAlb;localStorage.setItem('vvalb',onlyAlb?'1':'0');albBtn();
  if(searchActive)runSearch(crit);else{albums=[];albIds.clear();cnt={};zoomLoad.d.clear();idle()}};
-$('#yr').onchange=$('#gn').onchange=()=>{const f=filters();if(!f.genre&&!f.year&&!crit)return clearSearch();runSearch(crit)};
+$('#yr').onchange=$('#gn').onchange=$('#co').onchange=()=>{const f=filters();if(!f.genre&&!f.year&&!f.country&&!crit)return clearSearch();runSearch(crit)};
 document.addEventListener('click',e=>{const di=e.target.closest('.di'),act=e.target.closest('[data-act]'),al=e.target.closest('.al[data-id]'),fl=e.target.closest('[data-fly]');
  if(di){const x=ddItems[+di.dataset.i];if(x&&x.go){hideDD();x.go()}return}
  if(fl){const v=fl.dataset.fly.split(',').map(Number);fly(v[0],v[1],v[2]);return}
@@ -280,7 +297,7 @@ if(!localStorage.getItem('vvtip')){$('#tip').style.display='block'}$('#tipx').on
 function codeVariants(c){const v=[c];if(c.length===12)v.push('0'+c);if(c.length===13&&c[0]==='0')v.push(c.slice(1));return v}
 async function byBarcode(code){code=code.replace(/[^0-9]/g,'');if(!code)return;ctl().autoRotate=false;setStatus('Barcode '+code+' wird gesucht…');
  try{const q=codeVariants(code).map(x=>'barcode:'+x).join(' OR ');const d=await mb('release?limit=10&query='+enc(q),{prio:3});
-  if(d.releases.length){const l=d.releases.map(norm);searchActive=true;results=l;albums=[];albIds.clear();cnt={};addAlbums(l);chipsRender('Barcode '+code);pillars=[];
+  if(d.releases.length){const l=d.releases.map(norm);sgen++;searchActive=true;results=l;albums=[];albIds.clear();cnt={};addAlbums(l);chipsRender('Barcode '+code);pillars=[];
    if(albums[0])G.pointOfView({lat:albums[0].lat,lng:albums[0].lng,altitude:0.9},1200);setTimeout(idle,1300);setStatus(`${d.releases.length} Treffer für ${code}.`);openDetail(d.releases[0].id)}
   else{setStatus(`Barcode ${code} erkannt, aber nicht in MusicBrainz eingetragen.`);
    $('#sc').innerHTML=`<h3>Barcode ${esc(code)}</h3><p>Der Code wurde gelesen, ist aber in MusicBrainz nicht hinterlegt (versucht: ${esc(codeVariants(code).join(', '))}).</p>
