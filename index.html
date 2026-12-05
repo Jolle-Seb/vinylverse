@@ -78,6 +78,7 @@ const ZNEAR=1.4,MAXALB=500,DQ=String.fromCharCode(34),SQ=String.fromCharCode(39)
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split(DQ).join('&quot;').split(SQ).join('&#39;');
 const lq=s=>DQ+String(s).split(DQ).join(' ').split(BS).join(' ')+DQ;
+const asc=s=>String(s).split('ä').join('ae').split('ö').join('oe').split('ü').join('ue').split('Ä').join('Ae').split('Ö').join('Oe').split('Ü').join('Ue').split('ß').join('ss').normalize('NFD').split('').filter(ch=>ch.charCodeAt(0)<768||ch.charCodeAt(0)>879).join('');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),enc=encodeURIComponent,cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const IMG='https://unpkg.com/three-globe/example/img/';
 const cover=(id,s=250)=>`https://coverartarchive.org/release/${id}/front-${s}`;
@@ -149,11 +150,11 @@ function addAlbums(list){let n=0;for(const r of list){const c=CMall[r.cc];if(!c|
 function visible(){const alt=pov.altitude,R=alt<0.3?14:alt<0.7?30:alt<ZNEAR?60:180;
  return albums.map(a=>({a,d:dist(pov.lat,pov.lng,a.lat,a.lng)})).filter(x=>x.d<R).sort((x,y)=>x.d-y.d).slice(0,90).map(x=>x.a)}
 function labels(){const out=[],alt=pov.altitude;
- if(alt>1.8)CONT.forEach(c=>out.push({lat:c[1],lng:c[2],txt:c[0].toUpperCase(),size:0.9,alt:0.01,color:'rgba(255,255,255,.4)'}));
+ if(alt>1.8)CONT.forEach(c=>out.push({lat:c[1],lng:c[2],txt:asc(c[0].toUpperCase()),size:0.6,alt:0.01,color:'rgba(205,205,205,.3)'}));
  else{const R=Math.min(95,alt*45+12);
-  Object.values(CMall).map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,alt>0.9?22:14).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:x.c[3],size:alt>0.6?0.5:0.4,alt:0.008,color:'rgba(255,255,255,.55)'}));
-  if(alt<0.7)CITIES.map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,28).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:x.c[0],size:0.26,alt:0.006,color:'rgba(255,255,255,.5)'}))}
- if(alt>=ZNEAR)pillars.forEach(p=>out.push({lat:p.lat,lng:p.lng,txt:p.n>=1000?(p.n/1000).toFixed(1)+'k':String(p.n),size:0.7,alt:p.alt+0.012,color:'rgba(255,255,255,.9)'}));
+  Object.values(CMall).map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,alt>0.9?22:14).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:asc(x.c[3]),size:alt>0.6?0.36:0.3,alt:0.008,color:'rgba(205,205,205,.4)'}));
+  if(alt<0.7)CITIES.map(c=>({c,d:dist(pov.lat,pov.lng,c[1],c[2])})).filter(x=>x.d<R).sort((a,b)=>a.d-b.d).slice(0,28).forEach(x=>out.push({lat:x.c[1],lng:x.c[2],txt:asc(x.c[0]),size:0.18,alt:0.006,color:'rgba(205,205,205,.35)'}))}
+ if(alt>=ZNEAR)pillars.forEach(p=>out.push({lat:p.lat,lng:p.lng,txt:p.n>=1000?(p.n/1000).toFixed(1)+'k':String(p.n),size:0.5,alt:p.alt+0.012,color:'rgba(225,225,225,.85)'}));
  return out}
 if(G){let it;G.onZoom(p=>{pov=p;if(!moving){moving=true;$('#globe').classList.add('mv');G.htmlElementsData([])}gen++;clearTimeout(it);it=setTimeout(idle,280)})}
 function idle(){if(!G)return;moving=false;$('#globe').classList.remove('mv');pov=G.pointOfView();const alt=pov.altitude;view=alt<ZNEAR?'near':'far';
