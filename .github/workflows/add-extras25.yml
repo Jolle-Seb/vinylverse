@@ -1,0 +1,29 @@
+name: Extras 25 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras25.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras25.js
+          if ! grep -q "extras25.js" index.html; then
+            sed -i "s#<script src='extras24.js'></script>#<script src='extras24.js'></script>\n<script src='extras25.js'></script>#" index.html
+          fi
+          grep -q "extras25.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras25.js einbinden (Schliessen-Knopf)" || exit 0
+          git pull --rebase
+          git push
