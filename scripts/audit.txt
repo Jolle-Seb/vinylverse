@@ -1,71 +1,26 @@
-## Loeschstellen (removeItem, clear, deleteDatabase, caches.delete, unregister)
-index.html:357: results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(null,f);chipsRender(S.label);
-index.html:390:  results=list;albums=[];albIds.clear();cnt={};const n=addAlbums(list);pushHist(c,f);
-index.html:405:function clearSearch(){crit=null;S=null;searchActive=false;gen++;sgen++;results=[];albums=[];albIds.clear();cnt={};$('#yr').value='';$('#gn').value='';$('#co').value='';$('#q').value='';$('#clr').hidden=true;chipsRender('');setStatus('Zurückgesetzt. Begriff eingeben oder Filter wählen und „Los“ tippen.');idle()}
-index.html:437: if(searchActive)runSearch(crit);else{albums=[];albIds.clear();cnt={};idle()}};
-index.html:442: if(act){const a=act.dataset.act;if(a==='reset')clearSearch();if(a==='more')moreOnce();if(a==='list')showList(results,'Ergebnisse',`${results.length} Treffer`);if(a==='clearhist'){localStorage.removeItem('vvh');showHist()}
-index.html:456:  if(d.releases.length){const l=d.releases.map(norm);sgen++;S=null;searchActive=true;results=l;albums=[];albIds.clear();cnt={};addAlbums(l);chipsRender('Barcode '+code);
-extras10.js:51:    results = items; albums = []; albIds.clear(); cnt = {};
-extras13.js:113:    results = items; albums = []; albIds.clear(); cnt = {};
-extras17.js:51:      c = cfg(); delete c.verifier; delete c.state; put(c);
-extras17.js:71:    if (r.status === 401) { var c = cfg(); delete c.access; put(c); return null; }
-extras17.js:117:    else if (a === 'off') { delete c.access; delete c.refresh; delete c.exp; put(c); say('Spotify getrennt.'); var b = document.querySelector('#vvspot'); if (b) b.remove(); }
-extras18.js:117:    try { back = sessionStorage.getItem('vvnp') === '1'; sessionStorage.removeItem('vvnp'); } catch (e) {}
-extras19.js:119:      var c = cfg(); delete c.access; delete c.refresh; delete c.exp; delete c.sc18; delete c.sc19; put(c);
-extras19.js:167:    try { top = sessionStorage.getItem('vv19top') === '1'; sessionStorage.removeItem('vv19top'); } catch (e) {}
-extras21.js:50:      localStorage.removeItem('vvart2');
-extras21.js:51:      localStorage.removeItem('vvgeo');
-extras7.js:92:    results = items; albums = []; albIds.clear(); cnt = {};
-extras8.js:276:    ['vvcoll', 'vvcollart', 'vvcollcov', 'vvcollon'].forEach(function (k) { localStorage.removeItem(k); });
+## Token-Stellen in index.html
+141:<li><b>Discogs-Pressungen</b> zeigt Pressungen und Katalognummern. Dafür brauchst du einen Discogs-Token (siehe unten).</li></ul>
+144:<h4>7. Verlauf und Token</h4>
+146:<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser. Er schaltet die Discogs-Pressungen frei und dient als Ausweichsuche, wenn MusicBrainz überlastet i
+149:<li>Mit Discogs-Token zeigt die App bei Überlastung eine Treffer-Liste von Discogs. Die Treffer haben dann keinen Globus-Platz.</li>
+154:<li>Verlauf, Token, Standort und Zwischenspeicher bleiben nur in deinem Browser. Es gibt kein Konto und keine Werbung.</li>
+253:const tok=()=>localStorage.getItem('dtok')||'';let dlast=0;
+254:async function dc(p){if(!tok())throw Error('Discogs-Token fehlt (Verlauf → Discogs-Token)');const w=Math.max(0,1100-(Date.now()-dlast));dlast=Date.now()+w;await sleep(w);
+255: const r=await fetch('https://api.discogs.com/'+p+(p.includes('?')?'&':'?')+'token='+enc(tok()));if(!r.ok)throw Error('Discogs '+r.status);return r.json()}
+416:function showHist(){const h=H();showDD(h.length?'Zuletzt gesucht':'',h.map(x=>({a:x.label,b:'erneut aufrufen',go:()=>replay(x)})),`<div class='df'><span data-act='clearhist'>Verlauf löschen</span><span data-act='token'>Discogs-Token</span></div>`)}
+445:  if(a==='token'){const v=prompt('Discogs Personal Access Token (Discogs → Settings → Developers):',tok());if(v!==null)localStorage.setItem('dtok',v.trim())}return}
+463:   else $('#dg').innerHTML='<small>Tipp: Discogs-Token im Verlauf-Menü hinterlegen für eine automatische Zweitabfrage.</small>'}}
 
-## Schluessel, die geschrieben werden (setItem)
-index.html:184:setItem('vvart2'
-index.html:184:setItem('vvgeo'
-index.html:344:setItem('vvh'
-index.html:436:setItem('vvalb'
-index.html:444:setItem('dtok'
-index.html:452:setItem('vvtip'
-index.html:545:setItem('vvpos'
-extras15.js:24:setItem(K_USER
-extras15.js:80:setItem(K_SYNC
-extras15.js:85:setItem('vvdcrl'
-extras17.js:6:setItem(K
-extras18.js:6:setItem(K
-extras18.js:29:setItem('vvnp'
-extras19.js:11:setItem(K
-extras21.js:49:setItem(KEY
-extras30.js:137:setItem(KEY
-extras31.js:6:setItem(K
-extras8.js:268:setItem(K_ON
-extras8.js:324:setItem('vvctl'
-extras8.js:347:setItem(K_ON
-extras8.js:390:setItem(K_ON
-
-## vvcoll und tok() im Code
-index.html:252:const tok=()=>localStorage.getItem('dtok')||'';let dlast=0;
-extras15.js:3:  var K_SYNC = 'vvdcsync', K_USER = 'vvdcuser', EVERY = 12 * 3600 * 1000, busy = false;
-extras15.js:9:  function token() { try { return typeof tok === 'function' ? tok() : ''; } catch (e) { return ''; } }
-extras15.js:59:    var coll = jload('vvcoll'), tk = token();
-extras15.js:83:      if (!jsave('vvcoll', coll)) { say('Discogs-Abgleich: Speichern fehlgeschlagen.'); return { ok: false, msg: 'speichern' }; }
-extras15.js:85:      try { sessionStorage.setItem('vvdcrl', '1'); } catch (e) {}
-extras15.js:104:    try { rl = sessionStorage.getItem('vvdcrl') === '1'; } catch (e) {}
-extras15.js:105:    if (rl || Date.now() - last < EVERY || !jload('vvcoll') || !token() || !localStorage.getItem(K_USER)) return;
-extras17.js:30:  async function tokenCall(body) {
-extras17.js:55:  function token() { return window.vvSpToken(); }
-extras18.js:36:  function token() { return window.vvSpToken(); }
-extras19.js:42:  function token() { return window.vvSpToken(); }
-extras24.js:16:  function items() { var c = jload('vvcoll'); return (c && c.items) || []; }
-extras24.js:27:    var cov = jload('vvcollcov') || {};
-extras24.js:35:    if (hit) { cov[it.id] = hit.id; jsave('vvcollcov', cov); }
-extras24.js:102:    var st = jload('vvcollst') || {}, geo = jload('vvcollstgeo') || {}, by = {};
-extras26.js:16:  function items() { var c = jload('vvcoll'); return (c && c.items) || []; }
-extras26.js:18:    var st = jload('vvcollst') || {}, geo = jload('vvcollstgeo') || {}, its = [], id = '';
-extras31.js:42:  async function token() {
-extras8.js:3:  var K_COLL = 'vvcoll', K_ART = 'vvcollart', K_COV = 'vvcollcov', K_ON = 'vvcollon';
-extras8.js:276:    ['vvcoll', 'vvcollart', 'vvcollcov', 'vvcollon'].forEach(function (k) { localStorage.removeItem(k); });
-extras9.js:3:  var K_ST = 'vvcollst', K_GEO = 'vvcollstgeo';
-extras9.js:27:  function collOn() { return localStorage.getItem('vvcollon') !== '0' && !!localStorage.getItem('vvcoll'); }
-extras9.js:28:  function items() { var c = jload('vvcoll'); return (c && c.items) || []; }
-
-## Speicher-Schutz (persist)
-keine
+## Token-Stellen in extras*.js (ohne Spotify)
+extras15.js:14:    var u = 'https://api.discogs.com/' + path + (path.indexOf('?') >= 0 ? '&' : '?') + 'token=' + encodeURIComponent(tk);
+extras15.js:61:    if (!tk) { if (!silent) say('Für den Abgleich brauche ich deinen Discogs-Token: Verlauf-Menü → Discogs-Token.'); return { ok: false, msg: 'kein Token' }; }
+extras15.js:90:      if (!silent) say(/401|403/.test(msg) ? 'Discogs-Abgleich: Token wird abgelehnt (' + msg + ').' : /429/.test(msg) ? 'Discogs bremst, später erneut versuchen.' : 'Discogs-Abgleich fehlgeschlagen (' + msg + ').');
+extras22.js:96:        '<li><b>Discogs-Pressungen</b> zeigt Pressungen und Katalognummern. Dafür brauchst du einen Discogs-Token.</li></ul>'],
+extras22.js:115:        '<li><b>Mit Discogs abgleichen</b> holt neue Platten direkt von Discogs und entfernt gelöschte. Deine Notizen und Zustände bleiben. Dafür brauchst du Token und Benutzernamen. Der Abgleich läuft zusätzlich etwa alle 12 Stunden von selbst
+extras22.js:124:      ['c11', '🛠️', 'Verlauf, Token & Hilfe', 'Letzte Suchen, Discogs-Token, Probleme und Fehler melden',
+extras22.js:126:        '<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser und schaltet Discogs-Pressungen, Sammlungsabgleich und Studios frei.</li></ul>
+extras22.js:128:        '<li>Mit Discogs-Token zeigt sie bei Überlastung eine Trefferliste von Discogs. Diese Treffer haben dann keinen Globus-Platz.</li>' +
+extras32.js:3:  var KEYS = ['dtok', 'vvcoll', 'vvcollart', 'vvcollcov', 'vvcollon', 'vvcollst', 'vvcollstgeo', 'vvdcuser', 'vvhome', 'vvalb', 'vvh', 'vvst', 'vvstmode', 'vvctl'];
+extras32.js:29:    say('Sicherung gespeichert (' + s.n + ' Einträge). Die Datei enthält deinen Discogs-Token und deine Sammlung, bewahre sie privat auf.');
+extras32.js:53:    return '<div id="vvbk"><h4>Sicherung</h4><p><small>Sichert Sammlung, Discogs-Token, Spotify-Client-ID und Einstellungen als Datei auf deinem Gerät. Nach einem Löschen der Browserdaten lädst du sie hier wieder.</small></p>' +
+extras9.js:161:    if (!tk) { say('Für die Studio-Abfrage brauche ich deinen Discogs-Token: Verlauf-Menü → Discogs-Token.'); return; }
