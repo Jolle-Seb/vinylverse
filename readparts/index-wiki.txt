@@ -1,0 +1,18 @@
+53:<div id='globe'></div><div id='attr'>NASA GIBS · Natural Earth · MusicBrainz · Discogs · Wikipedia · Wikidata · TheAudioDB · Open-Meteo</div>
+124:<li>Automatisch dazu: ein Text aus <b>Wikipedia</b> zum Album und zum Interpreten (deutsch, sonst englisch) und Angaben von <b>TheAudioDB</b>. Passt kein Artikel sicher, erscheint keiner.</li>
+137:<ul><li>Daten: <a href='https://musicbrainz.org' target='_blank' rel='noopener'>MusicBrainz</a> (Alben), Wikipedia, Wikidata und Open-Meteo (Heimatorte), TheAudioDB, Discogs, Cover Art Archive (Cover), NASA und Natural Earth (Karte).</li>
+266:async function wikidata(ids){if(!ids.length||wdFails>=2)return{};
+269: try{const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+enc(q),{signal:ab.signal});if(!r.ok)throw Error('Wikidata '+r.status);
+271:  for(const b of j.results.bindings){const m=/Point[(]([-0-9.eE]+) ([-0-9.eE]+)[)]/.exec(b.c.value);if(m&&!out[b.mb.value])out[b.mb.value]={ll:[+m[2],+m[1]],city:b.pl?b.pl.value:'Wikidata'}}
+290:   const [wd]=await Promise.all([wikidata(wdIds),pool(geoIds,5,async id=>{const o=got[id];try{o.ll=await geocode(o.city,o.cc);if(o.ll)o.src='mb'}catch(e){bad.add(id)}})]);
+297:   $('#attr').textContent=`Heimatorte: ${stats.mb} MusicBrainz · ${stats.wd} Wikidata · ${stats.none} unbekannt`;
+452:const wurl=(l,q,n)=>`https://${l}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(q)}&gsrlimit=${n}&gsrnamespace=0&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exlimit=${n}&piprop=thumbnail&pithumbsize=300&redirects=1&format=json&origin=*`;
+457:  if(p)return{title:p.title,extract:p.extract,thumb:p.thumbnail&&p.thumbnail.source,url:`https://${l}.wikipedia.org/wiki/${enc(String(p.title).split(' ').join('_'))}`,l}}catch(e){}}return null}
+462:  if(p)return{title:p.title,extract:p.extract,thumb:p.thumbnail&&p.thumbnail.source,url:`https://${l}.wikipedia.org/wiki/${enc(String(p.title).split(' ').join('_'))}`,l}}catch(e){}}return null}
+463:async function audiodb(artist,album){try{const j=await jget(`https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=${enc(artist)}&a=${enc(album)}`);return j&&j.album&&j.album[0]||null}catch(e){return null}}
+464:const wkBox=(p,n)=>`<div class='wk'>${p.thumb?`<img src='${esc(p.thumb)}' alt=''>`:''}<b>${esc(p.title)}</b> <small>Wikipedia ${esc(p.l.toUpperCase())}</small><p>${esc(clip(p.extract,n))}</p><a href='${esc(p.url)}' target='_blank' rel='noopener'>Artikel öffnen</a></div>`;
+466: const [wa,wr,ad]=await Promise.all([wikiAlbum(album,artist),wikiArtist(artist),audiodb(artist,album)]);
+468: const box=$('#wk');if(box)box.innerHTML=((wa?`<h4>Album · Wikipedia</h4>`+wkBox(wa,1400):'')+(wr?`<h4>Interpret · Wikipedia</h4>`+wkBox(wr,600):''))||'<small>Kein passender Wikipedia-Artikel gefunden.</small>';
+470:  adb.innerHTML=`<h4>TheAudioDB</h4>${tags.map(t=>`<span class='tag'>${esc(t)}</span>`).join('')}${ad.intScore?` <small>Bewertung ${esc(ad.intScore)}/10 (${esc(ad.intScoreVotes||'?')} Stimmen)</small>`:''}${!wa&&desc?`<p>${esc(clip(desc,900))}</p>`:''}`}}
+488:  const where=pa&&pa.lat!=null?(pa.city?pa.city+' (Heimatstadt der Band, Quelle '+(o&&o.src==='wd'?'Wikidata':'MusicBrainz')+')':'Heimatland '+(pa.cc||'?')+' (Stadt unbekannt)'):'';
+490:  <div id='wk'><small>Lade Wikipedia …</small></div><div id='adb'></div>
