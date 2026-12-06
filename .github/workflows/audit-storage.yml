@@ -14,17 +14,11 @@ jobs:
       - name: Suchen
         run: |
           {
-            echo '## Loeschstellen (removeItem, clear, deleteDatabase, caches.delete, unregister)'
-            grep -n -E "removeItem|localStorage\.clear|sessionStorage\.clear|\.clear\(\)|deleteDatabase|caches\.delete|unregister|delete c\." index.html extras*.js sw.js || true
+            echo '## Token-Stellen in index.html'
+            grep -n -i -E "dtok|token" index.html | cut -c1-260 || true
             echo
-            echo '## Schluessel, die geschrieben werden (setItem)'
-            grep -n -o -E "setItem\('[A-Za-z0-9_]+'|setItem\(K[A-Za-z_]*|setItem\(\"[A-Za-z0-9_]+\"" index.html extras*.js || true
-            echo
-            echo '## vvcoll und tok() im Code'
-            grep -n -E "vvcoll|function tok|const tok|vvtok|vvdc" index.html extras*.js | cut -c1-220 || true
-            echo
-            echo '## Speicher-Schutz (persist)'
-            grep -n -E "storage\.persist|persisted\(" index.html extras*.js || echo 'keine'
+            echo '## Token-Stellen in extras*.js (ohne Spotify)'
+            grep -n -i -E "dtok|discogs.*token|token.*discogs" extras*.js | cut -c1-260 || true
           } > scripts/audit.txt
           wc -l scripts/audit.txt
       - name: Speichern
@@ -32,6 +26,6 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add scripts/audit.txt
-          git commit -m "Speicher-Pruefung (nur Code-Stellen, keine Nutzerdaten)" || exit 0
+          git commit -m "Pruefung: Token-Stellen (nur Code)" || exit 0
           git pull --rebase
           git push
