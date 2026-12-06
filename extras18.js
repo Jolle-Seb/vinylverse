@@ -33,23 +33,7 @@
     });
     location.href = 'https://accounts.spotify.com/authorize?' + q.toString();
   }
-  async function token() {
-    var c = cfg();
-    if (c.access && Date.now() < (c.exp || 0) - 60000) return c.access;
-    if (!c.refresh || !c.id) return '';
-    try {
-      var r = await fetch('https://accounts.spotify.com/api/token', {
-        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: c.refresh, client_id: c.id }).toString()
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      var j = await r.json();
-      c = cfg(); c.access = j.access_token; c.exp = Date.now() + (j.expires_in || 3600) * 1000;
-      if (j.refresh_token) c.refresh = j.refresh_token;
-      put(c);
-      return c.access;
-    } catch (e) { c = cfg(); delete c.access; delete c.refresh; put(c); return ''; }
-  }
+  function token() { return window.vvSpToken(); }
   function cleanAlbum(n) {
     return String(n || '')
       .replace(/\s*[\(\[][^\)\]]*(deluxe|remaster|edition|version|expanded|anniversary|bonus)[^\)\]]*[\)\]]/ig, '')

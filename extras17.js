@@ -52,13 +52,7 @@
       say('Spotify verbunden.');
     } catch (e) { say('Spotify: Anmeldung fehlgeschlagen (' + e.message + ').'); }
   }
-  async function token() {
-    var c = cfg();
-    if (c.access && Date.now() < (c.exp || 0) - 60000) return c.access;
-    if (!c.refresh || !c.id) return '';
-    try { store(c, await tokenCall({ grant_type: 'refresh_token', refresh_token: c.refresh, client_id: c.id })); return cfg().access || ''; }
-    catch (e) { delete c.access; delete c.refresh; put(c); return ''; }
-  }
+  function token() { return window.vvSpToken(); }
   function pickAlbum(items, album, artist) {
     var a = nz(album), r = nz(artist), best = null;
     (items || []).forEach(function (it) {
