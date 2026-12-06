@@ -271,15 +271,23 @@
     if (!confirm('Sammlung aus diesem Browser entfernen? Die Discogs-Daten bleiben unberührt.')) return;
     coll = null; art = {}; placed = []; lastVis = [];
     ['vvcoll', 'vvcollart', 'vvcollcov', 'vvcollon'].forEach(function (k) { localStorage.removeItem(k); });
-    var a = $q('#cbt'), b = $q('#cls'); if (a) a.remove(); if (b) b.remove();
+    var a = $q('#cbt'); if (a) a.remove();
     var sh = $q('#sheet'); if (sh) sh.classList.remove('open');
     refresh(); say('Sammlung entfernt.');
   }
 
   /* ---------- Einbau in die Oberfläche ---------- */
+  function openEntry() { if (coll) openList(); else openImport(); }
+  function openImport() {
+    openSheet("<h3>Meine Sammlung</h3><small>Deine Schallplatten auf dem Globus</small>" +
+      "<p>Lade den Discogs-Export deiner Sammlung (CSV). Die Datei bleibt nur in diesem Browser.</p>" +
+      "<div class='row'><button class='pri' data-cact='imp'>CSV-Datei wählen</button></div>" +
+      "<h4>So bekommst du die Datei</h4><ol><li>Am Computer auf discogs.com einloggen.</li><li>In der Sammlung „Export“ wählen.</li><li>Export anfordern und die fertige CSV-Datei herunterladen.</li></ol>" +
+      "<p><small>Danach erscheint rechts in der Leiste das Plattensymbol zum Ein- und Ausblenden.</small></p>");
+  }
   function mountUI() {
     var ctl = $q('#ctl'), row = $q('#ui .row');
-    if (ctl && !$q('#cbt')) {
+    if (ctl && coll && !$q('#cbt')) {
       var b = document.createElement('button');
       b.id = 'cbt'; b.type = 'button'; b.innerHTML = ICON; b.title = 'Meine Sammlung ein-/ausblenden';
       b.setAttribute('aria-label', 'Meine Sammlung ein- oder ausblenden');
@@ -291,10 +299,30 @@
     if (row && !$q('#cls')) {
       var c = document.createElement('button');
       c.id = 'cls'; c.type = 'button'; c.textContent = 'Sammlung';
-      c.setAttribute('aria-label', 'Sammlung als Liste anzeigen');
-      c.addEventListener('click', openList);
+      c.setAttribute('aria-label', 'Meine Sammlung: importieren oder als Liste anzeigen');
+      c.addEventListener('click', openEntry);
       row.appendChild(c);
     }
+  }
+  function mountBar() {
+    var ctl = $q('#ctl');
+    if (!ctl || $q('#ctg')) return;
+    var b = document.createElement('button');
+    b.id = 'ctg'; b.type = 'button';
+    function set(h) {
+      ctl.classList.toggle('hid', h);
+      b.textContent = h ? '\u2039' : '\u203a';
+      b.style.opacity = h ? '.6' : '1';
+      b.title = h ? 'Leiste einblenden' : 'Leiste ausblenden';
+      b.setAttribute('aria-label', b.title);
+    }
+    b.addEventListener('click', function () {
+      var h = !ctl.classList.contains('hid');
+      localStorage.setItem('vvctl', h ? '0' : '1');
+      set(h);
+    });
+    ctl.appendChild(b);
+    set(localStorage.getItem('vvctl') === '0');
   }
   function pickFile() {
     var f = $q('#cfile');
@@ -312,6 +340,7 @@
     var r = parseColl(text);
     if (!r.ok) { say(r.msg); return; }
     coll = { v: 1, imported: new Date().toISOString(), items: r.items };
+    var sh0 = $q('#sheet'); if (sh0) sh0.classList.remove('open');
     persist(); retries = 0; on = true; localStorage.setItem(K_ON, '1');
     mountUI(); var b = $q('#cbt'); if (b) { b.classList.add('on'); b.style.opacity = '1'; }
     say('Sammlung importiert: ' + r.items.length + ' Platten. Standort für Platten ohne Heimatort …');
@@ -319,19 +348,6 @@
     layout(); refresh();
     say('Sammlung importiert: ' + r.items.length + ' Platten. Künstler werden gesucht, das dauert einige Minuten …');
     resolveArtists();
-  }
-  function hookMenu() {
-    var dd = $q('#dd');
-    if (!dd || !window.MutationObserver) return;
-    new MutationObserver(function () {
-      var df = dd.querySelector('.df');
-      if (df && !df.querySelector('[data-cimp]')) {
-        var s = document.createElement('span');
-        s.setAttribute('data-cimp', '1'); s.textContent = coll ? 'Sammlung neu importieren' : 'Sammlung importieren';
-        s.addEventListener('click', function () { dd.hidden = true; pickFile(); });
-        df.appendChild(s);
-      }
-    }).observe(dd, { childList: true });
   }
   function hookGlobe() {
     if (typeof G === 'undefined' || !G) return;
@@ -357,8 +373,11 @@
   }
   function clickSheet(e) {
     var t = e.target.closest ? e.target.closest('[data-cact]') : null;
-    if (!t || !coll) return;
-    var a = t.getAttribute('data-cact'), it = coll.items[+t.getAttribute('data-i')];
+    if (!t) return;
+    var a = t.getAttribute('data-cact');
+    if (a === 'imp') { pickFile(); return; }
+    if (!coll) return;
+    var it = coll.items[+t.getAttribute('data-i')];
     if (a === 'item' && it) showItem(it);
     else if (a === 'list') openList();
     else if (a === 'tog') { toggle(); openList(); }
@@ -378,13 +397,14 @@
     if (window.__vvColl) return;
     window.__vvColl = true;
     var st = document.createElement('style');
-    st.textContent = '#ctl button#cbt.on{box-shadow:0 0 0 2px #ff7a1a}';
+    st.textContent = '#ctl button#cbt.on{box-shadow:0 0 0 2px #ff7a1a}#ctl.hid>*:not(#ctg){display:none!important}#ctl button#ctg{font-size:22px;line-height:1;padding:0}';
     document.head.appendChild(st);
-    hookGlobe(); hookMenu();
+    hookGlobe();
     var sh = $q('#sheet');
     if (sh) { sh.addEventListener('click', clickSheet); sh.addEventListener('input', inputSheet); sh.addEventListener('change', inputSheet); }
+    mountBar(); mountUI();
     if (coll && coll.items) {
-      mountUI(); layout(); refresh();
+      layout(); refresh();
       var open = coll.items.some(function (i) { return art[i.ak] === undefined && !skipName(i.ak); });
       if (open) setTimeout(resolveArtists, 5000);
       else if (Object.keys(art).some(function (k) { return art[k] && art[k].aid && !(art[k].aid in artCache); })) setTimeout(resolveArtists, 5000);
