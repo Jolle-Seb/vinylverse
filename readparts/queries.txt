@@ -1,0 +1,72 @@
+=== index.html
+125:<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser. Er schaltet die Discogs-Pressungen frei und dient als Ausweichsuche,
+146:const cover=(id,s=250)=>`https://coverartarchive.org/release/${id}/front-${s}`;
+147:const covOf=(a,s=250)=>a.rgItem?`https://coverartarchive.org/release-group/${a.id}/front-${s}`:cover(a.id,s);
+174:async function jget(u){const k='j|'+u,c=await cget(k);if(c!==undefined)return c;const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();cput(k,j);return j}
+196: try{const j=await(await fetch(u)).json();features=j.features;break}catch(e){}}
+211:function mb(p,o={}){return new Promise(async(res,rej)=>{if(!o.nocache){const c=await cget(p);if(c!==undefined){res(c);return}}
+221:  try{const r=await fetch('https://musicbrainz.org/ws/2/'+it.p+(it.p.includes('?')?'&':'?')+'fmt=json',{signal:ab.signal});
+233:async function dc(p){if(!tok())throw Error('Discogs-Token fehlt (Verlauf → Discogs-Token)');const w=Math.max(0,1100-(Date.now()-dlast));dlast=Date.now()+w;await sleep(w);
+234: const r=await fetch('https://api.discogs.com/'+p+(p.includes('?')?'&':'?')+'token='+enc(tok()));if(!r.ok)throw Error('Discogs '+r.status);return r.json()}
+241:  const d=await mb('release-group?limit=100&query='+enc('rgid:('+b.join(' OR ')+')'),{prio:2});
+256:async function geocode(city,cc){const k=cc+'|'+city;if(k in geoCache)return geoCache[k]||null;
+257: const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${enc(city)}&count=1&language=en&format=json&countryCode=${cc}`)).json();
+261:async function wikidata(ids){if(!ids.length||wdFails>=2)return{};
+264: try{const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+enc(q),{signal:ab.signal});if(!r.ok)throw Error('Wikidata '+r.status);
+276:   try{d=await mb('artist?limit=100&query='+enc('arid:('+batch.join(' OR ')+')'),{prio:-1})}
+279:    for(const id of batch){try{as.push(await mb('artist/'+id,{prio:0}))}catch(e2){if(e2.stale||!busyErr(e2))break;else throw e2}}
+285:   const [wd]=await Promise.all([wikidata(wdIds),pool(geoIds,5,async id=>{const o=got[id];try{o.ll=await geocode(o.city,o.cc);if(o.ll)o.src='mb'}catch(e){bad.add(id)}})]);
+326: try{const d2=await mb(`${s.ep}?limit=100&offset=${s.off}&query=`+s.qs,{prio:1,tok:{stale:()=>sgen!==s.mySg}});
+333:async function loadStatic(cc){try{const j=await jget('data/'+cc+'.json');return j&&Array.isArray(j.items)&&j.items.length?j:null}catch(e){return null}}
+341:async function discogsSearch(c,f){const p=['type=release','format=Album','per_page=50'];
+344: const r=await dc('database/search?'+p.join('&'));let l=r.results||[];
+346:function showDiscogs(l,label){$('#sc').innerHTML=`<h3>Discogs-Treffer</h3><small>${esc(label)} · MusicBrainz war nicht erreichbar</small><div class='grid'>${l.map(x=>`<a class='al' href='https://www.discogs.com${esc(x.uri)}' t
+350: if(c&&c.mode==='artist'&&!c.id){try{const d=await mb(`artist?limit=5&query=${enc(lesc(c.q))}`,{prio:2});if(mySg!==sgen)return;const as=d.artists||[],a=as.find(x=>nz(x.name)===nz(c.q))||as[0];if(a)c={mode:'artist',q:a.name,id:
+366:  const d=await mb(`${ep}?limit=100&query=`+qs,{prio:2});
+382:   try{const l=await discogsSearch(c,f);if(mySg!==sgen)return;setStatus(`${l.length} Discogs-Treffer (MusicBrainz ausgelastet).`);showDiscogs(l,labelOf(c,f))}
+399: if(m==='artist'){const d=await mb(`artist?limit=6&query=${e}`,{prio:3,tok:t});return d.artists.map(a=>({a:a.name,b:[a.type,a.country||(a.area&&a.area.name),a.disambiguation].filter(Boolean).join(' · '),c:{mode:'artist',q:a.na
+400: if(m==='album'){const d=await mb(`release-group?limit=6&query=${e}`,{prio:3,tok:t});return d['release-groups'].map(g=>({a:g.title,b:[ac(g),(g['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'album',
+401: const d=await mb(`recording?limit=6&query=${e}`,{prio:3,tok:t});return d.recordings.map(r=>({a:r.title,b:[ac(r),(r['first-release-date']||'').slice(0,4)].filter(Boolean).join(' · '),c:{mode:'title',q:r.title,id:r.id}}))}
+435: try{const q=codeVariants(code).map(x=>'barcode:'+x).join(' OR ');const d=await mb('release?limit=10&query='+enc(q),{prio:3});
+440:   <p><a href='https://musicbrainz.org/search?query=${enc(code)}&type=release&method=indexed' target='_blank'>In MusicBrainz selbst suchen</a><br><a href='https://www.discogs.com/search/?q=${enc(code)}&type=all' target='_blank
+441:   if(tok()){try{const r=await dc(`database/search?barcode=${code}&type=release&per_page=10`);$('#dg').innerHTML='<h4>Discogs</h4>'+(r.results.map(x=>`<div class='row2'><b>${esc(x.title)}</b><br><small>${esc((x.format||[]).joi
+447:const wurl=(l,q,n)=>`https://${l}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(q)}&gsrlimit=${n}&gsrnamespace=0&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exlimit=${n}&piprop=thumbnail&pithumbs
+450: for(const l of['de','en']){try{const ps=wpages(await jget(wurl(l,`${album} ${artist} Album`,4)));
+452:  if(p)return{title:p.title,extract:p.extract,thumb:p.thumbnail&&p.thumbnail.source,url:`https://${l}.wikipedia.org/wiki/${enc(String(p.title).split(' ').join('_'))}`,l}}catch(e){}}return null}
+455: for(const l of['de','en']){try{const ps=wpages(await jget(wurl(l,`${artist} ${l==='de'?'Band Musiker':'band musician'}`,4)));
+457:  if(p)return{title:p.title,extract:p.extract,thumb:p.thumbnail&&p.thumbnail.source,url:`https://${l}.wikipedia.org/wiki/${enc(String(p.title).split(' ').join('_'))}`,l}}catch(e){}}return null}
+458:async function audiodb(artist,album){try{const j=await jget(`https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=${enc(artist)}&a=${enc(album)}`);return j&&j.album&&j.album[0]||null}catch(e){return null}}
+461: const [wa,wr,ad]=await Promise.all([wikiAlbum(album,artist),wikiArtist(artist),audiodb(artist,album)]);
+467: do{const d=await mb(`release?release-group=${rg}&inc=labels+media&limit=100&offset=${off}`,{prio:3});total=d['release-count']||0;out=out.concat(d.releases||[]);off+=100}while(off<total&&off<500);
+475:  const d=await mb(`release/${id}?inc=artist-credits+labels+recordings+release-groups+genres+tags+url-rels+media+isrcs`,{prio:3});
+498:   const q=d.barcode?`barcode=${enc(d.barcode)}`:`q=${enc(d.title+' '+ac(d))}`;const r=await dc(`database/search?${q}&type=release&per_page=10`);
+499:   const first=r.results[0];let det='';if(first){try{const x=await dc(`releases/${first.id}`);det=`<h4>Erster Treffer im Detail</h4>${kv([['Formate',esc((x.formats||[]).map(f=>f.name+' '+(f.descriptions||[]).join(' ')).join(',
+500:   $('#ex').innerHTML=`<h4>Discogs (${(r.pagination&&r.pagination.items)??r.results.length})</h4>`+r.results.map(x=>`<div class='row2'><b>${esc(x.title)}</b><br><small>${esc((x.format||[]).join(', '))} · ${esc((x.label||[])[0]
+=== extras.js
+3:  var STUDIOS = [{"n":"Abbey Road Studios","c":"London, Großbritannien","la":51.532,"lo":-0.178,"s":"In Betrieb","f":["Eröffnet am 12. November 1931: Sir Edward Elgar dirigierte das London Symphony Orchestra.","Die Beatles nahme
+=== extras4.js
+=== extras5.js
+19:    return fetch('https://musicbrainz.org/ws/2/release-group?fmt=json&limit=1&offset=' + off + '&query=' + encodeURIComponent(q))
+=== extras6.js
+=== extras7.js
+20:    return fetch(base + path, { signal: ab.signal }).then(function (r) {
+=== extras8.js
+126:      var d = await mb('artist?limit=5&query=' + enc(lesc(cs[i])), { prio: -1 }), as = (d && d.artists) || [], k = nz(cs[i]);
+161:      var d = await mb('artist?limit=100&query=' + enc('arid:(' + batch.join(' OR ') + ')'), { prio: -1 });
+171:      var wd = await Promise.all([wikidata(wdIds), pool(geoIds, 5, async function (id) {
+173:        try { o.ll = await geocode(o.city, o.cc); if (o.ll) o.src = 'mb'; } catch (e) { bad.add(id); }
+193:  function covUrl(id) { return cov[id] ? 'https://coverartarchive.org/release-group/' + cov[id] + '/front-250' : ''; }
+214:        var d = await mb('release-group?limit=3&query=' + enc(q), { prio: -1 }), rg = (d && d['release-groups']) || [], hit = null, b = nz(it.t);
+240:      "<div class='row' style='margin-top:12px'>" + (it.lat != null ? "<button data-cact='fly' data-i='" + i + "'>Auf dem Globus zeigen</button>" : '') + (it.rid ? "<a href='https://www.discogs.com/release/" + esc(it.rid) + "'
+288:      "<h4>So bekommst du die Datei</h4><ol><li>Am Computer auf discogs.com einloggen.</li><li>In der Sammlung „Export“ wählen.</li><li>Export anfordern und die fertige CSV-Datei herunterladen.</li></ol>" +
+=== extras9.js
+79:      return "<div class='row2'>" + (it.rid ? "<a href='https://www.discogs.com/release/" + esc(it.rid) + "' target='_blank' rel='noopener' style='text-decoration:none'>" : '') +
+103:      "<a href='https://www.discogs.com/label/" + esc(s.id) + "' target='_blank' rel='noopener'><button>Discogs</button></a><button data-sact='view'>Alle Studios</button></div>" +
+141:  async function geocodeStudios() {
+147:        var d = await mb('place?limit=5&query=' + enc('place:' + lq(n)), { prio: -1 }), ps = (d && d.places) || [];
+169:        var r = await dc('releases/' + rid), cs = (r && r.companies) || [];
+183:    await geocodeStudios();
+=== extras10.js
+9:    return fetch(base + path, { signal: ab.signal }).then(function (r) {
+=== sw.js
+1:self.addEventListener('install',e=>e.waitUntil(caches.open('v6').then(c=>c.addAll(['index.html']))));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.location.origin))e.respondWith(fetch(e.request).catch(()=>ca
