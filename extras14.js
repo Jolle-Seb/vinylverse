@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if (!/[?&]debug(=|&|$)/.test(location.search)) return;
   var stats = window.__vvStats = window.__vvStats || { idx: 0, mb: 0, miss: 0 };
   stats.net = 0; stats.files = 0; stats.dup = 0; stats.dc = 0;
   var seen = {};

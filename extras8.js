@@ -134,7 +134,7 @@
     if (resBusy || !coll) return;
     resBusy = true;
     var todo = uniq(coll.items.map(function (i) { return i.ak; })).filter(function (k) { return art[k] === undefined; });
-    var done = 0, failed = false;
+    var done = 0, failed = false, lastUi = 0;
     try {
       for (var n = 0; n < todo.length; n++) {
         var k = todo[n];
@@ -142,8 +142,8 @@
         try { art[k] = await findArtist(k); }
         catch (e) { if (isBusy(e)) { failed = true; break; } art[k] = 0; }
         done++;
-        await new Promise(function (r) { setTimeout(r, 1000); });
-        if (done % 8 === 0) { jsave(K_ART, art); say('Sammlung: Künstler suchen ' + (n + 1) + ' von ' + todo.length + ' …'); layout(); refresh(); }
+        await new Promise(function (r) { setTimeout(r, 0); });
+        if (done % 8 === 0) { jsave(K_ART, art); if (Date.now() - lastUi > 1200) { lastUi = Date.now(); say('Sammlung: Künstler suchen ' + (n + 1) + ' von ' + todo.length + ' …'); layout(); refresh(); } }
       }
       jsave(K_ART, art);
       if (!failed) await resolveCities();
@@ -214,7 +214,7 @@
         var d = await mb('release-group?limit=3&query=' + enc(q), { prio: -1 }), rg = (d && d['release-groups']) || [], hit = null, b = nz(it.t);
         for (var j = 0; j < rg.length && !hit; j++) { var a = nz(rg[j].title); if (a && b && (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) hit = rg[j]; }
         cov[it.id] = hit ? hit.id : 0;
-        await new Promise(function (r) { setTimeout(r, 1500); });
+        await new Promise(function (r) { setTimeout(r, 100); });
         if (hit) { var els = document.querySelectorAll('[data-cid="' + it.id + '"]'); for (var k = 0; k < els.length; k++) els[k].style.background = bg(it.id); }
         if (i % 5 === 4) jsave(K_COV, cov);
       }

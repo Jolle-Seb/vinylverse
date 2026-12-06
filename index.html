@@ -67,7 +67,7 @@ ol{padding-left:22px;margin:4px 0}li{margin:2px 0}.row2{padding:6px 0;border-bot
 <div id='scan'><video id='vid' playsinline muted></video><div class='dim' id='sm'>Barcode ins Bild halten (15–25 cm, gutes Licht)…</div>
  <div class='row'><input id='bc' inputmode='numeric' placeholder='oder Barcode eintippen'><button id='bgo' class='pri'>OK</button></div>
  <div class='row'><button id='phb'>Foto vom Barcode aufnehmen</button><input type='file' id='ph' accept='image/*' capture='environment' hidden><button id='sx'>Abbrechen</button></div></div>
-<script src='https://unpkg.com/globe.gl'></script>
+<script src='https://unpkg.com/globe.gl@2.46.2'></script>
 <script src='extras.js'></script>
 <script src='extras2.js'></script>
 <script src='extras3.js'></script>
@@ -163,7 +163,7 @@ const lesc=s=>{let t=String(s).split(BS).join(' ');for(const c of '+-!(){}[]^~*?
 const asc=s=>String(s).split('ä').join('ae').split('ö').join('oe').split('ü').join('ue').split('Ä').join('Ae').split('Ö').join('Oe').split('Ü').join('Ue').split('ß').join('ss').normalize('NFD').split('').filter(ch=>ch.charCodeAt(0)<768||ch.charCodeAt(0)>879).join('');
 const nz=s=>asc(String(s||'').toLowerCase()).replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),enc=encodeURIComponent,cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const IMG='https://unpkg.com/three-globe/example/img/';
+const IMG='https://unpkg.com/three-globe@2.45.7/example/img/';
 const cover=(id,s=250)=>`https://coverartarchive.org/release/${id}/front-${s}`;
 const covOf=(a,s=250)=>a.rgItem?`https://coverartarchive.org/release-group/${a.id}/front-${s}`:cover(a.id,s);
 const setStatus=t=>$('#status').textContent=t;

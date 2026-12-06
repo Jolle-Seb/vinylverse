@@ -1,0 +1,9 @@
+globe.gl 2.46.2, three-globe 2.45.7
+https://unpkg.com/globe.gl@2.46.2 200
+https://unpkg.com/three-globe@2.45.7/example/img/earth-blue-marble.jpg 200
+https://unpkg.com/three-globe@2.45.7/example/img/earth-topology.png 200
+https://unpkg.com/three-globe@2.45.7/example/img/night-sky.png 200
+geaendert: index.html
+geaendert: extras8.js
+geaendert: extras11.js
+geaendert: extras14.js
