@@ -1,0 +1,27 @@
+name: Extras-Ende lesen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/read-extras-tail.yml'
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ende von extras.js ablegen
+        run: |
+          set -e
+          mkdir -p readparts
+          python3 -c "s=open('extras.js',encoding='utf-8').read(); i=s.index('var HOME_KEY'); open('readparts/extras-tail.txt','w',encoding='utf-8').write(s[i:])"
+          test -s readparts/extras-tail.txt
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add readparts/extras-tail.txt
+          git commit -m "Hilfsdatei: Ende von extras.js zum Lesen" || exit 0
+          git pull --rebase
+          git push
