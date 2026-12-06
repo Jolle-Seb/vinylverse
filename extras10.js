@@ -56,6 +56,7 @@
     }
     var pl = placedN();
     setStatus(items.length + ' beliebteste Alben aus dem Index · ' + pl + ' auf dem Globus' + (pl < items.length ? ' · Heimatorte werden ermittelt …' : ''));
+    try { netMsg('Quelle: Index (Genre)'); } catch (x) {}
     setTimeout(idle, 1300);
     return 'done';
   }
@@ -68,7 +69,8 @@
       try {
         var f = filters();
         if (!c && f.genre && onlyAlb) {
-          var r = await viaIndex(f);
+          var r;
+          try { r = await viaIndex(f); } catch (ex) { try { netMsg('Index-Fehler: ' + ((ex && ex.message) || ex)); } catch (x) {} r = 'err'; }
           if (r === 'done' || r === 'stale') return;
         }
       } catch (e) { /* Rückfall auf Live-Suche */ }

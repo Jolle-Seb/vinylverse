@@ -73,7 +73,7 @@
     if (sgen !== sg0) return 'stale';
     try { netMsg(''); } catch (x) {}
     entry = findArtist(list, c);
-    if (!entry) return 'fail';
+    if (!entry) { try { netMsg('Index: Interpret nicht gefunden, Suche l\u00e4uft \u00fcber MusicBrainz'); } catch (x) {} return 'fail'; }
     var y = f.year;
     var items = entry[2].filter(function (a) {
       if (y && !String(a[2] || '').startsWith(y)) return false;
@@ -82,7 +82,7 @@
     }).map(function (a) {
       return { id: a[0], rgItem: true, title: a[1], artist: a[5] || entry[1], aid: entry[0], date: a[2] || '', cc: '', rg: a[0] };
     });
-    if (!items.length && !y) return 'fail';
+    if (!items.length && !y) { try { netMsg('Index: keine passenden Alben, Suche l\u00e4uft \u00fcber MusicBrainz'); } catch (x) {} return 'fail'; }
     items.sort(function (a, b) { return (a.date || '9999').localeCompare(b.date || '9999'); });
     var mySg = ++sgen;
     if (G) ctl().autoRotate = false;
@@ -99,6 +99,7 @@
     }
     var pl = placedN();
     setStatus(items.length + ' Alben aus dem Index (Stand ' + String(man.updated || '').slice(0, 10) + ') · ' + pl + ' auf dem Globus' + (pl < items.length ? ' · Heimatorte werden ermittelt …' : ''));
+    try { netMsg('Quelle: Index (Stand ' + String(man.updated || '').slice(0, 10) + ')'); } catch (x) {}
     setTimeout(idle, 1300);
     return 'done';
   }
@@ -111,8 +112,11 @@
       try {
         var f = filters();
         if (c && c.mode === 'artist' && c.q && !f.country && !f.genre && onlyAlb) {
-          var r = await viaIndex(c, f);
+          var r;
+          try { r = await viaIndex(c, f); } catch (ex) { try { netMsg('Index-Fehler: ' + ((ex && ex.message) || ex)); } catch (x) {} r = 'err'; }
           if (r === 'done' || r === 'stale') return;
+        } else if (c && c.mode === 'artist') {
+          try { netMsg('Quelle: MusicBrainz (Land-, Genre-Filter oder Alles ist aktiv)'); } catch (x) {}
         }
       } catch (e) { /* Rückfall auf Live-Suche */ }
       return orig.apply(this, arguments);
