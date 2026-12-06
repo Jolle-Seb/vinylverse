@@ -1,0 +1,29 @@
+name: Code-Analyse
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/analyze.yml'
+      - 'scripts/analyze.js'
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Analysieren
+        run: |
+          npm install --prefix /tmp/an @babel/parser @babel/traverse
+          NODE_PATH=/tmp/an/node_modules node scripts/analyze.js
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts/analysis.txt
+          git commit -m "Code-Analyse (nur Code, keine Nutzerdaten)" || exit 0
+          git pull --rebase
+          git push
