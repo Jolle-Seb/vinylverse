@@ -1,0 +1,31 @@
+name: Abfragen auflisten
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/list-queries.yml'
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abfragen sammeln
+        run: |
+          mkdir -p readparts
+          {
+            for f in index.html extras.js extras4.js extras5.js extras6.js extras7.js extras8.js extras9.js extras10.js sw.js; do
+              echo "=== $f"
+              grep -nE "mb\(|jget\(|fetch\(|dc\(|geocode|wikidata|sparql|audiodb|open-meteo|discogs|nominatim|coverartarchive|wikipedia" "$f" | cut -c1-230
+            done
+          } > readparts/queries.txt
+          wc -l readparts/queries.txt
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add readparts/queries.txt
+          git commit -m "Hilfsdatei: Abfragen im Code" || exit 0
+          git pull --rebase
+          git push
