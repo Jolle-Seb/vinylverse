@@ -142,6 +142,7 @@
         try { art[k] = await findArtist(k); }
         catch (e) { if (isBusy(e)) { failed = true; break; } art[k] = 0; }
         done++;
+        await new Promise(function (r) { setTimeout(r, 1000); });
         if (done % 8 === 0) { jsave(K_ART, art); say('Sammlung: Künstler suchen ' + (n + 1) + ' von ' + todo.length + ' …'); layout(); refresh(); }
       }
       jsave(K_ART, art);
@@ -179,6 +180,7 @@
       batch.forEach(function (id) { if (!bad.has(id)) artCache[id] = got[id]; });
       saveArt();
       layout(); refresh();
+      await new Promise(function (r) { setTimeout(r, 1500); });
     }
   }
   function report() {
@@ -203,7 +205,7 @@
     if (covBusy || !on || !coll) return;
     covBusy = true;
     try {
-      var list = lastVis.slice();
+      var list = (typeof pov !== 'undefined' && pov.altitude > 0.9) ? [] : lastVis.slice(0, 6);
       for (var i = 0; i < list.length; i++) {
         var it = list[i];
         if (!on) break;
@@ -212,6 +214,7 @@
         var d = await mb('release-group?limit=3&query=' + enc(q), { prio: -1 }), rg = (d && d['release-groups']) || [], hit = null, b = nz(it.t);
         for (var j = 0; j < rg.length && !hit; j++) { var a = nz(rg[j].title); if (a && b && (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) hit = rg[j]; }
         cov[it.id] = hit ? hit.id : 0;
+        await new Promise(function (r) { setTimeout(r, 1500); });
         if (hit) { var els = document.querySelectorAll('[data-cid="' + it.id + '"]'); for (var k = 0; k < els.length; k++) els[k].style.background = bg(it.id); }
         if (i % 5 === 4) jsave(K_COV, cov);
       }

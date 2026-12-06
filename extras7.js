@@ -13,13 +13,23 @@
     while (ch.length < len) ch.push('-');
     return ch.map(encCh).join('');
   }
-  function getJSON(path) {
+  var BASES = [BASE, 'https://cdn.jsdelivr.net/gh/Jolle-Seb/vinylverse@index-data/'], lastErr = '';
+  function one(base, path) {
     var ab = new AbortController();
     var t = setTimeout(function () { ab.abort(); }, 20000);
-    return fetch(BASE + path, { signal: ab.signal }).then(function (r) {
+    return fetch(base + path, { signal: ab.signal }).then(function (r) {
       if (!r.ok) throw new Error('Index HTTP ' + r.status);
       return r.json();
     }).finally(function () { clearTimeout(t); });
+  }
+  function getJSON(path) {
+    return one(BASES[0], path).catch(function (e1) {
+      lastErr = String((e1 && e1.message) || e1);
+      return one(BASES[1], path).catch(function (e2) {
+        lastErr += ' / ' + String((e2 && e2.message) || e2);
+        throw e2;
+      });
+    });
   }
   function loadManifest() {
     if (!manP) manP = getJSON('manifest.json').catch(function (e) { manP = null; throw e; });
@@ -56,8 +66,12 @@
     try {
       man = await loadManifest();
       list = await loadShard(man, c.q);
-    } catch (e) { return 'fail'; }
+    } catch (e) {
+      if (!man) { try { netMsg('Index nicht erreichbar: ' + lastErr); } catch (x) {} }
+      return 'fail';
+    }
     if (sgen !== sg0) return 'stale';
+    try { netMsg(''); } catch (x) {}
     entry = findArtist(list, c);
     if (!entry) return 'fail';
     var y = f.year;
