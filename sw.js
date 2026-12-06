@@ -1,1 +1,1 @@
-self.addEventListener('install',e=>e.waitUntil(caches.open('v9').then(c=>c.addAll(['index.html']))));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.location.origin))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+self.addEventListener('install',e=>e.waitUntil(caches.open('v10').then(c=>c.addAll(['index.html']))));self.addEventListener('fetch',e=>{if(e.request.url.startsWith(self.location.origin))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
