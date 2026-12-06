@@ -1,0 +1,29 @@
+name: Extras 16 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras16.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras16.js
+          if ! grep -q "extras16.js" index.html; then
+            sed -i "s#<script src='extras15.js'></script>#<script src='extras15.js'></script>\n<script src='extras16.js'></script>#" index.html
+          fi
+          grep -q "extras16.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras16.js einbinden (Hintergrund aus Wikipedia)" || exit 0
+          git pull --rebase
+          git push
