@@ -17,7 +17,7 @@
     '<li>Erschien ein Album gleichzeitig in mehreren Ländern, kann es trotzdem auftauchen. Die Suche dauert etwas länger als zuvor.</li></ul>' +
     '</div>';
   var BUG = '<div class="vvhelp2"><h4>Fehler melden</h4>' +
-    '<p>Bugs und Verbesserungswünsche kannst du per E-Mail an <a href="mailto:S.jonton@gmail.com?subject=VinylVerse%20Fehler">S.jonton@gmail.com</a> senden. Hilfreich sind: was du getan hast, was passiert ist, Gerät und Browser und, wenn möglich, ein Screenshot.</p></div>';
+    '<p>Bugs und Verbesserungswünsche kannst du per E-Mail an <a href="mailto:S.jonton@gmail.com?subject=Grooveshelf%20Fehler">S.jonton@gmail.com</a> senden. Hilfreich sind: was du getan hast, was passiert ist, Gerät und Browser und, wenn möglich, ein Screenshot.</p></div>';
 
   function run() {
     var sc = document.querySelector('#sc');

@@ -31,11 +31,11 @@
     var s = openedStudio(), url, title;
     if (s) {
       url = BASE + '?s=' + encodeURIComponent(s);
-      title = s + ' – VinylVerse';
+      title = s + ' – Grooveshelf';
     } else if (last) {
       var h = document.querySelector('#sc h3');
       url = BASE + '?a=' + encodeURIComponent(last.id) + '&r=' + (last.rg ? 1 : 0);
-      title = (h ? h.textContent : 'Album') + ' – VinylVerse';
+      title = (h ? h.textContent : 'Album') + ' – Grooveshelf';
     } else {
       status('Zum Teilen erst ein Studio oder Album öffnen.');
       return;

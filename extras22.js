@@ -128,13 +128,13 @@
         '<li>Mit Discogs-Token zeigt sie bei Überlastung eine Trefferliste von Discogs. Diese Treffer haben dann keinen Globus-Platz.</li>' +
         '<li>Bleibt es dabei, hilft später erneut versuchen oder ein Land aus dem Länderarchiv.</li>' +
         '<li>Siehst du „MusicBrainz 400“ mit Text, schick die Meldung dem Entwickler.</li></ul>' +
-        '<h5>Fehler melden</h5><p>Bugs und Verbesserungswünsche kannst du per E-Mail an <a href="mailto:S.jonton@gmail.com?subject=VinylVerse%20Fehler">S.jonton@gmail.com</a> senden. Hilfreich sind: was du getan hast, was passiert ist, Gerät und Browser und, wenn möglich, ein Screenshot.</p>'],
+        '<h5>Fehler melden</h5><p>Bugs und Verbesserungswünsche kannst du per E-Mail an <a href="mailto:S.jonton@gmail.com?subject=Grooveshelf%20Fehler">S.jonton@gmail.com</a> senden. Hilfreich sind: was du getan hast, was passiert ist, Gerät und Browser und, wenn möglich, ein Screenshot.</p>'],
       ['c12', 'ℹ️', 'Quellen, Datenschutz & Über', 'Woher die Daten kommen und was gespeichert wird',
         '<ul><li><b>Daten</b>: MusicBrainz (Alben, Herkunft), GeoNames, Wikipedia, Wikidata und Open-Meteo (Orte), TheAudioDB, Discogs, Cover Art Archive (Cover), Spotify, NASA und Natural Earth (Karte).</li>' +
         '<li>Wikipedia-Texte stehen unter CC BY-SA, die Quelle steht jeweils dabei.</li>' +
         '<li><b>Datenschutz</b>: Verlauf, Token, Sammlung, Standort, Spotify-Anmeldung und Zwischenspeicher bleiben nur in deinem Browser. Es gibt kein Konto und keine Werbung.</li>' +
         '<li>Die Daten sind nicht immer vollständig oder richtig.</li></ul>' +
-        '<h5>Über VinylVerse</h5><ul><li><b>Entwickler</b>: Sebastian (GitHub: <a href="https://github.com/Jolle-Seb" target="_blank" rel="noopener">Jolle-Seb</a>)</li>' +
+        '<h5>Über Grooveshelf</h5><ul><li><b>Entwickler</b>: Sebastian (GitHub: <a href="https://github.com/Jolle-Seb" target="_blank" rel="noopener">Jolle-Seb</a>)</li>' +
         '<li>Privates, nicht kommerzielles Projekt · <a href="https://github.com/Jolle-Seb/vinylverse" target="_blank" rel="noopener">Quellcode auf GitHub</a></li></ul>']
     ];
     var feats = [
@@ -150,8 +150,8 @@
       return '<details class="vh-ch" id="vh-' + c[0] + '"><summary><span class="ic">' + c[1] + '</span><span class="tt"><b>' + (i + 1) + ' · ' + c[2] + '</b><small>' + c[3] + '</small></span></summary>' +
         '<div class="vh-body">' + c[4] + '<a class="vh-up" data-vh="toc">↑ Zum Inhaltsverzeichnis</a></div></details>';
     }).join('');
-    return '<div class="vvhelp"><h3 id="vh-top">Bedienungsanleitung</h3><small>VinylVerse' + (ver ? ' Version ' + ver : '') + ' – dein Musikarchiv auf dem Globus</small>' +
-      '<div class="vh-intro"><p><b>Kurz gesagt:</b> VinylVerse zeigt Alben als Cover auf einem 3D-Globus, und zwar dort, wo ihre Interpreten herkommen. Du suchst und filterst, tippst ein Cover an und bekommst alle Daten dazu. Dazu kommen berühmte Aufnahmestudios, deine eigene Plattensammlung auf der Karte und Spotify.</p>' +
+    return '<div class="vvhelp"><h3 id="vh-top">Bedienungsanleitung</h3><small>Grooveshelf' + (ver ? ' Version ' + ver : '') + ' – dein Musikarchiv auf dem Globus</small>' +
+      '<div class="vh-intro"><p><b>Kurz gesagt:</b> Grooveshelf zeigt Alben als Cover auf einem 3D-Globus, und zwar dort, wo ihre Interpreten herkommen. Du suchst und filterst, tippst ein Cover an und bekommst alle Daten dazu. Dazu kommen berühmte Aufnahmestudios, deine eigene Plattensammlung auf der Karte und Spotify.</p>' +
       '<ul class="vh-feat">' + feats.map(function (f) { return '<li><span>' + f[0] + '</span>' + f[1] + '</li>'; }).join('') + '</ul></div>' +
       '<h4 class="vh-h" id="vh-toc">📑 Inhalt</h4><div class="vh-toc">' + toc + '</div>' +
       '<div class="vh-tools"><button type="button" data-vh="all-open">Alle öffnen</button><button type="button" data-vh="all-close">Alle schließen</button></div>' +
