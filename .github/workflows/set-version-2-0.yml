@@ -1,0 +1,36 @@
+name: Version 2.0 setzen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/set-version-2-0.yml'
+permissions:
+  contents: write
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version setzen und pruefen
+        run: |
+          set -e
+          grep -c "const VER='17';" index.html
+          sed -i "s/const VER='17';/const VER='2.0';/" index.html
+          sed -i "s/caches.open('v7')/caches.open('v8')/" sw.js
+          grep -q "const VER='2.0';" index.html
+          python3 - <<'PY'
+          import re
+          t = open('index.html', encoding='utf-8').read()
+          blocks = re.findall(r'<script>(.*?)</script>', t, re.S)
+          open('/tmp/inline.js', 'w', encoding='utf-8').write('\n'.join(blocks))
+          print('Inline-Skripte:', len(blocks))
+          PY
+          node --check /tmp/inline.js
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html sw.js
+          git commit -m "Version 2.0" || exit 0
+          git pull --rebase
+          git push
