@@ -1,0 +1,29 @@
+name: Extras 17 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras17.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras17.js
+          if ! grep -q "extras17.js" index.html; then
+            sed -i "s#<script src='extras16.js'></script>#<script src='extras16.js'></script>\n<script src='extras17.js'></script>#" index.html
+          fi
+          grep -q "extras17.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras17.js einbinden (Spotify)" || exit 0
+          git pull --rebase
+          git push
