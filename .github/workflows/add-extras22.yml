@@ -1,0 +1,29 @@
+name: Extras 22 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras22.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras22.js
+          if ! grep -q "extras22.js" index.html; then
+            sed -i "s#<script src='extras21.js'></script>#<script src='extras21.js'></script>\n<script src='extras22.js'></script>#" index.html
+          fi
+          grep -q "extras22.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras22.js einbinden (Anleitung, Layout)" || exit 0
+          git pull --rebase
+          git push
