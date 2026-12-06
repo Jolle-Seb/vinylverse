@@ -13,7 +13,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,8 +23,16 @@ jobs:
         run: |
           pip install playwright
           playwright install --with-deps chromium
-      - name: Messung vorher
+      - name: Originalstand von main herstellen
+        run: |
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD -- index.html extras8.js extras11.js extras14.js
+      - name: Messung vorher ohne Index
+        continue-on-error: true
         run: python scripts/perf.py vorher scripts/perf-vorher.txt 2>&1 | tee scripts/ci-vorher.log
+      - name: Messung vorher mit Index
+        continue-on-error: true
+        run: python scripts/perf.py vorher scripts/perf-vorher-index.txt index 2>&1 | tee scripts/ci-vorher-index.log
       - name: Versionen pruefen und Phase 1 anwenden
         run: |
           GV=$(npm view globe.gl version)
@@ -37,14 +45,18 @@ jobs:
           done
           GLOBE_V=$GV THREE_V=$TV python scripts/patch-phase1.py 2>&1 | tee -a scripts/ci-patch.log
           for f in extras8.js extras11.js extras14.js; do node --check $f; done
-      - name: Messung nachher
+      - name: Messung nachher ohne Index
+        continue-on-error: true
         run: python scripts/perf.py nachher scripts/perf-nachher.txt 2>&1 | tee scripts/ci-nachher.log
+      - name: Messung nachher mit Index
+        continue-on-error: true
+        run: python scripts/perf.py nachher scripts/perf-nachher-index.txt index 2>&1 | tee scripts/ci-nachher-index.log
       - name: Speichern
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -A index.html extras8.js extras11.js extras14.js scripts
-          git commit -m "Messung und Phase 1: Ergebnisse (nur Code-Kennzahlen)" || exit 0
+          git commit -m "Messung und Phase 1: Ergebnisse mit und ohne Index (nur Code-Kennzahlen)" || exit 0
           git pull --rebase
           git push
