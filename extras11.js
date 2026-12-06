@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var BASES = ['https://raw.githubusercontent.com/Jolle-Seb/vinylverse/index-data/', 'https://cdn.jsdelivr.net/gh/Jolle-Seb/vinylverse@index-data/'];
-  var manP = null, shards = new Map(), MAXSH = 10;
+  var manP = null, shards = new Map(), MAXSH = 10, offUntil = 0;
   var stats = window.__vvStats = { idx: 0, mb: 0, miss: 0 };
 
   function norm(s) {
@@ -113,7 +113,7 @@
     window.mb = async function (p, o) {
       o = o || {};
       try {
-        if (typeof p === 'string' && !o.nocache) {
+        if (typeof p === 'string' && !o.nocache && Date.now() > offUntil) {
           var r = await viaIndex(p);
           if (r) {
             if (o.tok && o.tok.stale && o.tok.stale() && typeof stale === 'function') throw stale();
@@ -124,6 +124,7 @@
       } catch (e) {
         if (e && e.stale) throw e;
         stats.miss++;
+        if (!/Index HTTP 4\d\d/.test(String((e && e.message) || e))) offUntil = Date.now() + 600000;
       }
       if (o.prio < 0) await calm();
       stats.mb++;
