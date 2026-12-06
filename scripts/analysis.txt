@@ -1,0 +1,185 @@
+# Analyse Grooveshelf (automatisch erzeugt, nur Code)
+Script-Tags extern: 32 | Inline: 1 | index.html: 68248 B
+Extras gesamt: 255807 B in 31 Dateien
+
+## Pro Datei (B=Bytes, fetch/jget/mb=Netzaufrufe, T=setTimeout, I=setInterval, MO=MutationObserver, rAF, LS-r/w=localStorage lesen/schreiben, parse=JSON.parse, qsa=querySelectorAll, inner=innerHTML)
+index.html#inline1 B=57985 fetch=6 jget=4 mb=12 T=15 I=1 MO=0 rAF=0 LSr=7 LSw=7 parse=4 qsa=0 inner=24 globe=6 pov=13
+extras.js B=34713 fetch=0 jget=0 mb=0 T=0 I=0 MO=0 rAF=1 LSr=2 LSw=2 parse=1 qsa=0 inner=3 globe=0 pov=1
+extras2.js B=4800 fetch=1 jget=0 mb=0 T=0 I=0 MO=1 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=2 globe=0 pov=0
+extras3.js B=4330 fetch=0 jget=0 mb=0 T=3 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=1 inner=0 globe=0 pov=1
+extras4.js B=3217 fetch=0 jget=0 mb=0 T=0 I=0 MO=1 rAF=0 LSr=0 LSw=0 parse=0 qsa=1 inner=2 globe=0 pov=0
+extras5.js B=2724 fetch=1 jget=0 mb=0 T=1 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras6.js B=797 fetch=0 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras7.js B=5539 fetch=1 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=2
+extras8.js B=24350 fetch=0 jget=0 mb=3 T=8 I=0 MO=0 rAF=0 LSr=3 LSw=5 parse=1 qsa=1 inner=4 globe=1 pov=1
+extras9.js B=12918 fetch=0 jget=0 mb=1 T=3 I=0 MO=1 rAF=0 LSr=3 LSw=1 parse=1 qsa=1 inner=4 globe=0 pov=1
+extras10.js B=3808 fetch=1 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=2
+extras11.js B=5177 fetch=1 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras12.js B=4837 fetch=1 jget=0 mb=0 T=1 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras13.js B=6940 fetch=1 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=2
+extras14.js B=1756 fetch=0 jget=0 mb=0 T=0 I=1 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras15.js B=6787 fetch=1 jget=0 mb=0 T=3 I=0 MO=1 rAF=0 LSr=5 LSw=4 parse=1 qsa=0 inner=0 globe=0 pov=0
+extras16.js B=4778 fetch=1 jget=1 mb=0 T=0 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=1 globe=0 pov=0
+extras17.js B=7295 fetch=2 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=1 LSw=1 parse=1 qsa=0 inner=1 globe=0 pov=0
+extras18.js B=6208 fetch=1 jget=0 mb=1 T=3 I=0 MO=0 rAF=0 LSr=2 LSw=2 parse=1 qsa=0 inner=0 globe=0 pov=1
+extras19.js B=9581 fetch=1 jget=0 mb=0 T=1 I=0 MO=1 rAF=0 LSr=2 LSw=2 parse=1 qsa=0 inner=4 globe=0 pov=0
+extras20.js B=1821 fetch=0 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=1
+extras21.js B=3962 fetch=1 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=1 LSw=1 parse=1 qsa=0 inner=0 globe=0 pov=0
+extras22.js B=19680 fetch=0 jget=0 mb=0 T=0 I=0 MO=1 rAF=0 LSr=0 LSw=0 parse=0 qsa=1 inner=1 globe=0 pov=0
+extras23.js B=2256 fetch=0 jget=0 mb=0 T=2 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras24.js B=8881 fetch=0 jget=0 mb=1 T=1 I=1 MO=1 rAF=1 LSr=2 LSw=1 parse=1 qsa=0 inner=3 globe=0 pov=1
+extras25.js B=978 fetch=0 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+extras26.js B=10953 fetch=1 jget=0 mb=1 T=1 I=0 MO=0 rAF=0 LSr=1 LSw=1 parse=1 qsa=0 inner=1 globe=0 pov=0
+extras27.js B=7239 fetch=1 jget=0 mb=0 T=0 I=0 MO=1 rAF=0 LSr=1 LSw=0 parse=1 qsa=5 inner=3 globe=0 pov=0
+extras29.js B=32647 fetch=0 jget=0 mb=0 T=0 I=0 MO=1 rAF=1 LSr=2 LSw=0 parse=0 qsa=1 inner=3 globe=0 pov=1
+extras30.js B=9460 fetch=2 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=2 LSw=1 parse=1 qsa=4 inner=3 globe=0 pov=0
+extras31.js B=2060 fetch=1 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=1 LSw=1 parse=1 qsa=0 inner=0 globe=0 pov=0
+extras32.js B=5315 fetch=0 jget=0 mb=0 T=3 I=0 MO=1 rAF=0 LSr=6 LSw=3 parse=2 qsa=0 inner=1 globe=0 pov=0
+sw.js B=255 fetch=1 jget=0 mb=0 T=0 I=0 MO=0 rAF=0 LSr=0 LSw=0 parse=0 qsa=0 inner=0 globe=0 pov=0
+
+## Externe Hosts (Anzahl Fundstellen)
+en.wikipedia.org 41
+www.discogs.com 12
+musicbrainz.org 7
+cdn.jsdelivr.net 7
+raw.githubusercontent.com 6
+accounts.spotify.com 5
+github.com 4
+unpkg.com 4
+coverartarchive.org 3
+api.discogs.com 3
+api.spotify.com 3
+www.soundonsound.com 2
+open.spotify.com 2
+www.wikidata.org 2
+gibs.earthdata.nasa.gov 1
+geocoding-api.open-meteo.com 1
+query.wikidata.org 1
+www.theaudiodb.com 1
+www.abbeyroad.com 1
+www.sunstudio.com 1
+sunrecords.com 1
+www.motownmuseum.org 1
+electricladystudios.com 1
+www.thefader.com 1
+sv.wikipedia.org 1
+www.sunsetsound.com 1
+www.capitolstudios.com 1
+muscleshoalssoundstudio.org 1
+famestudios.com 1
+bluesheaven.com 1
+www.staxmuseum.com 1
+staxrecords.com 1
+www.countrymusichalloffame.org 1
+powerstation.nyc 1
+www.criteriastudios.com 1
+de.wikipedia.org 1
+2200studios.com 1
+people.com 1
+www.mojo4music.com 1
+www.grunge.com 1
+www.airstudios.com 1
+www.bbc.com 1
+www.olympicstudios.com 1
+tridentaudiopost.com 1
+rockfieldmusicgroup.com 1
+realworldstudios.com 1
+hansastudios.de 1
+www.openstreetmap.org 1
+www.w3.org 1
+creativecommons.org 1
+commons.wikimedia.org 1
+upload.wikimedia.org 1
+
+## Sequentielle Netzaufrufe in Schleifen (Kandidaten fuer viele Anfragen)
+index.html#inline1:217: await(await fetch(u)).json()
+index.html#inline1:217: await fetch(u)
+index.html#inline1:239: await sleep(w)
+index.html#inline1:242: await fetch('https://musicbrainz.org/ws/2/'+it.p+(it.p.includes('?')?'&':'?')+'fmt=json',{
+index.html#inline1:262: await mb('release-group?limit=100&query='+enc('rgid:('+b.join(' OR ')+')'),{prio:2})
+index.html#inline1:300: await mb('artist/'+id,{prio:0})
+index.html#inline1:471: await jget(wurl(l,`${album} ${artist} Album`,4))
+index.html#inline1:476: await jget(wurl(l,`${artist} ${l==='de'?'Band Musiker':'band musician'}`,4))
+index.html#inline1:488: await mb(`release?release-group=${rg}&inc=labels+media&limit=100&offset=${off}`,{prio:3})
+extras8.js:126: await mb('artist?limit=5&query=' + enc(lesc(cs[i])), { prio: -1 })
+extras8.js:142: await findArtist(k)
+extras8.js:161: await mb('artist?limit=100&query=' + enc('arid:(' + batch.join(' OR ') + ')'), { prio: -1 
+extras8.js:171: await Promise.all([wikidata(wdIds), pool(geoIds, 5, async function (id) { var o = got[id];
+extras8.js:214: await mb('release-group?limit=3&query=' + enc(q), { prio: -1 })
+extras9.js:147: await mb('place?limit=5&query=' + enc('place:' + lq(n)), { prio: -1 })
+
+## Ueberschriebene window-Funktionen (Verkettung)
+extras3.js: openDetail@13
+extras7.js: __vvIdx@109, runSearch@111
+extras8.js: visible@361, idle@371, __vvColl@401, __vvCollT@416
+extras9.js: visible@196, idle@204, __vvSt@212, __vvStT@220
+extras10.js: __vvIdx10@66, runSearch@68, __vvIdx10T@80
+extras11.js: __vvStats@5, __vvMb11@111, mb@113, __vv11T@133
+extras12.js: __vvStats@5, __vvMb12@81, mb@83, geocode@106, __vv12T@113
+extras13.js: __vvStats@5, __vvT13@129, mb@132, runSearch@152, __vv13T@169
+extras14.js: __vvStats@3, fetch@9, __vvStat14@30, __vv14T@39
+extras15.js: __vvDc15@111, __vv15T@116
+extras16.js: __vv16@90, enrich@92, __vv16T@99
+extras17.js: __vv17@121, enrich@127, __vv17T@135
+extras18.js: __vv18@114, __vv18T@120
+extras19.js: __vv19@140, __vv19T@170
+extras20.js: __vv20@38, __vv20T@46
+extras21.js: __vv21@68, mb@73, geocode@83, __vv21T@90
+extras22.js: __vv22@185, __vv22T@198
+extras23.js: __vv23@34, __vv23T@53
+extras24.js: __vv24@156, visible@168, __vv24T@174
+extras25.js: __vv25@10, __vv25T@21
+extras26.js: __vv26@162, __vv26T@172
+extras27.js: __vv27@107, __vv27T@141
+extras29.js: __vv29@88, __vv29T@106
+extras30.js: __vv30@108, __vv30T@153
+extras31.js: vvSpToken@53
+extras32.js: __vv32@102, __vv32T@110
+
+## Grosse Funktionen (>=45 Zeilen)
+extras.js:1 (anonym) 158 Zeilen 
+extras.js:33 init 122 Zeilen 
+extras2.js:1 (anonym) 82 Zeilen 
+extras3.js:1 (anonym) 127 Zeilen 
+extras4.js:1 (anonym) 45 Zeilen 
+extras5.js:1 (anonym) 69 Zeilen 
+extras7.js:1 (anonym) 127 Zeilen 
+extras7.js:61 viaIndex 45 Zeilen async
+extras8.js:1 (anonym) 419 Zeilen 
+extras9.js:1 (anonym) 223 Zeilen 
+extras10.js:1 (anonym) 83 Zeilen 
+extras11.js:1 (anonym) 136 Zeilen 
+extras12.js:1 (anonym) 116 Zeilen 
+extras13.js:1 (anonym) 172 Zeilen 
+extras15.js:1 (anonym) 119 Zeilen 
+extras16.js:1 (anonym) 102 Zeilen 
+extras17.js:1 (anonym) 138 Zeilen 
+extras18.js:1 (anonym) 123 Zeilen 
+extras19.js:1 (anonym) 173 Zeilen 
+extras20.js:1 (anonym) 49 Zeilen 
+extras21.js:1 (anonym) 93 Zeilen 
+extras22.js:1 (anonym) 201 Zeilen 
+extras22.js:56 help 104 Zeilen 
+extras23.js:1 (anonym) 56 Zeilen 
+extras24.js:1 (anonym) 177 Zeilen 
+extras26.js:1 (anonym) 175 Zeilen 
+extras26.js:93 paint 47 Zeilen 
+extras27.js:1 (anonym) 144 Zeilen 
+extras29.js:1 (anonym) 109 Zeilen 
+extras30.js:1 (anonym) 156 Zeilen 
+extras30.js:106 init 47 Zeilen 
+extras31.js:1 (anonym) 54 Zeilen 
+extras32.js:1 (anonym) 113 Zeilen 
+
+## localStorage-Schluessel, die von mehreren Dateien gelesen werden
+$k <- extras8.js, extras9.js, extras15.js, extras24.js, extras26.js, extras32.js
+$K <- extras17.js, extras18.js, extras19.js, extras31.js
+vvst <- extras27.js, extras29.js, extras30.js
+$ST_KEY <- extras.js, extras24.js
+vvcoll <- extras9.js, extras32.js
+$KEY <- extras21.js, extras30.js
+
+## Meistgelesene Schluessel je Datei (Anzahl Lesestellen)
+extras15.js: $K_USERx2
+extras29.js: vvstx2
+extras32.js: $BKx2
