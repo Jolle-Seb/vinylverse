@@ -1,0 +1,29 @@
+name: Extras 26 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras26.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras26.js
+          if ! grep -q "extras26.js" index.html; then
+            sed -i "s#<script src='extras25.js'></script>#<script src='extras25.js'></script>\n<script src='extras26.js'></script>#" index.html
+          fi
+          grep -q "extras26.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras26.js einbinden (Studio-Infos)" || exit 0
+          git pull --rebase
+          git push
