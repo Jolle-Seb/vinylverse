@@ -1,0 +1,29 @@
+name: Stabilitaet einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-stability.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dateien anpassen und pruefen
+        run: |
+          set -e
+          python3 scripts/patch-stability.py
+          node --check extras7.js
+          node --check extras8.js
+          node --check extras10.js
+          grep -q "extras10.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add extras7.js extras8.js index.html
+          git commit -m "Stabilitaet: weniger MusicBrainz-Last, Index-Ausweichserver, Genre-Suche ueber Index" || exit 0
+          git pull --rebase
+          git push
