@@ -1,0 +1,154 @@
+var HOME_KEY = 'vvhome', ST_KEY = 'vvst';
+  var FALLBACK = { lat: 51, lng: 10 };
+  var home = null;
+  try { home = JSON.parse(localStorage.getItem(HOME_KEY) || 'null'); } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function say(t) { try { setStatus(t); } catch (e) {} }
+  function save(h) { try { localStorage.setItem(HOME_KEY, JSON.stringify({ lat: h.lat, lng: h.lng })); } catch (e) {} }
+  function locate(maxAge) {
+    return new Promise(function (res) {
+      if (!navigator.geolocation) { res(null); return; }
+      navigator.geolocation.getCurrentPosition(
+        function (p) { res({ lat: p.coords.latitude, lng: p.coords.longitude }); },
+        function () { res(null); },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: maxAge }
+      );
+    });
+  }
+
+  var ICON = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">' +
+    '<circle cx="16" cy="16" r="15" fill="#111" stroke="#e8c36a" stroke-width="1.4"/>' +
+    '<circle cx="16" cy="16" r="11.5" fill="none" stroke="#555" stroke-width=".7"/>' +
+    '<circle cx="16" cy="16" r="9" fill="none" stroke="#555" stroke-width=".7"/>' +
+    '<circle cx="16" cy="16" r="5.5" fill="#e8c36a"/>' +
+    '<circle cx="16" cy="16" r="1.3" fill="#111"/></svg>';
+
+  function init() {
+    if (typeof G === 'undefined' || !G) return;
+    function fly(h, ms, alt) {
+      try { G.controls().autoRotate = false; } catch (e) {}
+      G.pointOfView({ lat: h.lat, lng: h.lng, altitude: alt || 1.5 }, ms);
+    }
+    function moved(a, b) { return Math.abs(a.lat - b.lat) > 0.5 || Math.abs(a.lng - b.lng) > 0.5; }
+
+    async function start() {
+      if (home) fly(home, 0);
+      var p = await locate(600000);
+      if (p) {
+        var far = !home || moved(home, p);
+        home = p; save(p);
+        if (far) fly(p, 1200);
+      } else if (!home) {
+        fly(FALLBACK, 0);
+        say('Standort nicht verfügbar. Es wird Mitteleuropa gezeigt. Bitte Standortfreigabe für diese Seite im Browser prüfen.');
+      }
+    }
+
+    var rs = document.querySelector('#rs');
+    if (rs) {
+      rs.addEventListener('click', async function (ev) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (home) fly(home, 900);
+        var p = await locate(60000);
+        if (p) { home = p; save(p); fly(p, 900); }
+        else if (!home) {
+          fly(FALLBACK, 900);
+          say('Standort nicht verfügbar. Es wird Mitteleuropa gezeigt.');
+        }
+      }, true);
+    }
+
+    var on = localStorage.getItem(ST_KEY) !== '0';
+    function show(d) {
+      var sc = document.querySelector('#sc'), sh = document.querySelector('#sheet');
+      if (!sc || !sh) return;
+      var h = '<h3>' + esc(d.n) + '</h3><small>' + esc(d.c) + ' · ' + esc(d.s) + '</small>';
+      h += '<h4>Fakten</h4><ul>' + d.f.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      h += '<h4>' + (d.a.length > 1 ? 'Anekdoten' : 'Anekdote') + '</h4>' +
+        d.a.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+      h += '<h4>Links</h4><p>' + d.l.map(function (l) {
+        return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>';
+      }).join(' · ') + '</p>';
+      h += '<p class="dim">Quellen: Webseiten der Studios, Wikipedia und Fachpresse. Die Lage auf dem Globus ist ungefähr. Angaben ohne Gewähr.</p>';
+      sc.innerHTML = h;
+      sh.classList.add('open');
+    }
+
+    var layer = document.createElement('div');
+    layer.id = 'stl';
+    layer.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:3;pointer-events:none;overflow:hidden';
+    document.body.appendChild(layer);
+    var items = STUDIOS.map(function (d) {
+      var e = document.createElement('div');
+      e.innerHTML = ICON;
+      e.title = d.n + ' (' + d.c + ')';
+      e.style.cssText = 'position:absolute;left:0;top:0;width:24px;height:24px;opacity:.55;cursor:pointer;pointer-events:auto;display:none;transition:opacity .2s';
+      e.addEventListener('mouseenter', function () { e.style.opacity = '1'; });
+      e.addEventListener('mouseleave', function () { e.style.opacity = '.55'; });
+      e.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        fly({ lat: d.la, lng: d.lo }, 900, 0.5);
+        show(d);
+      });
+      layer.appendChild(e);
+      return { d: d, e: e };
+    });
+
+    var lastKey = '';
+    function update() {
+      if (!on) { layer.style.display = 'none'; return; }
+      layer.style.display = 'block';
+      var cam = G.camera().position;
+      var key = [Math.round(cam.x * 50), Math.round(cam.y * 50), Math.round(cam.z * 50), innerWidth, innerHeight].join(',');
+      if (key === lastKey) return;
+      lastKey = key;
+      var placed = [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i], c = G.getCoords(it.d.la, it.d.lo, 0.01);
+        var front = (c.x * cam.x + c.y * cam.y + c.z * cam.z) > (c.x * c.x + c.y * c.y + c.z * c.z);
+        if (!front) { it.e.style.display = 'none'; continue; }
+        var p = G.getScreenCoords(it.d.la, it.d.lo, 0.01);
+        var hit = false;
+        for (var j = 0; j < placed.length; j++) {
+          var dx = placed[j][0] - p.x, dy = placed[j][1] - p.y;
+          if (dx * dx + dy * dy < 784) { hit = true; break; }
+        }
+        if (hit) { it.e.style.display = 'none'; continue; }
+        placed.push([p.x, p.y]);
+        it.e.style.display = 'block';
+        it.e.style.transform = 'translate(' + (p.x - 12) + 'px,' + (p.y - 12) + 'px)';
+      }
+    }
+    function loop() {
+      try { update(); } catch (e) {}
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    var ctl = document.querySelector('#ctl');
+    if (ctl) {
+      var b = document.createElement('button');
+      b.id = 'st';
+      b.setAttribute('aria-label', 'Studios ein- oder ausblenden');
+      b.innerHTML = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="vertical-align:middle"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>';
+      b.title = 'Berühmte Studios ein- oder ausblenden';
+      b.style.opacity = on ? '1' : '.45';
+      b.addEventListener('click', function () {
+        on = !on;
+        lastKey = '';
+        try { localStorage.setItem(ST_KEY, on ? '1' : '0'); } catch (e) {}
+        b.style.opacity = on ? '1' : '.45';
+        update();
+      });
+      ctl.insertBefore(b, ctl.firstChild);
+    }
+    start();
+  }
+
+  if (document.readyState === 'complete') init();
+  else addEventListener('load', init);
+})();
