@@ -9,8 +9,6 @@ const IDX = process.env.IDX_DIR || 'idx';
 const OUT = process.env.OUT || 'areas-out';
 const CITIES = process.env.CITIES_FILE || 'cities500.txt';
 const ARTIST_FILE = process.env.ARTIST_FILE || '';
-const WORK_TYPES = new Set(['City', 'Municipality', 'District']);
-const PROBE_ID = 'f1571db1-c672-4a54-a2cf-aaa329f26f0b';
 const t0 = Date.now();
 
 const norm = (s) => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^the\s+/, '').replace(/[^\p{L}\p{N}]+/gu, '');
@@ -52,8 +50,6 @@ console.log('Orte-Schluessel:', cityMap.size);
 
 const reasons = {};
 const why = (k) => { reasons[k] = (reasons[k] || 0) + 1; };
-const samples = [];
-let probe = null;
 const buckets = new Map();
 let seen = 0, kept = 0, diff = 0;
 {
@@ -62,19 +58,13 @@ let seen = 0, kept = 0, diff = 0;
   for await (const line of rl) {
     seen++;
     if (seen % 500000 === 0) console.log(seen, 'Interpreten,', kept, 'behalten,', Math.round((Date.now() - t0) / 1000), 's');
+    if (!line.includes('"area":{')) continue;
     let a;
-    if (line.includes(PROBE_ID)) { try { const p = JSON.parse(line); if (p.id === PROBE_ID) probe = { country: p.country, area: p.area, beginArea: p['begin-area'], keys: Object.keys(p) }; } catch (e) {} }
-    if (!line.includes('"area":{')) { if (line.includes('"area"')) why('area-Schreibweise-anders'); continue; }
     try { a = JSON.parse(line); } catch (e) { continue; }
     if (!a.id || !ids.has(a.id)) continue;
-    why('im Index mit area');
-    why(a.country ? 'country-Feld vorhanden' : 'country-Feld fehlt');
     const ar = a.area, ba = a['begin-area'];
     if (!ar || !ar.name) { why('area ohne Namen'); continue; }
-    why('areaTyp:' + String(ar.type));
-    if (samples.length < 3) samples.push({ country: a.country, area: ar, beginArea: ba });
-    if (!WORK_TYPES.has(ar.type)) continue;
-    if (ar['iso-3166-1-codes'] && ar['iso-3166-1-codes'].length) { why('area ist ein Land'); continue; }
+    if ((ar['iso-3166-1-codes'] && ar['iso-3166-1-codes'].length) || (ar['iso-3166-2-codes'] && ar['iso-3166-2-codes'].length)) { why('area ist Land oder Region'); continue; }
     const cc = a.country || '';
     if (!cc) { why('ohne Land'); continue; }
     const birth = ba && ba.name ? ba.name : ar.name;
@@ -102,8 +92,7 @@ for (const [b, obj] of buckets) {
 }
 fs.writeFileSync(path.join(OUT, 'w-meta.json'), JSON.stringify({
   v: 2, updated: new Date().toISOString(), dump: dumpName || 'lokal', artistsInIndex: ids.size, differs: diff, kept,
-  files: buckets.size, totalBytes: bytes, largestFileBytes: maxFile, seconds: Math.round((Date.now() - t0) / 1000),
-  diag: { reasons, probe, samples }
+  files: buckets.size, totalBytes: bytes, largestFileBytes: maxFile, seconds: Math.round((Date.now() - t0) / 1000), reasons
 }));
 console.log('Fertig:', buckets.size, 'Dateien,', Math.round(bytes / 1024), 'KB, groesste', Math.round(maxFile / 1024), 'KB');
 process.exit(0);
