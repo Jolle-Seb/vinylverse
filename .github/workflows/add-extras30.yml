@@ -1,0 +1,29 @@
+name: Extras 30 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras30.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras30.js
+          if ! grep -q "extras30.js" index.html; then
+            sed -i "s#<script src='extras29.js'></script>#<script src='extras29.js'></script>\n<script src='extras30.js'></script>#" index.html
+          fi
+          grep -q "extras30.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras30.js einbinden (Studio-Liste)" || exit 0
+          git pull --rebase
+          git push
