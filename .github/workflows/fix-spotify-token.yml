@@ -1,0 +1,47 @@
+name: Spotify-Anmeldung stabilisieren
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fix-spotify-token.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dateien umstellen und pruefen
+        run: |
+          set -e
+          node --check extras31.js
+          python3 - <<'PY'
+          import re
+          END = "put(c); return ''; }\n  }\n"
+          for f in ('extras17.js', 'extras18.js', 'extras19.js'):
+              t = open(f, encoding='utf-8').read()
+              if 'vvSpToken' in t:
+                  print('schon umgestellt:', f)
+                  continue
+              a = t.index('  async function token() {')
+              b = t.index(END, a) + len(END)
+              t = t[:a] + '  function token() { return window.vvSpToken(); }\n' + t[b:]
+              open(f, 'w', encoding='utf-8').write(t)
+              print('umgestellt:', f)
+          h = open('index.html', encoding='utf-8').read()
+          if 'extras31.js' not in h:
+              h = h.replace("<script src='extras30.js'></script>", "<script src='extras30.js'></script>\n<script src='extras31.js'></script>")
+              open('index.html', 'w', encoding='utf-8').write(h)
+          assert 'extras31.js' in h
+          PY
+          for f in extras17.js extras18.js extras19.js extras31.js; do node --check "$f"; done
+          grep -q "extras31.js" index.html
+          if grep -n "delete c.refresh; put(c); return ''" extras17.js extras18.js extras19.js; then exit 1; fi
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html extras17.js extras18.js extras19.js
+          git commit -m "Spotify-Anmeldung stabilisiert (gemeinsame Token-Erneuerung)" || exit 0
+          git pull --rebase
+          git push
