@@ -1,0 +1,32 @@
+name: Umbenennen in Grooveshelf
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rename-grooveshelf.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anzeigenamen ersetzen
+        run: |
+          set -e
+          FILES=$(grep -l "VinylVerse" index.html manifest.json README.md extras*.js || true)
+          echo "Dateien: $FILES"
+          if [ -n "$FILES" ]; then sed -i 's/VinylVerse/Grooveshelf/g' $FILES; fi
+          sed -i "s/caches.open('v6')/caches.open('v7')/" sw.js
+          for f in extras*.js; do node --check "$f"; done
+          python3 -c "import json;json.load(open('manifest.json'))"
+          ! grep -q "VinylVerse" index.html manifest.json extras*.js
+          grep -q "Grooveshelf" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "App-Anzeigename: Grooveshelf" || exit 0
+          git pull --rebase
+          git push
