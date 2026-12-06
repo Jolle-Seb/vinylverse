@@ -1,0 +1,29 @@
+name: Extras 19 einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-extras19.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Einbinden und pruefen
+        run: |
+          set -e
+          node --check extras19.js
+          if ! grep -q "extras19.js" index.html; then
+            sed -i "s#<script src='extras18.js'></script>#<script src='extras18.js'></script>\n<script src='extras19.js'></script>#" index.html
+          fi
+          grep -q "extras19.js" index.html
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "extras19.js einbinden (Spotify-Menue)" || exit 0
+          git pull --rebase
+          git push
