@@ -1,0 +1,27 @@
+name: Hilfsdatei aus index.html
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/readparts-index.yml'
+permissions:
+  contents: write
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zeilen herausziehen
+        run: |
+          mkdir -p readparts
+          grep -n -i -E 'wikipedia|wikidata|audiodb' index.html | cut -c1-1500 > readparts/index-wiki.txt || true
+          grep -n -A30 -E '(async )?function (openDetail|dc|tok|wiki[A-Za-z]*|loadWiki[A-Za-z]*)\b|const (dc|tok)\b|(dc|tok) *= *(async )?\(' index.html | cut -c1-1500 > readparts/index-detail.txt || true
+          wc -l readparts/index-wiki.txt readparts/index-detail.txt
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add readparts/index-wiki.txt readparts/index-detail.txt
+          git commit -m "Hilfsdateien aus index.html" || exit 0
+          git pull --rebase
+          git push
