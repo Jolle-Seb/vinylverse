@@ -1,18 +1,9 @@
-Messung: nachher | Testsammlung: 40 Kuenstler (erfundene Daten)
-Seite geladen (load-Ereignis): 0.6 s
-Navigation (ms) DOMContentLoaded/load: [484, 591]
-Anfragen beim Start: 118 gesamt, 32 eigene Dateien (31 JS), eigene Bytes 324331
-Hosts: gibs.earthdata.nasa.gov=80, 127.0.0.1:34135=32, unpkg.com=6
+Messung: nachher | Index simuliert: nein | Testsammlung: 40 Kuenstler (erfundene Daten)
+Seite geladen (load-Ereignis): 1.0 s
+Navigation (ms) DOMContentLoaded/load: [489, 965]
+Anfragen beim Start: 116 gesamt, 32 eigene Dateien (31 JS), eigene Bytes 324331
 Globus geladen: True
-Import fertig nach 61.3 s
-MusicBrainz-Anfragen (simuliert): 41
-Abstand zwischen Anfragen (s): min 1.09, Median 1.10, max 2.95
-Konsolenfehler/Seitenfehler: 160
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
-console: Failed to load resource: net::ERR_FAILED
+Import fertig nach 72.2 s
+MusicBrainz-Anfragen (simuliert): 41 | Index-Dateien abgerufen: 0
+Abstand zwischen Anfragen (s): min 1.10, Median 1.43, max 4.87
+Echte Fehler (ohne blockierte Ressourcen): 0

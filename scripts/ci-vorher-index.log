@@ -1,0 +1,8 @@
+Messung: vorher | Index simuliert: ja | Testsammlung: 40 Kuenstler (erfundene Daten)
+Seite geladen (load-Ereignis): 1.1 s
+Navigation (ms) DOMContentLoaded/load: [519, 1061]
+Anfragen beim Start: 119 gesamt, 32 eigene Dateien (31 JS), eigene Bytes 324055
+Globus geladen: True
+Import fertig nach 62.1 s
+MusicBrainz-Anfragen (simuliert): 0 | Index-Dateien abgerufen: 41
+Echte Fehler (ohne blockierte Ressourcen): 0
