@@ -56,20 +56,21 @@
   function help() {
     var ver = (typeof VER !== 'undefined') ? VER : '';
     var CH = [
-      ['c1', '🔎', 'Suchen', 'Interpret, Album, Songtitel oder Genre finden', 
+      ['c1', '🔎', 'Suchen', 'Interpret, Album, Songtitel oder Genre finden',
         '<p>Links im Suchfeld wählst du die <b>Art</b>: Interpret, Album, Songtitel oder Genre.</p>' +
         '<ul><li>Ab drei Buchstaben erscheinen Vorschläge. Ein Vorschlag startet die Suche sofort, sonst tippst du auf <b>Los</b>.</li>' +
         '<li>Bei einem Interpreten ohne gewählten Vorschlag nimmt die App den besten Treffer mit passendem Namen.</li>' +
         '<li>Geladen wird erst nach „Los“ oder nach einem Vorschlag. Drehen und Zoomen lädt nichts.</li>' +
-        '<li>Interpreten und Albumtitel sucht die App zuerst in ihrem eigenen Index. Das ist schnell und schont MusicBrainz.</li>' +
+        '<li>Interpreten, Albumtitel und Genres sucht die App zuerst in ihrem eigenen Index. Das ist schnell und schont MusicBrainz.</li>' +
         '<li>Gezählt werden <b>Alben</b>, nicht einzelne Pressungen. Es erscheinen nur offizielle Veröffentlichungen, keine Bootlegs. Offizielle Live-Alben gehören dazu.</li></ul>'],
       ['c2', '🎚️', 'Filter', 'Land, Jahr, Genre und Albumart eingrenzen',
         '<ul><li><b>Land</b>, <b>Jahr</b> (ein Jahr oder ein Jahrzehnt) und <b>Genre</b> nutzt du einzeln oder zusammen mit einem Suchbegriff. Danach tippst du auf <b>Los</b>.</li>' +
-        '<li><b>Land allein</b> zeigt Alben, deren Original in diesem Land erschien. Spätere Ausgaben von Alben, die zuerst anderswo erschienen, blendet die App aus.</li>' +
+        '<li>Mit Land zeigt die App nur Alben, deren <b>erste Veröffentlichung</b> in diesem Land erschien. Spätere Ausgaben von Alben, die zuerst anderswo erschienen, fehlen. Erschien ein Album gleichzeitig in mehreren Ländern, kann es trotzdem auftauchen. Die Suche dauert dabei etwas länger.</li>' +
         '<li><b>Alben ✓</b> zeigt nur Alben ohne Compilations, Remixe und Ähnliches. Tippst du darauf, steht dort <b>Alles</b>: Dann kommen auch Singles, EPs, Compilations und andere offizielle Veröffentlichungen dazu.</li>' +
-        '<li>Unter der Suche zeigt ein Chip deine Auswahl. Ein Tipp darauf setzt alles zurück.</li></ul>'],
+        '<li>Unter der Suche zeigt ein Chip deine Auswahl. Ein Tipp darauf setzt alles zurück. Der <b>Reset</b>-Knopf in der Filterreihe löscht die Suche samt Filtern und schließt das Infofenster.</li></ul>'],
       ['c3', '🌍', 'Globus & Bedienung', 'Drehen, zoomen, Orte, Leiste und Anzeigen',
-        '<ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe <b>+</b> und <b>−</b> zoomen ebenfalls, <b>◎</b> setzt die Ansicht zurück.</li>' +
+        '<ul><li>Mit einem Finger drehen, mit zwei Fingern zoomen. Die Knöpfe <b>+</b> und <b>−</b> zoomen ebenfalls.</li>' +
+        '<li>Beim Öffnen zeigt die App deinen Standort. <b>◎</b> springt dorthin zurück. Dafür musst du die Standortfreigabe für die Seite erlauben.</li>' +
         '<li>Je näher du heranzoomst, desto mehr Cover siehst du (höchstens rund 90 in der Umgebung).</li>' +
         '<li><b>Orte</b> springt zu Kontinenten, Ländern, Musikstädten oder deinem Standort.</li>' +
         '<li>Das kleine Feld unten links zeigt, über welchem Land und welcher Stadt der Globus steht.</li>' +
@@ -81,46 +82,54 @@
         '<li>Der Knopf <b>Ort: Geburt / Ort: Wirkung</b> in der Filterzeile schaltet um. „Wirkung“ nimmt das MusicBrainz-Gebiet („Area“), zum Beispiel Los Angeles statt Queens. Die Seite lädt dabei neu.</li>' +
         '<li>Gibt es zu einem Künstler keinen Wirkungsort, bleibt sein Geburtsort. Sind die Wirkungsdaten noch nicht verfügbar, meldet die App das in der Statuszeile.</li>' +
         '<li>Das Ermitteln der Heimatorte dauert nach einer Suche einige Sekunden.</li></ul>'],
-      ['c5', '💿', 'Ergebnisse & Albumdetails', 'Liste, Details, Hintergrund und Pressungen',
+      ['c5', '🎙️', 'Studios', 'Berühmte Aufnahmestudios auf dem Globus',
+        '<ul><li>Die kleinen <b>Vinylplatten</b> sind berühmte Aufnahmestudios. Tippe eine an: Der Globus zoomt hin, und unten erscheinen Fakten, Anekdoten, Adresse (wenn bekannt), ein Foto (wenn Wikipedia ein freies Bild hat) und Links.</li>' +
+        '<li>Liegen Studios dicht beieinander, zeigt die App nur das wichtigste. Beim Hineinzoomen erscheinen die anderen.</li>' +
+        '<li>Der Knopf mit dem Kreis-Symbol im rechten Knopfstapel blendet die Studios ein und aus.</li>' +
+        '<li>Die Lage der Icons ist ungefähr. Texte stammen aus Webseiten der Studios, Wikipedia und Fachpresse, Fotos von Wikimedia Commons. Gerüchte sind als solche markiert. Angaben ohne Gewähr.</li></ul>'],
+      ['c6', '💿', 'Ergebnisse & Albumdetails', 'Liste, Details, Hintergrund und Pressungen',
         '<h5>Ergebnisse</h5><ul><li><b>Ergebnisliste</b> zeigt alle Treffer als Raster, nach Erscheinungsjahr sortiert. <b>Mehr laden (+100)</b> holt weitere Treffer.</li>' +
         '<li>Mit nur einem Land lädt die App, wenn vorhanden, das <b>Länderarchiv</b>. Das geht schnell, ist aber ein Ausschnitt und wird wöchentlich aktualisiert.</li></ul>' +
         '<h5>Albumdetails</h5><ul><li>Ein Cover antippen öffnet unten ein Fenster mit Titel, Interpret, Datum, Label, Barcode, Genres, Tracklist und Links. Gezeigt wird die erste offizielle Veröffentlichung.</li>' +
         '<li><b>Alle Releases dieses Albums</b> listet alle Pressungen mit Datum, Land, Label, Format und Barcode. Eine Pressung antippen öffnet deren Details.</li>' +
         '<li>Automatisch dazu: ein <b>Hintergrund</b>-Text aus Wikipedia (deutsch, sonst englisch) mit Quellenhinweis, wenn ein passender Abschnitt existiert. Außerdem Angaben von TheAudioDB. Passt kein Artikel sicher, erscheint keiner.</li>' +
         '<li><b>Discogs-Pressungen</b> zeigt Pressungen und Katalognummern. Dafür brauchst du einen Discogs-Token.</li></ul>'],
-      ['c6', '📷', 'Barcode-Scan', 'Platte oder CD per Kamera finden',
-        '<ul><li>Tippe auf <b>Scan</b> und halte den Barcode 15–25 cm vor die Kamera, bei gutem Licht.</li>' +
-        '<li>Klappt das nicht, nimmst du ein Foto vom Barcode auf oder tippst die Nummer ein.</li></ul>'],
-      ['c7', '🟢', 'Spotify', 'Läuft gerade, Top-Künstler und Player',
+      ['c7', '🎲', 'Zufall, Teilen & Scan', 'Würfel, Zufallsalbum, Teilen-Link und Barcode',
+        '<ul><li><b>🎲</b> öffnet zufällig ein Studio oder ein Album aus den geladenen Treffern.</li>' +
+        '<li><b>🎰</b> holt ein zufälliges offizielles Album aus der ganzen Datenbank. Es beachtet die Filter <b>Jahr</b> und <b>Genre</b>, wenn du sie gewählt hast. Das dauert ein paar Sekunden.</li>' +
+        '<li><b>Teilen</b> im Infofenster erzeugt einen Link zum geöffneten Studio oder Album. Wer ihn öffnet, landet direkt dort.</li>' +
+        '<li><b>Scan</b>: Halte den Barcode einer Platte oder CD 15–25 cm vor die Kamera, bei gutem Licht. Klappt das nicht, nimmst du ein Foto vom Barcode auf oder tippst die Nummer ein.</li></ul>'],
+      ['c8', '🟢', 'Spotify', 'Läuft gerade, Top-Künstler und Player',
         '<p>Alles zu Spotify steckt hinter dem runden Knopf mit dem Spotify-Symbol in der Leiste rechts.</p>' +
         '<ul><li><b>Jetzt läuft</b> liest, was gerade in Spotify spielt, sucht das Album, setzt es auf den Globus, fliegt zum Heimatort (wenn bekannt) und öffnet die Details.</li>' +
         '<li><b>Meine Top-Künstler</b> zeigt deine meistgehörten Künstler für 4 Wochen, 6 Monate oder Gesamt. Ein Tipp auf einen Künstler startet die Suche und fliegt zu seinem Heimatort.</li>' +
         '<li>In den Albumdetails steckt der <b>Spotify-Player</b> eingeklappt unter einer Zeile mit dem Spotify-Symbol. Tippe darauf, um ihn aufzuklappen. Wie viel der Player abspielt, bestimmt Spotify.</li>' +
         '<li><b>Spotify trennen</b> im Menü löscht die Anmeldung aus diesem Browser.</li></ul>' +
         '<h5>Einmal verbinden</h5><ol><li>Auf developer.spotify.com/dashboard eine App anlegen. Als Redirect-URI trägst du die Adresse dieser App ein.</li>' +
-        '<li>Im Spotify-Menü ein Eintrag antippen. Beim ersten Mal fragt die App nach der <b>Client-ID</b>.</li>' +
+        '<li>Im Spotify-Menü einen Eintrag antippen. Beim ersten Mal fragt die App nach der <b>Client-ID</b>.</li>' +
         '<li>Bei Spotify die Berechtigungen bestätigen (aktuelle Wiedergabe und Top-Künstler lesen).</li></ol>'],
-      ['c8', '📚', 'Meine Sammlung', 'Discogs-Platten auf dem Globus, Abgleich und Studios',
+      ['c9', '📚', 'Meine Sammlung', 'Discogs-Platten auf dem Globus, Abgleich und Studios',
         '<ul><li>Der Knopf <b>Sammlung</b> in der Filterzeile öffnet den Import oder, wenn schon importiert, deine Liste (mit Suche und Sortierung).</li>' +
         '<li>Importiert wird der Discogs-Export als CSV. Die Platten erscheinen in Orange am Heimatort des Interpreten, ohne Heimatort an deinem Standort (dafür fragt der Browser nach der Freigabe).</li>' +
         '<li>Das Plattensymbol in der Leiste rechts blendet die Sammlung ein und aus.</li>' +
         '<li><b>Mit Discogs abgleichen</b> holt neue Platten direkt von Discogs und entfernt gelöschte. Deine Notizen und Zustände bleiben. Dafür brauchst du Token und Benutzernamen. Der Abgleich läuft zusätzlich etwa alle 12 Stunden von selbst.</li>' +
-        '<li><b>Aufnahme-Studios ermitteln</b> liest bei Discogs die Angabe „Recorded At“ jeder Platte. Das dauert etwa eine Sekunde pro Platte. „Studios weiter ermitteln“ macht dort weiter, wo es aufgehört hat. Bekannte Studios leuchten orange.</li>' +
+        '<li><b>Aufnahme-Studios ermitteln</b> liest bei Discogs die Angabe „Recorded At“ jeder Platte. Das dauert etwa eine Sekunde pro Platte. „Studios weiter ermitteln“ macht dort weiter, wo es aufgehört hat. Bekannte Studios leuchten orange, neue bekommen einen eigenen Pin.</li>' +
         '<li>Alles bleibt nur in deinem Browser.</li></ul>'],
-      ['c9', '⚡', 'Daten & Tempo', 'Index, Zwischenspeicher und Nutzungszähler',
-        '<ul><li>Interpreten, Albumtitel, Heimatorte und Studios liegen als statische Dateien auf GitHub. MusicBrainz wird nur gefragt, wenn der Index etwas nicht kennt.</li>' +
+      ['c10', '⚡', 'Daten & Tempo', 'Index, Zwischenspeicher und Nutzungszähler',
+        '<ul><li>Interpreten, Albumtitel, Genres, Heimatorte und Studios liegen als statische Dateien auf GitHub. MusicBrainz wird nur gefragt, wenn der Index etwas nicht kennt.</li>' +
         '<li>Bereits geladene Suchen kommen sieben Tage aus dem Zwischenspeicher deines Browsers.</li></ul>' +
         '<h5>Der Zähler unten rechts</h5><ul><li><b>MusicBrainz live</b>: Anfragen direkt an MusicBrainz.</li><li><b>Discogs</b>: Anfragen an Discogs.</li>' +
         '<li><b>Index-Treffer</b>: Antworten aus dem eigenen Index.</li><li><b>Dateien</b>: geladene Indexdateien, in Klammern doppelt geladene.</li></ul>' +
         '<p><small>Der Zähler zeigt nur die erfassten Anfragen dieser Sitzung.</small></p>'],
-      ['c10', '🛠️', 'Verlauf, Token & Hilfe', 'Letzte Suchen, Discogs-Token und wenn es hakt',
+      ['c11', '🛠️', 'Verlauf, Token & Hilfe', 'Letzte Suchen, Discogs-Token, Probleme und Fehler melden',
         '<ul><li><b>Verlauf</b> zeigt deine letzten Suchen. Dort löschst du ihn auch.</li>' +
         '<li><b>Discogs-Token</b> (im Verlauf-Menü): Hinterlege einen eigenen Token von discogs.com unter Einstellungen → Entwickler. Er bleibt nur in deinem Browser und schaltet Discogs-Pressungen, Sammlungsabgleich und Studios frei.</li></ul>' +
         '<h5>Wenn es hakt</h5><ul><li><b>⚠ MusicBrainz ausgelastet</b>: Die App wartet und versucht es bis zu dreimal erneut.</li>' +
         '<li>Mit Discogs-Token zeigt sie bei Überlastung eine Trefferliste von Discogs. Diese Treffer haben dann keinen Globus-Platz.</li>' +
         '<li>Bleibt es dabei, hilft später erneut versuchen oder ein Land aus dem Länderarchiv.</li>' +
-        '<li>Siehst du „MusicBrainz 400“ mit Text, schick die Meldung dem Entwickler.</li></ul>'],
-      ['c11', 'ℹ️', 'Quellen, Datenschutz & Über', 'Woher die Daten kommen und was gespeichert wird',
+        '<li>Siehst du „MusicBrainz 400“ mit Text, schick die Meldung dem Entwickler.</li></ul>' +
+        '<h5>Fehler melden</h5><p>Bugs und Verbesserungswünsche kannst du per E-Mail an <a href="mailto:S.jonton@gmail.com?subject=VinylVerse%20Fehler">S.jonton@gmail.com</a> senden. Hilfreich sind: was du getan hast, was passiert ist, Gerät und Browser und, wenn möglich, ein Screenshot.</p>'],
+      ['c12', 'ℹ️', 'Quellen, Datenschutz & Über', 'Woher die Daten kommen und was gespeichert wird',
         '<ul><li><b>Daten</b>: MusicBrainz (Alben, Herkunft), GeoNames, Wikipedia, Wikidata und Open-Meteo (Orte), TheAudioDB, Discogs, Cover Art Archive (Cover), Spotify, NASA und Natural Earth (Karte).</li>' +
         '<li>Wikipedia-Texte stehen unter CC BY-SA, die Quelle steht jeweils dabei.</li>' +
         '<li><b>Datenschutz</b>: Verlauf, Token, Sammlung, Standort, Spotify-Anmeldung und Zwischenspeicher bleiben nur in deinem Browser. Es gibt kein Konto und keine Werbung.</li>' +
@@ -130,8 +139,9 @@
     ];
     var feats = [
       ['🌍', 'Alben als Cover auf dem Globus'], ['🔎', 'Suche und Filter nach Land, Jahr, Genre'],
-      ['💿', 'Details, Tracklist, Wikipedia, Pressungen'], ['📚', 'Deine Discogs-Sammlung und Studios'],
-      ['🟢', 'Spotify: läuft gerade und Top-Künstler'], ['📷', 'Barcode-Scan für Platten und CDs']
+      ['💿', 'Details, Tracklist, Wikipedia, Pressungen'], ['🎙️', 'Berühmte Aufnahmestudios'],
+      ['📚', 'Deine Discogs-Sammlung auf der Karte'], ['🟢', 'Spotify: läuft gerade und Top-Künstler'],
+      ['🎲', 'Zufallsalbum und Teilen-Link'], ['📷', 'Barcode-Scan für Platten und CDs']
     ];
     var toc = CH.map(function (c, i) {
       return '<a data-vh="' + c[0] + '"><span class="ic">' + c[1] + '</span><span><b>' + (i + 1) + ' · ' + c[2] + '</b><small>' + c[3] + '</small></span></a>';
@@ -141,7 +151,7 @@
         '<div class="vh-body">' + c[4] + '<a class="vh-up" data-vh="toc">↑ Zum Inhaltsverzeichnis</a></div></details>';
     }).join('');
     return '<div class="vvhelp"><h3 id="vh-top">Bedienungsanleitung</h3><small>VinylVerse' + (ver ? ' Version ' + ver : '') + ' – dein Musikarchiv auf dem Globus</small>' +
-      '<div class="vh-intro"><p><b>Kurz gesagt:</b> VinylVerse zeigt Alben als Cover auf einem 3D-Globus, und zwar dort, wo ihre Interpreten herkommen. Du suchst und filterst, tippst ein Cover an und bekommst alle Daten dazu. Zusätzlich legst du deine eigene Plattensammlung auf die Karte und verbindest Spotify.</p>' +
+      '<div class="vh-intro"><p><b>Kurz gesagt:</b> VinylVerse zeigt Alben als Cover auf einem 3D-Globus, und zwar dort, wo ihre Interpreten herkommen. Du suchst und filterst, tippst ein Cover an und bekommst alle Daten dazu. Dazu kommen berühmte Aufnahmestudios, deine eigene Plattensammlung auf der Karte und Spotify.</p>' +
       '<ul class="vh-feat">' + feats.map(function (f) { return '<li><span>' + f[0] + '</span>' + f[1] + '</li>'; }).join('') + '</ul></div>' +
       '<h4 class="vh-h" id="vh-toc">📑 Inhalt</h4><div class="vh-toc">' + toc + '</div>' +
       '<div class="vh-tools"><button type="button" data-vh="all-open">Alle öffnen</button><button type="button" data-vh="all-close">Alle schließen</button></div>' +
