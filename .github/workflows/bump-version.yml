@@ -1,0 +1,67 @@
+name: Version erhoehen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/bump-request.json'
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version berechnen und eintragen
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, re, datetime, zoneinfo
+          req = json.load(open('scripts/bump-request.json', encoding='utf-8'))
+          ver = json.load(open('scripts/version.json', encoding='utf-8'))
+          if req['id'] == ver.get('last_request'):
+              print('Anfrage schon umgesetzt:', req['id'])
+              raise SystemExit(0)
+          lvl, note = req['level'], req['note'].strip()
+          t = open('index.html', encoding='utf-8').read()
+          m = re.search(r"const VER='([0-9.]+)';", t)
+          cur = m.group(1)
+          p = [int(x) for x in cur.split('.')]
+          while len(p) < 3:
+              p.append(0)
+          if lvl == 'patch':
+              p[2] += 1
+          elif lvl == 'minor':
+              p = [p[0], p[1] + 1, 0]
+          elif lvl == 'major':
+              p = [p[0] + 1, 0, 0]
+          else:
+              raise SystemExit('Unbekannte Stufe: ' + lvl)
+          new = '%d.%d' % (p[0], p[1]) if p[2] == 0 else '%d.%d.%d' % tuple(p)
+          t = t.replace(m.group(0), "const VER='%s';" % new)
+          open('index.html', 'w', encoding='utf-8').write(t)
+          sw = open('sw.js', encoding='utf-8').read()
+          sw = re.sub(r"caches\.open\('v(\d+)'\)", lambda x: "caches.open('v%d')" % (int(x.group(1)) + 1), sw)
+          open('sw.js', 'w', encoding='utf-8').write(sw)
+          day = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y')
+          cl = open('CHANGELOG.md', encoding='utf-8').read()
+          head, _, rest = cl.partition('\n\n')
+          open('CHANGELOG.md', 'w', encoding='utf-8').write(head + '\n\n## ' + new + ' (' + day + ', ' + lvl + ')\n- ' + note + '\n' + ('\n' + rest if rest else ''))
+          ver.update({'version': new, 'last_request': req['id']})
+          json.dump(ver, open('scripts/version.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+          print(cur, '->', new)
+          PY
+          python3 - <<'PY'
+          import re
+          t = open('index.html', encoding='utf-8').read()
+          open('/tmp/inline.js', 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', t, re.S)))
+          PY
+          node --check /tmp/inline.js
+          node --check sw.js
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html sw.js CHANGELOG.md scripts/version.json
+          git commit -m "Version erhoeht" || exit 0
+          git pull --rebase
+          git push
