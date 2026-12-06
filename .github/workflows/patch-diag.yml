@@ -1,0 +1,27 @@
+name: Diagnose einbinden
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-diag.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dateien anpassen und pruefen
+        run: |
+          set -e
+          python3 scripts/patch-diag.py
+          node --check extras7.js
+          node --check extras10.js
+      - name: Speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add extras7.js extras10.js
+          git commit -m "Diagnose: Quelle der Suche dauerhaft anzeigen" || exit 0
+          git pull --rebase
+          git push
